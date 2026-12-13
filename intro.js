@@ -95,7 +95,7 @@ function render(t){
  const aspect=w/h,extent=Math.max(2.12,2.12/aspect),xextent=extent*aspect;
  const entry=clamp(t/2.02),travel=entry<.78?entry/.91:mix(.78/.91,1,ease((entry-.78)/.22));
  const turn=ease((t-1.78)/.72),trans=ease((t-2.52)/1.9),walk=1-ease((t-1.67)/.39);
- const phase=t*Math.PI*3.6; rootX=mix(-xextent-1.15,0,travel);yaw=mix(1.03,0,turn);rootY=.018*(1-Math.cos(phase*2))*walk;camY=mix(.06,.57,trans);zoom=mix(1,1.33,trans);
+ const phase=t*Math.PI*3.6; rootX=mix(-xextent-1.15,0,travel);yaw=mix(1.03,0,turn);rootY=.009*(1-Math.cos(phase*2))*walk;camY=mix(.06,.78,trans);zoom=mix(1,1.48,trans);
  gl.uniformMatrix4fv(U('view'),false,new Float32Array([zoom/xextent,0,0,0,0,zoom/extent,0,0,0,0,-.072,0,0,-camY*zoom/extent,0,1]));
  // Layered soft contact shadow, held on the floor instead of bobbing with the rig.
  const oy=rootY,ya=yaw;rootY=0;yaw=0;
@@ -131,11 +131,11 @@ function render(t){
  // then closes into the final curved film band. Perforations are real cutouts.
  if(t>2.45){
   const q=ease((t-2.45)/1.65),settle=ease((t-3.35)/.95),oldYaw=yaw;yaw=0;
-  const radius=mix(2.65,.95,settle),angle=(1-q)*Math.PI*2.8;
-  const yy=mix(-.70,-.27,settle)+.16*Math.sin(angle)*(1-settle),tilt=.42*(1-settle);
+  const radius=mix(1.85,.91,settle),angle=(1-q)*Math.PI*2.8;
+  const yy=mix(-.70,-.27,settle)+.16*Math.sin(angle)*(1-settle),tilt=.22+.20*(1-settle);
   ribbon.visible=Math.max(0.025,ease((t-2.45)/1.08));ribbonDark.visible=ribbon.visible;
-  draw(ribbon,0,yy,0,radius,1.10,radius,red,tilt,angle,.9,.32,.25*(1-settle));
-  draw(ribbonDark,0,yy,0,radius,1.10,radius,deepRed,tilt,angle,.38,.16,.25*(1-settle));
+  draw(ribbon,0,yy,0,radius,1.34,radius,red,tilt,angle,.9,.32,.25*(1-settle));
+  draw(ribbonDark,0,yy,0,radius,1.34,radius,deepRed,tilt,angle,.38,.16,.25*(1-settle));
   yaw=oldYaw;
  }
 }
@@ -158,14 +158,14 @@ function finish(){ if(ended)return; ended=true; cancelAnimationFrame(frame); spl
 try{ if(!reduced) initGL(); }catch(e){ gl=null; console.warn('KaramPlay intro fallback',e); }
 function tick(now){
   if(ended)return; const t=clamp((now-start)/1000,0,6); if(t>=6){ finish(); return; }
-  const reveal=ease((t-4.08)/.47);splash.style.setProperty('--kp-light-angle',`${-12+24*ease(t/5)}deg`);splash.style.setProperty('--kp-glint',`${100-100*ease((t-4.55)/.75)}%`);splash.style.setProperty('--kp-glint-alpha',String(ease((t-4.55)/.18)*(1-ease((t-5.15)/.25)))); splash.style.setProperty('--kp-bloom',String(ease((t-.05)/1.4))); splash.style.setProperty('--kp-rays',String(ease((t-1.95)/1.55)));
-  if(gl && t<4.6){ try{ render(t); }catch(e){ gl=null; console.warn(e);} }
+  const reveal=ease((t-3.72)/.63);splash.style.setProperty('--kp-light-angle',`${-12+24*ease(t/5)}deg`);splash.style.setProperty('--kp-glint',`${100-100*ease((t-4.55)/.75)}%`);splash.style.setProperty('--kp-glint-alpha',String(ease((t-4.55)/.18)*(1-ease((t-5.15)/.25)))); splash.style.setProperty('--kp-bloom',String(ease((t-.05)/1.4))); splash.style.setProperty('--kp-rays',String(ease((t-1.95)/1.55)));
+  if(gl && t<4.36){ try{ render(t); }catch(e){ gl=null; console.warn(e);} }
   canvas.style.opacity=String(gl?1-reveal:0);
   final.style.opacity=String(gl?reveal:ease((t-.4)/1.5));
-  final.style.clipPath=gl?`inset(${(1-reveal)*12}% round ${(1-reveal)*24+8}px)`:'none';
-  final.style.transform=`translate(-50%,-50%) scale(${mix(.94,1,reveal)})`;
-  brand.style.opacity=String(ease((t-4.55)/.45));
-  brand.style.transform=`translateY(${(1-ease((t-4.55)/.45))*9}px)`;
+  final.style.clipPath='none';
+  final.style.transform=`translate(-50%,-50%) scale(${mix(.82,1,reveal)})`;
+  brand.style.opacity=String(ease((t-4.25)/.42));
+  brand.style.transform=`translateY(${(1-ease((t-4.25)/.42))*9}px)`;
   splash.style.opacity=String(1-ease((t-5.5)/.5));
   frame=requestAnimationFrame(tick);
 }
