@@ -1,0 +1,8 @@
+Kütüphane aktarımı (yerel bilgisayar):
+1. ZIP'i çıkart. Python 3 yüklü olmalı.
+2. Google Cloud Console'da YouTube Data API v3 etkinleştir, API anahtarı oluştur.
+3. Bu klasörde terminal aç: python kutuphane_aktar.py
+4. Anahtarı yalnızca terminalde gir. Resmî oynatma listesi bulunması gereken dizilerde doğru yayıncıyı seç. TVmaze sayı adaylarını doğrula.
+5. İşlem library.json ve covers klasörünü günceller. Mevcut veriler korunur. Eksiklerin sayacını kontrol et.
+6. GitHub'a yalnızca index.html, version.json, library.json ve varsa covers klasörünü yükle. Anahtar ve aktarım aracı siteye gerekmez.
+TVmaze afiş ve metadata kaynağı: https://www.tvmaze.com (TVmaze atıf şartlarını gözetin). Dizi afişleri hak sahiplerine aittir. YouTube videoları indirilmez; yalnızca video kimlikleri alınır. YouTube API kotası, eksik veya engelli videolar nedeniyle tüm dizilerin otomatik tamamlanması garanti değildir. Aktarım aracı canlı API ile test edilmemiştir.
