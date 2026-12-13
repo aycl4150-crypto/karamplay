@@ -1,4 +1,1 @@
-{
-  "version": "0.4.11",
-  "notes": "Mobil sinema: görüntü oranı korunarak üst ve alt boşluklar azaltıldı."
-}
+{"version": "0.4.12", "notes": "YouTube tam ekran: sağ ve sol boşluklar eşitlendi."}
