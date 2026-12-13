@@ -56,7 +56,7 @@ function initGL(){
   if(!gl) throw Error('WebGL unavailable');
   const shader=(type,src)=>{const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s;};
   const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 model;uniform mat4 view;uniform vec3 scale;varying vec3 N;varying vec3 W;void main(){vec4 w=model*vec4(p*scale,1.0);W=w.xyz;N=normalize(mat3(model)*(n/max(scale,vec3(.001))));gl_Position=view*w;}`;
-  const fs=`precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 color;uniform float shine;uniform float gloss;void main(){vec3 n=normalize(N);vec3 l1=normalize(vec3(-2.8,4.5,5.8));vec3 l2=normalize(vec3(2.2,1.8,3.2));vec3 v=normalize(vec3(0.,0.,1.2));float d1=max(dot(n,l1),0.0);float d2=max(dot(n,l2),0.0);float amb=.47;float diff=.40*d1+.17*d2;float rim=pow(1.0-max(dot(n,v),0.0),2.8);vec3 h1=normalize(l1+v), h2=normalize(l2+v);float s1=pow(max(dot(n,h1),0.0),42.0)*shine;float s2=pow(max(dot(n,h2),0.0),18.0)*gloss;vec3 refl=vec3(.045,.035,.045)*rim;vec3 c=color*(amb+diff)+refl+vec3(s1*.45+s2*.35);gl_FragColor=vec4(c,1.0);}`;
+  const fs=`precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 color;uniform float shine;uniform float gloss;void main(){vec3 n=normalize(N);vec3 l1=normalize(vec3(-2.8,4.5,5.8));vec3 l2=normalize(vec3(2.2,1.8,3.2));vec3 v=normalize(vec3(0.,0.,1.2));float d1=max(dot(n,l1),0.0);float d2=max(dot(n,l2),0.0);float amb=.51;float diff=.38*d1+.15*d2;float rim=pow(1.0-max(dot(n,v),0.0),2.8);vec3 h1=normalize(l1+v), h2=normalize(l2+v);float s1=pow(max(dot(n,h1),0.0),42.0)*shine;float s2=pow(max(dot(n,h2),0.0),18.0)*gloss;vec3 refl=vec3(.055,.048,.055)*rim;vec3 c=color*(amb+diff)+refl+vec3(s1*.55+s2*.30);gl_FragColor=vec4(c,1.0);}`;
   program=gl.createProgram(); gl.attachShader(program,shader(gl.VERTEX_SHADER,vs)); gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(program); if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program)); gl.useProgram(program);
   const mk=(geom)=>{const inter=!!geom.interleaved; const arr=new Float32Array(geom.verts); const ind=new Uint16Array(geom.idx); const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW); const e=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ind,gl.STATIC_DRAW); return {b,e,count:ind.length,interleaved:inter,stride:inter?24:0};};
   sphere=mk(buildSphere()); box=mk(buildBox()); smile=mk(smileGeometry()); ribbon=mk(ribbonGeometry()); ribbonDark=mk(ribbonGeometry(true));
@@ -64,7 +64,7 @@ function initGL(){
 }
 const white=[.99,.985,1], black=[.03,.03,.045], red=[.96,.06,.14], deepRed=[.60,.0,.10], glowRed=[1,.18,.26];
 let rootX=0, rootY=0, yaw=0, zoom=1, camY=0, heroScale=.76;
-const U=k=>gl.getUniformLocation(program,k);
+const uniformCache={};const U=k=>uniformCache[k]||(uniformCache[k]=gl.getUniformLocation(program,k));
 function draw(mesh,x,y,z,sx,sy,sz,col,rz=0,ry=0,shine=.3,gloss=.12,localTiltX=0){
   const cy=Math.cos(yaw), syaw=Math.sin(yaw), cz=Math.cos(rz), szn=Math.sin(rz), cyr=Math.cos(ry), syr=Math.sin(ry), cx=Math.cos(localTiltX), sxn=Math.sin(localTiltX);
   const xx=rootX+(x*cy+z*syaw)*heroScale, zz=(-x*syaw+z*cy)*heroScale;
@@ -77,69 +77,67 @@ function draw(mesh,x,y,z,sx,sy,sz,col,rz=0,ry=0,shine=.3,gloss=.12,localTiltX=0)
   gl.bindBuffer(gl.ARRAY_BUFFER,mesh.b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.e);
   const ap=gl.getAttribLocation(program,'p'), an=gl.getAttribLocation(program,'n'); gl.enableVertexAttribArray(ap); gl.enableVertexAttribArray(an);
   if(mesh.interleaved){ gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0); gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);} else { gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0); gl.vertexAttribPointer(an,3,gl.FLOAT,false,0,0); }
-  gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
+  gl.drawElements(gl.TRIANGLES,Math.floor(mesh.count*(mesh.visible??1)/6)*6,gl.UNSIGNED_SHORT,0);
 }
 const orb=(...args)=>draw(sphere,...args);
 const cube=(...args)=>draw(box,...args);
 
+// Rounded connected limbs: use a capsule-like ellipsoid aligned between joints.
+function limb(a,b,r,depth,col=white){
+ const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];
+ const len=Math.hypot(dx,dy,dz), rz=Math.atan2(-dx,Math.hypot(dy,dz)), rx=Math.atan2(dz,-dy);
+ orb((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,len/2+r*.64,depth,col,rz,0,.24,.08,rx);
+}
 function render(t){
-  const rect=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.7), w=Math.max(1,Math.round(rect.width*dpr)), h=Math.max(1,Math.round(rect.height*dpr));
-  if(canvas.width!==w||canvas.height!==h){canvas.width=w; canvas.height=h;}
-  gl.viewport(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const aspect=w/h, extent=Math.max(2.12,2.12/aspect), xextent=extent*aspect;
-  const entrance=easeOutCubic(t/2.05), turn=ease((t-1.95)/.56), trans=ease((t-2.45)/1.95), walkHold=1-clamp((t-1.78)/.40,0,1);
-  const phase=t*Math.PI*3.6;
-  rootX=mix(-xextent-1.15,-.02,entrance); yaw=mix(1.03,0,turn); rootY=.025*(1-Math.cos(phase*2.0))*walkHold; camY=mix(.06,.57,trans); zoom=mix(1.0,1.33,trans);
-  gl.uniformMatrix4fv(U('view'),false,new Float32Array([zoom/xextent,0,0,0, 0,zoom/extent,0,0, 0,0,-.072,0, 0,-camY*zoom/extent,0,1]));
-
-  // shadow
-  const tmpYaw=yaw; yaw=0; orb(0,-1.56,0,.82,.028,.46,[.06,.006,.016],0,0,0,.02); yaw=tmpYaw;
-
-  const swing=Math.sin(phase)*walkHold, swing2=-swing, bob=.012*(1-Math.cos(phase*2.0))*walkHold;
-  // body + legs
-  orb(0,-.70+bob,0,.44,.60,.36,white,0,0,.22,.08,.04);
-  
-  for(const side of [-1,1]){
-    const sw=side===1?swing:swing2;
-    orb(side*.20,-1.20+.07*Math.max(0,sw)+bob,.04+sw*.20,.20,.28,.18,white,0,0,.16,.05);
-    orb(side*.22,-1.42+.10*Math.max(0,sw)+bob,.14+sw*.25,.22,.13,.28,white,0,0,.18,.05);
-    
-  }
-  // arms
-  for(const side of [-1,1]){
-    const sw=side===1?swing2:swing;
-    orb(side*.44,-.54+bob+.05*sw,.09+sw*.25,.14,.35,.15,white,-side*.36+sw*.25,0,.18,.06,.16);
-  }
-  // head
-  const headTilt=.026*Math.sin(phase)*walkHold;
-  orb(0,.34+headTilt,0,.66,.58,.52,white,0,0,.42,.14,.04);
-   // muzzle volume
-  // ears
-  for(const side of [-1,1]){
-    const earSwing=side*.18 + .06*Math.sin(phase*1.0+side*.7)*walkHold;
-    orb(side*.28,1.14,.02,.21,.76,.18,white,-earSwing,0,.34,.08,.03);
-    orb(side*.28,1.15,.17,.11,.56,.07,black,-earSwing,0,.14,.03,.02);
-  }
-  // eyes + highlights
-  const blink=1-.95*Math.exp(-Math.pow((t-2.26)/.08,2));
-  for(const side of [-1,1]){
-    orb(side*.24,.36,.46,.125,.145*blink,.085,black,0,0,.62,.20);
-    if(blink>.35) orb(side*.205,.42,.53,.028,.034,.020,[1,1,1],0,0,.40,.14);
-  }
-  // Smooth, cheerful facial details. Continuous curved mouth, not separate beads.
-  orb(0,.12,.51,.096,.062,.056,black,0,0,.20,.06);
-  orb(0,.065,.522,.025,.055,.021,black,0,0,.08,.02);
-  draw(smile,0,0,0,1,1,1,black,0,0,.10,.02);
-  // Continuous curved ribbon with real gaps in the perforation rows.
-  if(t>2.45){
-    const q=ease((t-2.45)/1.65), settle=ease((t-3.35)/.9), oldYaw=yaw; yaw=0;
-    const radius=mix(2.25,.95,settle), angle=(1-q)*Math.PI*3.4;
-    const y=mix(-.70,-.27,settle)+.12*Math.sin(angle)*(1-settle);
-    draw(ribbon,0,y,0,radius,.95,radius,red,.18*(1-settle),angle,.65,.28);
-    draw(ribbonDark,0,y,0,radius,.95,radius,deepRed,.18*(1-settle),angle,.20,.06);
-    yaw=oldYaw;
-  }
-
+ const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const aspect=w/h,extent=Math.max(2.12,2.12/aspect),xextent=extent*aspect;
+ const entry=clamp(t/2.02),travel=entry<.78?entry/.91:mix(.78/.91,1,ease((entry-.78)/.22));
+ const turn=ease((t-1.78)/.72),trans=ease((t-2.52)/1.9),walk=1-ease((t-1.67)/.39);
+ const phase=t*Math.PI*3.6; rootX=mix(-xextent-1.15,0,travel);yaw=mix(1.03,0,turn);rootY=.018*(1-Math.cos(phase*2))*walk;camY=mix(.06,.57,trans);zoom=mix(1,1.33,trans);
+ gl.uniformMatrix4fv(U('view'),false,new Float32Array([zoom/xextent,0,0,0,0,zoom/extent,0,0,0,0,-.072,0,0,-camY*zoom/extent,0,1]));
+ // Layered soft contact shadow, held on the floor instead of bobbing with the rig.
+ const oy=rootY,ya=yaw;rootY=0;yaw=0;
+ for(let i=0;i<8;i++){let a=i/7;orb(0,-1.565+i*.0004,-.08,.93-a*.49,.008,.51-a*.29,[.065-a*.047,.018-a*.010,.035-a*.022],0,0,0,0);}
+ rootY=oy;yaw=ya;
+ const bob=.009*(1-Math.cos(phase*2))*walk;
+ // Torso overlaps hips and shoulders; no separate belly plate.
+ orb(0,-.65+bob,0,.45,.65,.37,white,0,0,.25,.08,.025);
+ for(const side of [-1,1]){
+  const a=phase+(side===1?0:Math.PI), stride=Math.sin(a)*walk, lift=Math.max(0,Math.cos(a))*walk;
+  const hip=[side*.19,-.99+bob,0], knee=[side*.20,-1.19+.055*lift,.12*stride], ankle=[side*.22,-1.43+.11*lift,.24*stride];
+  limb(hip,knee,.19,.19);limb(knee,ankle,.17,.17);
+  orb(ankle[0],ankle[1]-.005,ankle[2]+.085,.22,.135,.29,white,0,0,.24,.06,-.09*stride);
+  const shoulder=[side*.34,-.31+bob,0], elbow=[side*.46,-.53+bob,-.14*stride], wrist=[side*.46,-.76+bob,-.27*stride];
+  limb(shoulder,elbow,.14,.16);limb(elbow,wrist,.132,.14);
+ }
+ const headBob=.014*Math.sin(phase*2)*walk;
+ orb(0,.34+headBob,0,.66,.58,.52,white,0,0,.42,.14);
+ for(const side of [-1,1]){
+  const sway=side*.18+.045*Math.sin(phase-side*.8)*walk;
+  orb(side*.28,1.14+headBob,.02,.21,.76,.18,white,-sway,0,.34,.08);
+  orb(side*.28,1.15+headBob,.17,.11,.56,.07,black,-sway,0,.14,.03);
+ }
+ const blink=1-.95*Math.exp(-Math.pow((t-2.26)/.08,2));
+ for(const side of [-1,1]){
+  orb(side*.24,.36+headBob,.46,.125,.145*blink,.085,black,0,0,.62,.20);
+  if(blink>.35)orb(side*.205,.42+headBob,.53,.028,.034,.020,[1,1,1],0,0,.4,.14);
+ }
+ orb(0,.12+headBob,.51,.096,.062,.056,black,0,0,.2,.06);
+ orb(0,.065+headBob,.522,.025,.055,.021,black,0,0,.08,.02);
+ draw(smile,0,headBob,0,1,1,1,black,0,0,.1,.02);
+ // Film enters as a continuous partial arc, rotates around the character in depth,
+ // then closes into the final curved film band. Perforations are real cutouts.
+ if(t>2.45){
+  const q=ease((t-2.45)/1.65),settle=ease((t-3.35)/.95),oldYaw=yaw;yaw=0;
+  const radius=mix(2.65,.95,settle),angle=(1-q)*Math.PI*2.8;
+  const yy=mix(-.70,-.27,settle)+.16*Math.sin(angle)*(1-settle),tilt=.42*(1-settle);
+  ribbon.visible=Math.max(0.025,ease((t-2.45)/1.08));ribbonDark.visible=ribbon.visible;
+  draw(ribbon,0,yy,0,radius,1.10,radius,red,tilt,angle,.9,.32,.25*(1-settle));
+  draw(ribbonDark,0,yy,0,radius,1.10,radius,deepRed,tilt,angle,.38,.16,.25*(1-settle));
+  yaw=oldYaw;
+ }
 }
 
 function playAudio(){
@@ -160,12 +158,12 @@ function finish(){ if(ended)return; ended=true; cancelAnimationFrame(frame); spl
 try{ if(!reduced) initGL(); }catch(e){ gl=null; console.warn('KaramPlay intro fallback',e); }
 function tick(now){
   if(ended)return; const t=clamp((now-start)/1000,0,6); if(t>=6){ finish(); return; }
-  const reveal=ease((t-3.95)/.60); splash.style.setProperty('--kp-bloom',String(ease((t-.05)/1.4))); splash.style.setProperty('--kp-rays',String(ease((t-1.95)/1.55)));
+  const reveal=ease((t-4.08)/.47);splash.style.setProperty('--kp-light-angle',`${-12+24*ease(t/5)}deg`);splash.style.setProperty('--kp-glint',`${100-100*ease((t-4.55)/.75)}%`);splash.style.setProperty('--kp-glint-alpha',String(ease((t-4.55)/.18)*(1-ease((t-5.15)/.25)))); splash.style.setProperty('--kp-bloom',String(ease((t-.05)/1.4))); splash.style.setProperty('--kp-rays',String(ease((t-1.95)/1.55)));
   if(gl && t<4.6){ try{ render(t); }catch(e){ gl=null; console.warn(e);} }
-  canvas.style.opacity=String(gl?1-ease((t-4.05)/.45):0);
+  canvas.style.opacity=String(gl?1-reveal:0);
   final.style.opacity=String(gl?reveal:ease((t-.4)/1.5));
-  final.style.clipPath=gl?`inset(${(1-reveal)*30}% round ${(1-reveal)*32+8}px)`:'none';
-  final.style.transform=`translate(-50%,-50%) scale(${mix(.84,1,reveal)})`;
+  final.style.clipPath=gl?`inset(${(1-reveal)*12}% round ${(1-reveal)*24+8}px)`:'none';
+  final.style.transform=`translate(-50%,-50%) scale(${mix(.94,1,reveal)})`;
   brand.style.opacity=String(ease((t-4.55)/.45));
   brand.style.transform=`translateY(${(1-ease((t-4.55)/.45))*9}px)`;
   splash.style.opacity=String(1-ease((t-5.5)/.5));
