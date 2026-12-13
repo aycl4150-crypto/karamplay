@@ -8,7 +8,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
 const mix=(a,b,t)=>a+(b-a)*t;
-let gl, program, sphere, box, frame=0, ended=false, audio=null, audioStarted=false;
+let gl, program, sphere, box, smile, ribbon, ribbonDark, frame=0, ended=false, audio=null, audioStarted=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function buildSphere(lat=30,lon=40){
@@ -22,7 +22,7 @@ function buildSphere(lat=30,lon=40){
   }
   for(let j=0;j<lat;j++) for(let i=0;i<lon;i++){
     const k=j*(lon+1)+i;
-    idx.push(k,k+lon+1,k+1,k+1,k+lon+1,k+lon+2);
+    idx.push(k,k+1,k+lon+1,k+1,k+lon+2,k+lon+1);
   }
   return {verts:v, idx};
 }
@@ -47,19 +47,23 @@ function buildBox(){
   }
   return {verts:p, idx, interleaved:true};
 }
+function smileGeometry(){
+ const verts=[],idx=[];for(const side of [-1,1]){const base=verts.length/6;for(let i=0;i<=32;i++){const u=i/32,x=side*(.012+.175*u),y=.015-.052*Math.sin(Math.PI*u)+.046*u,z=.505;const dx=side*.175,dy=-.052*Math.PI*Math.cos(Math.PI*u)+.046,len=Math.hypot(dx,dy);for(let j=0;j<=12;j++){const a=j/12*Math.PI*2,nx=-dy/len*Math.cos(a),ny=dx/len*Math.cos(a),nz=Math.sin(a);verts.push(x+.023*nx,y+.023*ny,z+.023*nz,nx,ny,nz);}}for(let i=0;i<32;i++)for(let j=0;j<12;j++){let k=base+i*13+j;idx.push(k,k+1,k+13,k+1,k+14,k+13);}}return {verts,idx,interleaved:true};}
+function ribbonGeometry(dark=false){const verts=[],idx=[];const N=192;function patch(a,b,y0,y1,rad){const k=verts.length/6;for(const [t,y] of [[a,y0],[b,y0],[b,y1],[a,y1]]){const x=Math.sin(t),z=Math.cos(t);verts.push(x*rad,y,z*rad*.73,x,0,z/.73);}idx.push(k,k+1,k+2,k,k+2,k+3);}
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2,b=(i+1)/N*Math.PI*2,j=i%12;if(!dark){patch(a,b,-.15,-.115,1);patch(a,b,.115,.15,1);if(j<3||j>8){patch(a,b,-.115,-.075,1);patch(a,b,.075,.115,1);}patch(a,b,-.075,.075,1);}else if(j>=2&&j<=9){patch(a,b,-.060,.060,1.005);}}return {verts,idx,interleaved:true};}
 function initGL(){
   gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
   if(!gl) throw Error('WebGL unavailable');
   const shader=(type,src)=>{const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s;};
   const vs=`attribute vec3 p;attribute vec3 n;uniform mat4 model;uniform mat4 view;uniform vec3 scale;varying vec3 N;varying vec3 W;void main(){vec4 w=model*vec4(p*scale,1.0);W=w.xyz;N=normalize(mat3(model)*(n/max(scale,vec3(.001))));gl_Position=view*w;}`;
-  const fs=`precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 color;uniform float shine;uniform float gloss;void main(){vec3 n=normalize(N);vec3 l1=normalize(vec3(-2.8,4.5,5.8));vec3 l2=normalize(vec3(2.2,1.8,3.2));vec3 v=normalize(vec3(0.,0.,1.2));float d1=max(dot(n,l1),0.0);float d2=max(dot(n,l2),0.0);float amb=.19;float diff=.58*d1+.22*d2;float rim=pow(1.0-max(dot(n,v),0.0),2.8);vec3 h1=normalize(l1+v), h2=normalize(l2+v);float s1=pow(max(dot(n,h1),0.0),42.0)*shine;float s2=pow(max(dot(n,h2),0.0),18.0)*gloss;vec3 refl=mix(vec3(.09,.01,.04),vec3(.32,.03,.08),rim*.65);vec3 c=color*(amb+diff)+refl+vec3(s1+s2);gl_FragColor=vec4(c,1.0);}`;
+  const fs=`precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 color;uniform float shine;uniform float gloss;void main(){vec3 n=normalize(N);vec3 l1=normalize(vec3(-2.8,4.5,5.8));vec3 l2=normalize(vec3(2.2,1.8,3.2));vec3 v=normalize(vec3(0.,0.,1.2));float d1=max(dot(n,l1),0.0);float d2=max(dot(n,l2),0.0);float amb=.47;float diff=.40*d1+.17*d2;float rim=pow(1.0-max(dot(n,v),0.0),2.8);vec3 h1=normalize(l1+v), h2=normalize(l2+v);float s1=pow(max(dot(n,h1),0.0),42.0)*shine;float s2=pow(max(dot(n,h2),0.0),18.0)*gloss;vec3 refl=vec3(.045,.035,.045)*rim;vec3 c=color*(amb+diff)+refl+vec3(s1*.45+s2*.35);gl_FragColor=vec4(c,1.0);}`;
   program=gl.createProgram(); gl.attachShader(program,shader(gl.VERTEX_SHADER,vs)); gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(program); if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program)); gl.useProgram(program);
   const mk=(geom)=>{const inter=!!geom.interleaved; const arr=new Float32Array(geom.verts); const ind=new Uint16Array(geom.idx); const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW); const e=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ind,gl.STATIC_DRAW); return {b,e,count:ind.length,interleaved:inter,stride:inter?24:0};};
-  sphere=mk(buildSphere()); box=mk(buildBox());
-  gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.clearColor(0,0,0,0);
+  sphere=mk(buildSphere()); box=mk(buildBox()); smile=mk(smileGeometry()); ribbon=mk(ribbonGeometry()); ribbonDark=mk(ribbonGeometry(true));
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.clearColor(0,0,0,0);
 }
 const white=[.99,.985,1], black=[.03,.03,.045], red=[.96,.06,.14], deepRed=[.60,.0,.10], glowRed=[1,.18,.26];
-let rootX=0, rootY=0, yaw=0, zoom=1, camY=0, heroScale=.84;
+let rootX=0, rootY=0, yaw=0, zoom=1, camY=0, heroScale=.76;
 const U=k=>gl.getUniformLocation(program,k);
 function draw(mesh,x,y,z,sx,sy,sz,col,rz=0,ry=0,shine=.3,gloss=.12,localTiltX=0){
   const cy=Math.cos(yaw), syaw=Math.sin(yaw), cz=Math.cos(rz), szn=Math.sin(rz), cyr=Math.cos(ry), syr=Math.sin(ry), cx=Math.cos(localTiltX), sxn=Math.sin(localTiltX);
@@ -68,7 +72,7 @@ function draw(mesh,x,y,z,sx,sy,sz,col,rz=0,ry=0,shine=.3,gloss=.12,localTiltX=0)
   const m00=(cy*cz*cyr-syaw*syr), m01=(cy*(cz*syr*sxn-szn*cx)-syaw*cyr*sxn), m02=(cy*(cz*syr*cx+szn*sxn)+syaw*cyr*cx);
   const m10=(szn*cyr),              m11=(szn*syr*sxn+cz*cx),              m12=(szn*syr*cx-cz*sxn);
   const m20=(-syaw*cz*cyr-cy*syr),  m21=(-syaw*(cz*syr*sxn-szn*cx)-cy*cyr*sxn), m22=(-syaw*(cz*syr*cx+szn*sxn)+cy*cyr*cx);
-  const m=[m00,m10,m20,0,m01,m11,m21,0,m02,m12,m22,0,xx,y+rootY,zz,1];
+  const m=[m00,m10,m20,0,m01,m11,m21,0,m02,m12,m22,0,xx,y*heroScale+rootY,zz,1];
   gl.uniformMatrix4fv(U('model'),false,new Float32Array(m)); gl.uniform3f(U('scale'),sx*heroScale,sy*heroScale,sz*heroScale); gl.uniform3fv(U('color'),col); gl.uniform1f(U('shine'),shine); gl.uniform1f(U('gloss'),gloss);
   gl.bindBuffer(gl.ARRAY_BUFFER,mesh.b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.e);
   const ap=gl.getAttribLocation(program,'p'), an=gl.getAttribLocation(program,'n'); gl.enableVertexAttribArray(ap); gl.enableVertexAttribArray(an);
@@ -84,32 +88,32 @@ function render(t){
   gl.viewport(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const aspect=w/h, extent=Math.max(2.12,2.12/aspect), xextent=extent*aspect;
   const entrance=easeOutCubic(t/2.05), turn=ease((t-1.95)/.56), trans=ease((t-2.45)/1.95), walkHold=1-clamp((t-1.78)/.40,0,1);
-  const phase=t*Math.PI*3.35;
-  rootX=mix(-xextent-1.15,-.02,entrance); yaw=mix(1.03,0,turn); rootY=.040*Math.sin(phase*2.0)*walkHold; camY=mix(.06,.57,trans); zoom=mix(1.0,1.33,trans);
+  const phase=t*Math.PI*3.6;
+  rootX=mix(-xextent-1.15,-.02,entrance); yaw=mix(1.03,0,turn); rootY=.025*(1-Math.cos(phase*2.0))*walkHold; camY=mix(.06,.57,trans); zoom=mix(1.0,1.33,trans);
   gl.uniformMatrix4fv(U('view'),false,new Float32Array([zoom/xextent,0,0,0, 0,zoom/extent,0,0, 0,0,-.072,0, 0,-camY*zoom/extent,0,1]));
 
   // shadow
   const tmpYaw=yaw; yaw=0; orb(0,-1.56,0,.82,.028,.46,[.06,.006,.016],0,0,0,.02); yaw=tmpYaw;
 
-  const swing=Math.sin(phase)*walkHold, swing2=-swing, bob=.03*Math.sin(phase*2.0)*walkHold;
+  const swing=Math.sin(phase)*walkHold, swing2=-swing, bob=.012*(1-Math.cos(phase*2.0))*walkHold;
   // body + legs
   orb(0,-.70+bob,0,.44,.60,.36,white,0,0,.22,.08,.04);
-  orb(0,-.79+bob,.15,.34,.47,.22,white,0,0,.18,.06,.08);
+  
   for(const side of [-1,1]){
     const sw=side===1?swing:swing2;
-    orb(side*.20,-1.20+.07*Math.max(0,sw)+bob,.04+sw*.10,.20,.28,.18,white,0,0,.16,.05);
-    orb(side*.22,-1.42+.10*Math.max(0,sw)+bob,.14+sw*.14,.22,.13,.28,white,0,0,.18,.05);
-    orb(side*.15,-1.50+bob,.26,.17,.07,.20,white,0,0,.16,.04);
+    orb(side*.20,-1.20+.07*Math.max(0,sw)+bob,.04+sw*.20,.20,.28,.18,white,0,0,.16,.05);
+    orb(side*.22,-1.42+.10*Math.max(0,sw)+bob,.14+sw*.25,.22,.13,.28,white,0,0,.18,.05);
+    
   }
   // arms
   for(const side of [-1,1]){
     const sw=side===1?swing2:swing;
-    orb(side*.44,-.54+bob+.05*sw,.09+sw*.14,.14,.35,.15,white,-side*.36+sw*.12,0,.18,.06,.16);
+    orb(side*.44,-.54+bob+.05*sw,.09+sw*.25,.14,.35,.15,white,-side*.36+sw*.25,0,.18,.06,.16);
   }
   // head
   const headTilt=.026*Math.sin(phase)*walkHold;
   orb(0,.34+headTilt,0,.66,.58,.52,white,0,0,.42,.14,.04);
-  orb(0,.15+headTilt,.32,.19,.16,.16,white,0,0,.20,.05,.00); // muzzle volume
+   // muzzle volume
   // ears
   for(const side of [-1,1]){
     const earSwing=side*.18 + .06*Math.sin(phase*1.0+side*.7)*walkHold;
@@ -119,47 +123,23 @@ function render(t){
   // eyes + highlights
   const blink=1-.95*Math.exp(-Math.pow((t-2.26)/.08,2));
   for(const side of [-1,1]){
-    orb(side*.24,.36,.46,.108,.132*blink,.085,black,0,0,.62,.20);
+    orb(side*.24,.36,.46,.125,.145*blink,.085,black,0,0,.62,.20);
     if(blink>.35) orb(side*.205,.42,.53,.028,.034,.020,[1,1,1],0,0,.40,.14);
   }
-  // nose and smooth mouth
-  orb(0,.12,.51,.096,.062,.056,black,0,0,.28,.07);
-  cube(0,.01,.52,.022,.086,.016,black,0,0,.08,.02,.00);
-  for(const side of [-1,1]){
-    cube(side*.085,-.08,.525,.105,.030,.016,black,side*.52,0,.08,.02,.00);
-    cube(side*.155,-.015,.525,.065,.024,.015,black,side*.28,0,.06,.02,.00);
-  }
-
-  // Film strip: flatter rectangular segments with perforation blocks, more ribbon-like and less bead-like.
+  // Smooth, cheerful facial details. Continuous curved mouth, not separate beads.
+  orb(0,.12,.51,.096,.062,.056,black,0,0,.20,.06);
+  orb(0,.065,.522,.025,.055,.021,black,0,0,.08,.02);
+  draw(smile,0,0,0,1,1,1,black,0,0,.10,.02);
+  // Continuous curved ribbon with real gaps in the perforation rows.
   if(t>2.45){
-    const q=ease((t-2.45)/1.45), settle=ease((t-3.35)/.90), swirl=(1-q)*Math.PI*2.9;
-    const count=Math.floor(mix(10,24,q));
-    const oldYaw=yaw; yaw=0;
-    for(let i=0;i<count;i++){
-      const p=i/Math.max(1,count-1);
-      const a=p*Math.PI*2.0+swirl;
-      const r=mix(1.36,.88,settle), y=mix(-.14+.22*Math.sin(a*1.7+t*2.2),-.19+.07*Math.cos(a*1.2),settle);
-      const x=Math.sin(a)*r, z=Math.cos(a)*r*.64;
-      const rz=a+Math.PI*.08;
-      cube(x,y,z,.155,.095,.022,red,0,rz,.50,.16);
-      cube(x,y,z+.016,.112,.063,.012,deepRed,0,rz,.08,.03);
-      const holeOffset=.078;
-      cube(x,y+holeOffset,z+.010,.020,.010,.010,[.18,.01,.03],0,rz,.02,.01);
-      cube(x,y-holeOffset,z+.010,.020,.010,.010,[.18,.01,.03],0,rz,.02,.01);
-    }
-    // Main front ribbon at settle state around the face, giving final logo feeling.
-    if(settle>.40){
-      const s=settle;
-      for(let i=0;i<11;i++){
-        const p=i/10, x=mix(-.72,.72,p), curve=Math.cos((p-.5)*Math.PI)*.12, z=.55-Math.abs(p-.5)*.16;
-        cube(x,-.32+curve*.12,z,.19,.115,.028,red,0,.02*(p-.5),.58,.18);
-        cube(x,-.32+curve*.12,z+.018,.14,.073,.013,deepRed,0,.02*(p-.5),.08,.03);
-        cube(x,-.24+curve*.12,z+.010,.024,.012,.010,[.18,.01,.03],0,0,.02,.01);
-        cube(x,-.40+curve*.12,z+.010,.024,.012,.010,[.18,.01,.03],0,0,.02,.01);
-      }
-    }
+    const q=ease((t-2.45)/1.65), settle=ease((t-3.35)/.9), oldYaw=yaw; yaw=0;
+    const radius=mix(2.25,.95,settle), angle=(1-q)*Math.PI*3.4;
+    const y=mix(-.70,-.27,settle)+.12*Math.sin(angle)*(1-settle);
+    draw(ribbon,0,y,0,radius,.95,radius,red,.18*(1-settle),angle,.65,.28);
+    draw(ribbonDark,0,y,0,radius,.95,radius,deepRed,.18*(1-settle),angle,.20,.06);
     yaw=oldYaw;
   }
+
 }
 
 function playAudio(){
@@ -182,7 +162,7 @@ function tick(now){
   if(ended)return; const t=clamp((now-start)/1000,0,6); if(t>=6){ finish(); return; }
   const reveal=ease((t-3.95)/.60); splash.style.setProperty('--kp-bloom',String(ease((t-.05)/1.4))); splash.style.setProperty('--kp-rays',String(ease((t-1.95)/1.55)));
   if(gl && t<4.6){ try{ render(t); }catch(e){ gl=null; console.warn(e);} }
-  canvas.style.opacity=String(gl?1-reveal:0);
+  canvas.style.opacity=String(gl?1-ease((t-4.05)/.45):0);
   final.style.opacity=String(gl?reveal:ease((t-.4)/1.5));
   final.style.clipPath=gl?`inset(${(1-reveal)*30}% round ${(1-reveal)*32+8}px)`:'none';
   final.style.transform=`translate(-50%,-50%) scale(${mix(.84,1,reveal)})`;
