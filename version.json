@@ -1,4 +1,4 @@
 {
-  "version": "0.5.4",
-  "notes": "Akıllı otomatik kalite göstergesi ve izlerken ekranı açık tutma eklendi."
+  "version": "0.5.5",
+  "notes": "6 saniyelik WebGL tavşan animasyonu, özgün ses ve marka açılışı."
 }
