@@ -8,7 +8,9 @@
     },
     "",
     "https://www.youtube.com/@UlanIstanbulKanalD",
-    "https://www.crew-united.com/Media/Images/704/704452/704452.entity.jpg"
+    "https://www.crew-united.com/Media/Images/704/704452/704452.entity.jpg",
+    "Bir grup dolandırıcı, İstanbul’da yeni bir hayat kurmaya çalışırken dostluk ve aşkın sınavlarından geçer.",
+    true
   ],
   [
     "Ezel",
@@ -19,7 +21,9 @@
     },
     "PLsvJ8lYSMnLufc5q0mYY_JsQS7-oplO0r",
     "https://www.youtube.com/@ezel",
-    "https://cdn.t3pedia.org/media/uploads/2025/03/26/n6kgv4CRAK2Kq0fvoCFULYhYrmcfA29Z.jpg"
+    "https://cdn.t3pedia.org/media/uploads/2025/03/26/n6kgv4CRAK2Kq0fvoCFULYhYrmcfA29Z.jpg",
+    "İhanete uğrayan Ömer, yeni bir kimlikle geçmişinin hesabını sormaya döner.",
+    true
   ],
   [
     "İçerde",
@@ -30,7 +34,9 @@
     },
     "",
     "",
-    "https://images.justwatch.com/poster/111289352/s718/icerde.jpg"
+    "https://images.justwatch.com/poster/111289352/s718/icerde.jpg",
+    "Birbirinden habersiz iki kardeş, polis ve suç dünyası arasında karşı karşıya gelir.",
+    true
   ],
   [
     "Poyraz Karayel",
@@ -39,11 +45,21 @@
     {
       "1": "TqJd3E9g_SM",
       "2": "k16JwQtScAM",
-      "3": "8wRat2PyFhA"
+      "3": "8wRat2PyFhA",
+      "4": "cEah1n3p5Fc",
+      "5": "dhpvxndV-R0",
+      "6": "OX7aEmZ0Fns",
+      "7": "dWWHhRMeW64",
+      "8": "1ywZoOvPjS0",
+      "9": "XECsw6sESp4",
+      "10": "YR2M1fCop8o",
+      "11": "b6DZAcR-YmE"
     },
     "",
     "https://www.limonproduction.com/poyraz-karayel/",
-    "https://static.tvmaze.com/uploads/images/original_untouched/63/159402.jpg"
+    "https://static.tvmaze.com/uploads/images/original_untouched/63/159402.jpg",
+    "Eski polis Poyraz, oğluna kavuşmak için bir mafya liderinin çevresine sızar ve Ayşegül’e âşık olur.",
+    true
   ],
   [
     "Kara Para Aşk",
@@ -52,7 +68,9 @@
     {},
     "",
     "https://www.youtube.com/channel/UCQ3YBTfFqOelvIjk5TLXlfQ",
-    "https://image.tmdb.org/t/p/original/keDvIAMLfUGCAF35uhEQ0hwGT6.jpg"
+    "https://image.tmdb.org/t/p/original/keDvIAMLfUGCAF35uhEQ0hwGT6.jpg",
+    "Polis Ömer ile tasarımcı Elif, yakınlarının ölümünün ardındaki sırları araştırırken birbirlerine yakınlaşır.",
+    true
   ],
   [
     "Avrupa Yakası",
@@ -61,7 +79,9 @@
     {},
     "",
     "https://www.youtube.com/channel/UCgc3VJYdM_R8oKGRuXxUbKQ",
-    "https://image.tmdb.org/t/p/original/p73Sua1a2AO6nwNpwhDrkKjBP8q.jpg"
+    "https://image.tmdb.org/t/p/original/p73Sua1a2AO6nwNpwhDrkKjBP8q.jpg",
+    "Bir moda dergisinin çalışanları ve Sütçüoğlu ailesinin gündelik hayatı komik olaylarla iç içe geçer.",
+    true
   ],
   [
     "Leyla ile Mecnun",
@@ -70,7 +90,9 @@
     {},
     "",
     "https://www.youtube.com/@leylailemecnundizisitrt",
-    "https://tr.web.img4.acsta.net/medias/nmedia/18/86/26/15/20263925.jpg"
+    "https://tr.web.img4.acsta.net/medias/nmedia/18/86/26/15/20263925.jpg",
+    "Mecnun’un Leyla’ya duyduğu aşk, absürt olaylar ve sıra dışı dostluklarla anlatılır.",
+    true
   ],
   [
     "Kiralık Aşk",
@@ -81,7 +103,9 @@
     },
     "PLjkubelVcr004SjvefsEU6fzrnTocnnLX",
     "https://www.youtube.com/@kiralikaskofficial",
-    "https://ixbt.online/live/images/original/39/99/55/2026/04/17/fa88415364.jpg"
+    "https://ixbt.online/live/images/original/39/99/55/2026/04/17/fa88415364.jpg",
+    "Defne, ailesinin borçlarını kapatmak için Ömer’i kendine âşık etme teklifini kabul eder.",
+    true
   ],
   [
     "Erkenci Kuş",
@@ -92,7 +116,9 @@
     },
     "PLy3-D0yjpJiwXtj-L-wLkbqRCNUG_ejmg",
     "https://www.youtube.com/@ErkenciKus",
-    "https://pics.filmaffinity.com/erkenci_kus-874802895-large.jpg"
+    "https://pics.filmaffinity.com/erkenci_kus-874802895-large.jpg",
+    "Yazar olmayı düşleyen Sanem, bir reklam ajansında Can ile karşılaşır.",
+    true
   ],
   [
     "Aşk Yeniden",
@@ -103,7 +129,9 @@
     },
     "",
     "https://www.youtube.com/channel/UCurhjNI9VmLfU6lA6q94o6g",
-    "https://m.media-amazon.com/images/M/MV5BYWNlNDg0NTEtYjAxNi00MjcwLWEzYTQtZThlMTQyMWJkODBkXkEyXkFqcGc%40._V1_.jpg"
+    "https://m.media-amazon.com/images/M/MV5BYWNlNDg0NTEtYjAxNi00MjcwLWEzYTQtZThlMTQyMWJkODBkXkEyXkFqcGc%40._V1_.jpg",
+    "Zeynep ve Fatih, ailelerinin baskısından kurtulmak için evliymiş gibi davranır.",
+    true
   ],
   [
     "Kurtlar Vadisi",
@@ -112,7 +140,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Arka Sokaklar",
@@ -121,7 +151,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Yargı",
@@ -130,7 +162,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Son Yaz",
@@ -139,7 +173,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Deli Yürek",
@@ -148,7 +184,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Deha",
@@ -157,7 +195,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Yalan Dünya",
@@ -166,7 +206,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Geniş Aile",
@@ -175,7 +217,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kardeş Payı",
@@ -184,7 +228,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "İşler Güçler",
@@ -193,7 +239,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Çocuklar Duymasın",
@@ -202,7 +250,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Cennet Mahallesi",
@@ -211,7 +261,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "7 Numara",
@@ -220,7 +272,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Avrupa Avrupa",
@@ -229,7 +283,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Bir Demet Tiyatro",
@@ -238,7 +294,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Sıdıka",
@@ -247,7 +305,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kaygısızlar",
@@ -256,7 +316,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Alemin Kıralı",
@@ -265,7 +327,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Sen Çal Kapımı",
@@ -274,7 +338,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Aşk Laftan Anlamaz",
@@ -283,7 +349,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Dolunay",
@@ -292,7 +360,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "No: 309",
@@ -301,7 +371,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "İnadına Aşk",
@@ -310,7 +382,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Çilek Kokusu",
@@ -319,7 +393,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Bay Yanlış",
@@ -328,7 +404,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Her Yerde Sen",
@@ -337,7 +415,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Ada Masalı",
@@ -346,7 +426,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Aşk Mantık İntikam",
@@ -355,7 +437,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Afili Aşk",
@@ -364,7 +448,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Tatlı İntikam",
@@ -373,7 +459,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "İlişki Durumu: Karışık",
@@ -382,7 +470,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Çatı Katı Aşk",
@@ -391,7 +481,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Baht Oyunu",
@@ -400,7 +492,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Senden Daha Güzel",
@@ -409,7 +503,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Ruhun Duymaz",
@@ -418,7 +514,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Ya Çok Seversen",
@@ -427,7 +525,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Benim Tatlı Yalanım",
@@ -436,7 +536,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Güzel Köylü",
@@ -445,7 +547,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "İki Yalancı",
@@ -454,7 +558,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Aşk-ı Memnu",
@@ -463,7 +569,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Yaprak Dökümü",
@@ -472,7 +580,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kuzey Güney",
@@ -481,7 +591,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kara Sevda",
@@ -490,7 +602,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Medcezir",
@@ -499,7 +613,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Adını Feriha Koydum",
@@ -508,7 +624,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Fatmagül’ün Suçu Ne?",
@@ -517,7 +635,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Öyle Bir Geçer Zaman ki",
@@ -526,7 +646,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Ufak Tefek Cinayetler",
@@ -535,7 +657,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Sadakatsiz",
@@ -544,7 +668,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Masumlar Apartmanı",
@@ -553,7 +679,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Mucize Doktor",
@@ -562,7 +690,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Anne",
@@ -571,7 +701,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kadın",
@@ -580,7 +712,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Bizim Hikaye",
@@ -589,7 +723,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kardeşlerim",
@@ -598,7 +734,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Yasak Elma",
@@ -607,7 +745,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Bir Zamanlar Çukurova",
@@ -616,7 +756,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Sen Anlat Karadeniz",
@@ -625,7 +767,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Hercai",
@@ -634,7 +778,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Güneşin Kızları",
@@ -643,7 +789,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Fazilet Hanım ve Kızları",
@@ -652,7 +800,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kızılcık Şerbeti",
@@ -661,7 +811,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Yalı Çapkını",
@@ -670,7 +822,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kızıl Goncalar",
@@ -679,7 +833,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kalp Atışı",
@@ -688,7 +844,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Aşk Ağlatır",
@@ -697,7 +855,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Elimi Bırakma",
@@ -706,7 +866,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Ateş Kuşları",
@@ -715,7 +877,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Muhteşem Yüzyıl",
@@ -724,7 +888,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Muhteşem Yüzyıl: Kösem",
@@ -733,7 +899,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Gönül Dağı",
@@ -742,7 +910,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Ekmek Teknesi",
@@ -751,7 +921,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Hayat Bilgisi",
@@ -760,7 +932,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kavak Yelleri",
@@ -769,7 +943,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Yabancı Damat",
@@ -778,7 +954,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Asmalı Konak",
@@ -787,7 +965,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Sihirli Annem",
@@ -796,7 +976,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Bez Bebek",
@@ -805,7 +987,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Acemi Cadı",
@@ -814,7 +998,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Koçum Benim",
@@ -823,7 +1009,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Güneşi Beklerken",
@@ -832,7 +1020,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Duy Beni",
@@ -841,7 +1031,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Tozluyaka",
@@ -850,7 +1042,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "4N1K İlk Aşk",
@@ -859,7 +1053,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Pis Yedili",
@@ -868,7 +1064,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Küçük Sırlar",
@@ -877,7 +1075,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Kırgın Çiçekler",
@@ -886,7 +1086,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Sol Yanım",
@@ -895,7 +1097,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Darmaduman",
@@ -904,7 +1108,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Adı Efsane",
@@ -913,7 +1119,9 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ],
   [
     "Bir Litre Gözyaşı",
@@ -922,6 +1130,8 @@
     {},
     "",
     "",
-    ""
+    "",
+    "",
+    false
   ]
 ]
