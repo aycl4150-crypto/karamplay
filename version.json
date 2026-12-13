@@ -1,1 +1,4 @@
-{"version": "0.5.3", "notes": "Kompakt giriş ekranı ve 5 saniyelik sinematik açılış."}
+{
+  "version": "0.5.4",
+  "notes": "Akıllı otomatik kalite göstergesi ve izlerken ekranı açık tutma eklendi."
+}
