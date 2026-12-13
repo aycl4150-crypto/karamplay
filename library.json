@@ -48,7 +48,13 @@
     "https://www.youtube.com/@UlanIstanbulKanalD",
     "https://www.crew-united.com/Media/Images/704/704452/704452.entity.jpg",
     "Bir grup dolandırıcı, İstanbul’da yeni bir hayat kurmaya çalışırken dostluk ve aşkın sınavlarından geçer.",
-    true
+    true,
+    {
+      "year": 2014,
+      "imdb": 7.3,
+      "votes": 7632,
+      "source": "https://www.imdb.com/de/list/ls542735140/"
+    }
   ],
   [
     "Ezel",
@@ -131,7 +137,13 @@
     "https://www.youtube.com/@ezel",
     "https://cdn.t3pedia.org/media/uploads/2025/03/26/n6kgv4CRAK2Kq0fvoCFULYhYrmcfA29Z.jpg",
     "İhanete uğrayan Ömer, yeni bir kimlikle geçmişinin hesabını sormaya döner.",
-    true
+    true,
+    {
+      "year": 2009,
+      "imdb": 8.6,
+      "votes": 45000,
+      "source": "https://www.imdb.com/list/ls039432302/"
+    }
   ],
   [
     "İçerde",
@@ -182,7 +194,13 @@
     "",
     "https://images.justwatch.com/poster/111289352/s718/icerde.jpg",
     "Birbirinden habersiz iki kardeş, polis ve suç dünyası arasında karşı karşıya gelir.",
-    true
+    true,
+    {
+      "year": 2016,
+      "imdb": 8.1,
+      "votes": 23000,
+      "source": "https://www.imdb.com/list/ls565466367/"
+    }
   ],
   [
     "Poyraz Karayel",
@@ -276,7 +294,13 @@
     "https://www.limonproduction.com/poyraz-karayel/",
     "https://static.tvmaze.com/uploads/images/original_untouched/63/159402.jpg",
     "Eski polis Poyraz, oğluna kavuşmak için bir mafya liderinin çevresine sızar ve Ayşegül’e âşık olur.",
-    true
+    true,
+    {
+      "year": 2015,
+      "imdb": 8.2,
+      "votes": 11338,
+      "source": "https://www.imdb.com/de/list/ls542735140/"
+    }
   ],
   [
     "Kara Para Aşk",
@@ -292,7 +316,10 @@
     "https://www.youtube.com/channel/UCQ3YBTfFqOelvIjk5TLXlfQ",
     "https://image.tmdb.org/t/p/original/keDvIAMLfUGCAF35uhEQ0hwGT6.jpg",
     "Polis Ömer ile tasarımcı Elif, yakınlarının ölümünün ardındaki sırları araştırırken birbirlerine yakınlaşır.",
-    true
+    true,
+    {
+      "year": 2014
+    }
   ],
   [
     "Avrupa Yakası",
@@ -494,7 +521,10 @@
     "https://www.youtube.com/channel/UCgc3VJYdM_R8oKGRuXxUbKQ",
     "https://image.tmdb.org/t/p/original/p73Sua1a2AO6nwNpwhDrkKjBP8q.jpg",
     "Bir moda dergisinin çalışanları ve Sütçüoğlu ailesinin gündelik hayatı komik olaylarla iç içe geçer.",
-    true
+    true,
+    {
+      "year": 2004
+    }
   ],
   [
     "Leyla ile Mecnun",
@@ -609,7 +639,13 @@
     "https://www.youtube.com/@leylailemecnundizisitrt",
     "https://tr.web.img4.acsta.net/medias/nmedia/18/86/26/15/20263925.jpg",
     "Mecnun’un Leyla’ya duyduğu aşk, absürt olaylar ve sıra dışı dostluklarla anlatılır.",
-    true
+    true,
+    {
+      "year": 2011,
+      "imdb": 9,
+      "votes": 104000,
+      "source": "https://www.imdb.com/list/ls039432302/"
+    }
   ],
   [
     "Kiralık Aşk",
@@ -690,7 +726,10 @@
     "https://www.youtube.com/@kiralikaskofficial",
     "https://ixbt.online/live/images/original/39/99/55/2026/04/17/fa88415364.jpg",
     "Defne, ailesinin borçlarını kapatmak için Ömer’i kendine âşık etme teklifini kabul eder.",
-    true
+    true,
+    {
+      "year": 2015
+    }
   ],
   [
     "Erkenci Kuş",
@@ -753,7 +792,13 @@
     "https://www.youtube.com/@ErkenciKus",
     "https://tr.web.img3.acsta.net/c_310_420/pictures/18/09/19/11/08/2042227.jpg",
     "Yazar olmayı düşleyen Sanem, bir reklam ajansında Can ile karşılaşır.",
-    true
+    true,
+    {
+      "year": 2018,
+      "imdb": 7.3,
+      "votes": 13700,
+      "source": "https://feelm.org/series/erkenci-kus-2018"
+    }
   ],
   [
     "Aşk Yeniden",
@@ -824,7 +869,10 @@
     "https://www.youtube.com/channel/UCurhjNI9VmLfU6lA6q94o6g",
     "https://m.media-amazon.com/images/M/MV5BYWNlNDg0NTEtYjAxNi00MjcwLWEzYTQtZThlMTQyMWJkODBkXkEyXkFqcGc%40._V1_.jpg",
     "Zeynep ve Fatih, ailelerinin baskısından kurtulmak için evliymiş gibi davranır.",
-    true
+    true,
+    {
+      "year": 2015
+    }
   ],
   [
     "Kurtlar Vadisi",
@@ -932,8 +980,14 @@
     "PLOFoevjhe1HX4HquOBEASUtK_DTfqJSMX",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/62/155837.jpg",
-    "",
-    true
+    "Gizli bir görev için kimliğini değiştiren Polat Alemdar, mafyanın içine sızarak suç dünyasının arkasındaki güç ilişkilerini ortaya çıkarmaya çalışır.",
+    true,
+    {
+      "year": 2003,
+      "imdb": 8.3,
+      "votes": 28000,
+      "source": "https://www.imdb.com/list/ls593643596/"
+    }
   ],
   [
     "Arka Sokaklar",
@@ -1660,8 +1714,11 @@
     "PLpkURSHo_FmJDrzqyuG-XmfQQjnDbbkee",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/471/1179071.jpg",
-    "",
-    false
+    "İstanbul Emniyetinde Rıza Baba'nın yönetimindeki ekip, farklı suçlarla mücadele ederken aile hayatları ve mesleğin getirdiği zorluklarla yüzleşir.",
+    false,
+    {
+      "year": 2006
+    }
   ],
   [
     "Yargı",
@@ -1767,8 +1824,11 @@
     "PLqPknCRryunFbxrBlMftfOqLolEqcPDCL",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/355/889613.jpg",
-    "",
-    true
+    "Savcı Ilgaz ve avukat Ceylin, bir cinayet soruşturması nedeniyle birlikte çalışmak zorunda kalır. Olay ilerledikçe ailelerinin sırları ve adalet anlayışları sınanır.",
+    true,
+    {
+      "year": 2021
+    }
   ],
   [
     "Son Yaz",
@@ -1778,8 +1838,11 @@
     "PL_dXY7jVAn4Kr3qU8oSSH88Moj29QnI8q",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/290/726057.jpg",
-    "",
-    true
+    "Savcı Selim Kara, tehlikeli bir suç örgütünün liderinin oğlu Akgün'ü koruması altına alır. Akgün'ün aileye dahil olması, herkesin hayatını değiştirir.",
+    true,
+    {
+      "year": 2021
+    }
   ],
   [
     "Deli Yürek",
@@ -1903,8 +1966,11 @@
     "PLrd9kF7Kd59_9WkCauHZTETNyzbwS3aAd",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/62/155838.jpg",
-    "",
-    true
+    "Askerlikten dönen Yusuf Miroğlu, çevresindeki haksızlıklara karşı mücadele ederken suç dünyasının ve geçmişten gelen hesapların içine çekilir.",
+    true,
+    {
+      "year": 1998
+    }
   ],
   [
     "Deha",
@@ -1946,8 +2012,11 @@
     "PLCQjsvVxvJtRpraU8khqSJoqRCoNCOWpI",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/532/1330387.jpg",
-    "",
-    true
+    "Matematik dehası Devran, yıllar önce ailesini terk eden babası İskender'le yeniden karşı karşıya gelir. Ailesini korumak isterken kendisini bir hesaplaşmanın içinde bulur.",
+    true,
+    {
+      "year": 2024
+    }
   ],
   [
     "Yalan Dünya",
@@ -2048,8 +2117,11 @@
     "PLkqqLwNlIfFKqbFmpXvIC4uO9-BZpWzPh",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/66/166808.jpg",
-    "",
-    true
+    "Oyuncu Deniz'in Cihangir'deki yeni hayatı, geleneksel Kocabaş ailesinin yaşamıyla kesişir. Birbirinden farklı karakterlerin komik ilişkileri mahalleyi karıştırır.",
+    true,
+    {
+      "year": 2012
+    }
   ],
   [
     "Geniş Aile",
@@ -2117,8 +2189,11 @@
     "PL6nM1RK5nFKejf4MEg0KpRtsMlTK5luSl",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/247/617551.jpg",
-    "",
-    true
+    "Sorumsuz ama iyi kalpli Cevahir, mahallesinde ailesiyle yaşarken eski aşkı Şukufe'yi yeniden kazanmak ister. Rakibi Koyu Bilal'le rekabeti türlü komik olaylara yol açar.",
+    true,
+    {
+      "year": 2009
+    }
   ],
   [
     "Kardeş Payı",
@@ -2164,8 +2239,11 @@
     "PLE-zVlelcHZxTkr4hophSQNuo5Q9_LUPK",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/61/152655.jpg",
-    "",
-    true
+    "Tesisatçı kardeşler Metin ve Ali, dünyayı değiştireceğine inandıkları bir buluş üzerinde çalışır. Aileleri ve mahalle sakinleriyle yaşadıkları olaylar işlerini iyice karıştırır.",
+    true,
+    {
+      "year": 2014
+    }
   ],
   [
     "İşler Güçler",
@@ -2181,8 +2259,11 @@
     "PLUaC5tExXKZc",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/61/152659.jpg",
-    "",
-    true
+    "Ahmet, Murat ve Sadi adlı üç oyuncu, hayallerindeki sinema filmini çekebilmek için para kazanmaya çalışır. Televizyon sektöründeki maceraları absürt olaylara dönüşür.",
+    true,
+    {
+      "year": 2012
+    }
   ],
   [
     "Çocuklar Duymasın",
@@ -2352,8 +2433,11 @@
     "PLK3wE8noRMPk0JiM9bZ8gufBXSs-oKxB5",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/157/393461.jpg",
-    "",
-    false
+    "Haluk ve Meltem, çocukları ve yakın çevreleriyle birlikte evlilik, aile ve gündelik hayatın değişen alışkanlıklarıyla uğraşır.",
+    false,
+    {
+      "year": 2002
+    }
   ],
   [
     "Cennet Mahallesi",
@@ -2482,8 +2566,14 @@
     "PLO9phVMczbkQ",
     "",
     "https://tr.web.img2.acsta.net/r_1280_720/medias/nmedia/18/82/68/04/19631602.jpg",
-    "",
-    true
+    "Aynı mahallede yaşayan Sultan ve Ferhat birbirlerini sever, ancak aileleri arasındaki çekişme kavuşmalarını zorlaştırır. Müzik ve komedi mahalle hayatına eşlik eder.",
+    true,
+    {
+      "year": 2004,
+      "excluded": [
+        43
+      ]
+    }
   ],
   [
     "Avrupa Avrupa",
@@ -2585,8 +2675,11 @@
     "PLf8LqY76K8HA5-MeoR5EMKEKClYAakIXU",
     "",
     "https://tr.web.img2.acsta.net/c_310_420/medias/nmedia/18/86/26/83/19832270.jpg",
-    "",
-    false
+    "Türkiye'nin Avrupa Birliği üyeliği beklentisi etrafında şekillenen bir apartman hayatında, farklı düşüncelere sahip aileler komik anlaşmazlıklar yaşar.",
+    false,
+    {
+      "year": 2011
+    }
   ],
   [
     "Bir Demet Tiyatro",
@@ -2747,8 +2840,11 @@
     "PLZWFVnw5LjjzX3DISx9LRJrN75nN6rA-l",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/640/1600628.jpg",
-    "",
-    true
+    "Lütfiye, Mükremin ve çevrelerindeki sıra dışı karakterlerin mahallede yaşadıkları olaylar, skeçler ve toplumsal mizahla anlatılır.",
+    true,
+    {
+      "year": 1995
+    }
   ],
   [
     "Kaygısızlar",
@@ -2838,8 +2934,11 @@
     "PL6nM1RK5nFKdCKNYfTGdrgevdxn8K1C9Z",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/640/1600457.jpg",
-    "",
-    false
+    "Kaygısız ailesinin kalabalık ve hareketli hayatı, geçim sıkıntıları, aile ilişkileri ve komik yanlış anlaşılmalarla şekillenir.",
+    false,
+    {
+      "year": 1994
+    }
   ],
   [
     "Alemin Kıralı",
@@ -2917,8 +3016,11 @@
     "PLOVNZpbGDoUJ9vib_rr6qr4fccnlDk5z3",
     "",
     "https://tr.web.img2.acsta.net/c_310_420/medias/nmedia/18/85/88/74/19810330.jpg",
-    "",
-    false
+    "Aslan Kıral, eşi ve kızlarıyla yaşadığı evde kendi otoritesini kurmaya çalışır. Kalabalık ailesiyle yaşadığı anlaşmazlıklar komik sonuçlar doğurur.",
+    false,
+    {
+      "year": 2011
+    }
   ],
   [
     "Sen Çal Kapımı",
@@ -2930,8 +3032,14 @@
     "PLFnn1C5aaJ8auwsEHJXIx4G7KIIvZjXRI",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/265/662633.jpg",
-    "",
-    true
+    "Eda, eğitim hayallerini engellediğini düşündüğü iş insanı Serkan Bolat'la karşılaşır. Aralarındaki sahte nişan anlaşması zamanla beklenmedik duygulara dönüşür.",
+    true,
+    {
+      "year": 2020,
+      "imdb": 7.3,
+      "votes": 26000,
+      "source": "https://www.edgepedia.org/sen-cal-kap-m"
+    }
   ],
   [
     "Aşk Laftan Anlamaz",
@@ -2973,8 +3081,11 @@
     "PLjMl9wxhXwUoWG4xiWgT6fWH8ixFZIVJd",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/64/161037.jpg",
-    "",
-    true
+    "Hayat, İstanbul'da iş bulmaya çalışırken bir yanlış anlaşılma sonucu Murat'ın şirketinde çalışmaya başlar. Sakladığı kimliği ve gelişen aşkı hayatını karmaşıklaştırır.",
+    true,
+    {
+      "year": 2016
+    }
   ],
   [
     "Dolunay",
@@ -2986,8 +3097,11 @@
     "PLguVCtIx1ZQEy8_Zs7Z0vJBg1enUknltk",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/122/306140.jpg",
-    "",
-    true
+    "Aşçı Nazlı, iş insanı Ferit'in evinde çalışmaya başlar. Ferit'in ailesinde yaşanan olaylar ikisini yakınlaştırırken aralarındaki farklılıklar ilişkilerini zorlar.",
+    true,
+    {
+      "year": 2017
+    }
   ],
   [
     "No: 309",
@@ -3002,8 +3116,11 @@
     "PLQ8nbUkXJxGg",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/64/161036.jpg",
-    "",
-    true
+    "Lale ile Onur, yanlış anlaşılmayla başlayan bir buluşmanın ardından hayatlarını değiştiren bir durumla karşılaşır. Ailelerinin beklentileri ikisini birbirine yaklaştırır.",
+    true,
+    {
+      "year": 2016
+    }
   ],
   [
     "İnadına Aşk",
@@ -3018,8 +3135,14 @@
     "PLLTtnaChJBNzJyEmhgIP0JQxhSkSfZjzQ",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/64/160947.jpg",
-    "",
-    true
+    "Defne, işe başladığı teknoloji şirketinin yöneticisi Yalın'la sürekli çatışır. Bu çekişme, ailelerinin de dahil olduğu eğlenceli bir aşk hikâyesine dönüşür.",
+    true,
+    {
+      "year": 2015,
+      "imdb": 5.9,
+      "votes": 2258,
+      "source": "https://www.imdb.com/de/list/ls542735140/"
+    }
   ],
   [
     "Çilek Kokusu",
@@ -3053,8 +3176,11 @@
     "PLFSxbCLgldKb1a_ATqD5BdvGCO2dh0s8x",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/61/154082.jpg",
-    "",
-    true
+    "Pastacı olmayı hayal eden Aslı, zengin ve rahatına düşkün Burak'la karşılaşır. Bodrum'da yeniden kesişen yolları, tartışmalarla başlayan bir aşka dönüşür.",
+    true,
+    {
+      "year": 2015
+    }
   ],
   [
     "Bay Yanlış",
@@ -3079,8 +3205,11 @@
     "PLex3DPCIuy8M",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/262/655507.jpg",
-    "",
-    true
+    "Aşkta hayal kırıklığı yaşayan Ezgi, komşusu Özgür'den ilişki konusunda yardım ister. İkili arasındaki anlaşma zamanla gerçek duyguların ortaya çıkmasına neden olur.",
+    true,
+    {
+      "year": 2020
+    }
   ],
   [
     "Aşk Mantık İntikam",
@@ -3092,8 +3221,11 @@
     "PLAlx0lpVRuuBJJadbkt2IuBHSZLkKcKoG",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/500/1251886.jpg",
-    "",
-    true
+    "Esra, boşandığı eşi Ozan'ın başarılı bir girişimci olduğunu öğrenince onun şirketinde çalışmaya başlar. Geçmişteki hesaplaşmaları eski duygularını yeniden canlandırır.",
+    true,
+    {
+      "year": 2021
+    }
   ],
   [
     "Tatlı İntikam",
@@ -3134,8 +3266,11 @@
     "PL6nM1RK5nFKcj74mrH_Uuc42TGfX2HEp2",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/61/152696.jpg",
-    "",
-    true
+    "Pelin, düğününde terk edilince geçmişte kalbini kırdığı Tankut'tan özür dilemeye karar verir. Artık başarılı bir şef olan Tankut'la karşılaşması yeni bir başlangıç olur.",
+    true,
+    {
+      "year": 2016
+    }
   ],
   [
     "Baht Oyunu",
@@ -3149,8 +3284,11 @@
     "PLoIy9e42yPDn-mHCuQrFTXU0BRC_IRBxs",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/647/1619701.jpg",
-    "",
-    true
+    "İlk aşkıyla evlenmezse mutsuz olacağına inanan Ada, evliliğini kurtarmaya çalışırken Bora'nın yanında işe başlar. İnançlarıyla gerçek duyguları arasında kalır.",
+    true,
+    {
+      "year": 2021
+    }
   ],
   [
     "Benim Tatlı Yalanım",
@@ -3189,8 +3327,11 @@
     "PLE_isA1wLo78tbRzNvU-_UHYl1FFiMo1U",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/201/503071.jpg",
-    "",
-    true
+    "Nejat, küçük kızına annesi hakkında söylediği yalanı sürdürmek için Suna'dan yardım ister. Bu anlaşma zamanla üçünün hayatında sıcak bir aile hikâyesine dönüşür.",
+    true,
+    {
+      "year": 2019
+    }
   ],
   [
     "Aşk-ı Memnu",
@@ -3206,8 +3347,11 @@
     "PLcrYdKVzfF1TWq7lFWAYJWNT8Hhrl_TqM",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/65/163091.jpg",
-    "",
-    true
+    "Varlıklı Adnan'la evlenen Bihter, yeni ailesinin içinde Adnan'ın yeğeni Behlül'e karşı duygular beslemeye başlar. Yasak aşk, aile ilişkilerini ve sadakati sınar.",
+    true,
+    {
+      "year": 2008
+    }
   ],
   [
     "Yaprak Dökümü",
@@ -3392,8 +3536,11 @@
     "PLVxfBEU9q9SI4WMoxAcGwCeH5tZ58IZMY",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/48/120922.jpg",
-    "",
-    true
+    "Ali Rıza Bey ve ailesi İstanbul'a taşındıktan sonra ekonomik güçlükler ve değişen değerlerle karşılaşır. Çocuklarının seçimleri ailenin birliğini zorlar.",
+    true,
+    {
+      "year": 2006
+    }
   ],
   [
     "Kuzey Güney",
@@ -3484,8 +3631,11 @@
     "PLfQotdmGfCty3w2e8CHPspq1FWNQcrHMa",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/59/149055.jpg",
-    "",
-    true
+    "Birbirinden çok farklı iki kardeş olan Kuzey ve Güney'in hayatları bir kaza sonrasında değişir. Aşk, rekabet ve aile bağları onları karşı karşıya getirir.",
+    true,
+    {
+      "year": 2011
+    }
   ],
   [
     "Kara Sevda",
@@ -3570,8 +3720,14 @@
     "PLwjf4vKFw7V0L0FKF4JDy8KMEHDC9Uyzb",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/76/191358.jpg",
-    "",
-    true
+    "Mütevazı bir aileden gelen Kemal ile varlıklı Nihan'ın aşkı, aile baskısı ve Emir'in müdahaleleri nedeniyle engellerle karşılaşır.",
+    true,
+    {
+      "year": 2015,
+      "imdb": 7.4,
+      "votes": 12480,
+      "source": "https://muvyapp.com/tr/tv/65555"
+    }
   ],
   [
     "Medcezir",
@@ -3659,8 +3815,11 @@
     "PLMIWJTb6xqGpTAesMAHzS0j9xQbTNuy87",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/64/161868.jpg",
-    "",
-    true
+    "Zorlu bir mahallede büyüyen Yaman, avukat Selim'in yardımıyla varlıklı bir çevreye adım atar. Mira'yla tanışması yeni hayatını ve geleceğe dair umutlarını değiştirir.",
+    true,
+    {
+      "year": 2013
+    }
   ],
   [
     "Adını Feriha Koydum",
@@ -3670,8 +3829,11 @@
     "PLcD5SoBduEo-dQhomhAkfERH8bX8_kBbT",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/65/163789.jpg",
-    "",
-    true
+    "Kapıcı ailesinin kızı Feriha, bursla girdiği üniversitede kendisini zengin biri olarak tanıtır. Emir'e âşık olunca sakladığı gerçeklerle yüzleşmek zorunda kalır.",
+    true,
+    {
+      "year": 2011
+    }
   ],
   [
     "Fatmagül’ün Suçu Ne?",
@@ -3762,8 +3924,14 @@
     "PLweIBIpn_rFh_Fy8Dr5krIUZC7eQBLTc_",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/65/163012.jpg",
-    "",
-    true
+    "Cinsel saldırıya uğrayan Fatmagül, kendisine dayatılan evlilik ve toplumsal baskıyla mücadele ederken adalet arar ve hayatını yeniden kurmaya çalışır.",
+    true,
+    {
+      "year": 2010,
+      "imdb": 6,
+      "votes": 8900,
+      "source": "https://www.imdb.com/fr-ca/list/ls526501035/"
+    }
   ],
   [
     "Öyle Bir Geçer Zaman ki",
@@ -3894,8 +4062,14 @@
     "PLfz5oi8eWMZu-_rUQOOFfeVpieQhz8uQx",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/66/167482.jpg",
-    "",
-    true
+    "1960'ların sonlarında kaptan Ali'nin ailesi, evlilikte yaşanan kırılmaların ardından parçalanma tehlikesiyle karşılaşır. Cemile ve çocukları hayatlarını yeniden kurmaya çalışır.",
+    true,
+    {
+      "year": 2010,
+      "imdb": 7.1,
+      "votes": 7000,
+      "source": "https://www.imdb.com/fr-ca/list/ls024664566/"
+    }
   ],
   [
     "Ufak Tefek Cinayetler",
@@ -3951,8 +4125,14 @@
     "PLMleHFOtPslnSoI2DjFxeF36smreTmaEB",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/130/325880.jpg",
-    "",
-    true
+    "Yıllar sonra yeniden bir araya gelen dört eski arkadaşın kusursuz görünen hayatlarının ardında rekabet, sırlar ve geçmişten kalan hesaplar vardır.",
+    true,
+    {
+      "year": 2017,
+      "imdb": 7.3,
+      "votes": 3900,
+      "source": "https://www.imdb.com/hi/list/ls546985526/"
+    }
   ],
   [
     "Sadakatsiz",
@@ -3964,8 +4144,11 @@
     "PLl9kuuBU9PilnQA8Ldcwv6BCEL8LiqqHs",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/274/687263.jpg",
-    "",
-    true
+    "Doktor Asya, eşinin kendisini aldattığını öğrenince kurduğu hayatın gerçeklerini sorgular. Ailesini ve kendi geleceğini korumak için mücadele eder.",
+    true,
+    {
+      "year": 2020
+    }
   ],
   [
     "Masumlar Apartmanı",
@@ -4047,8 +4230,11 @@
     "PLnxHdTRv2OBc4ep-93_w2Q8svvmxrl7_T",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/357/892545.jpg",
-    "",
-    true
+    "Han, kız kardeşleriyle birlikte geçmiş travmaların şekillendirdiği bir evde yaşar. İnci'nin hayatına girmesi ailedeki dengeleri ve saklanan sorunları görünür kılar.",
+    true,
+    {
+      "year": 2020
+    }
   ],
   [
     "Mucize Doktor",
@@ -4058,8 +4244,11 @@
     "PL-7iGZuTI1FIZI6CznFkFuRi3JS7v0Vzm",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/477/1194240.jpg",
-    "",
-    true
+    "Otizmli ve savant sendromlu genç doktor Ali Vefa, cerrahi asistanı olarak başladığı hastanede önyargılarla mücadele eder ve yeteneklerini ortaya koyar.",
+    true,
+    {
+      "year": 2019
+    }
   ],
   [
     "Anne",
@@ -4103,8 +4292,11 @@
     "PLdgJnoeie6oARK0PacqVtRFzsUF9JKfuI",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/81/203663.jpg",
-    "",
-    true
+    "Öğretmen Zeynep, öğrencisi Melek'in kötü muamele gördüğünü fark eder. Onu korumak için aldığı karar ikisinin de hayatını kökten değiştirir.",
+    true,
+    {
+      "year": 2016
+    }
   ],
   [
     "Kadın",
@@ -4114,8 +4306,11 @@
     "PLyW9ao2ou8x66-DJT4pxXNIznAISxvBR9",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/131/327624.jpg",
-    "",
-    true
+    "Eşini kaybettiğini düşünen Bahar, iki çocuğuyla birlikte geçim sıkıntılarına ve aile sorunlarına rağmen ayakta kalmaya çalışır.",
+    true,
+    {
+      "year": 2017
+    }
   ],
   [
     "Bizim Hikaye",
@@ -4125,8 +4320,11 @@
     "PLLEbhkoXBNjxNF-nb5oiu3mqPancZkD2O",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/147/368562.jpg",
-    "",
-    true
+    "Filiz, sorumsuz babası nedeniyle kardeşlerinin bakımını üstlenir. Ailesini bir arada tutmaya çalışırken hayatına giren Barış'la yeni duygular yaşar.",
+    true,
+    {
+      "year": 2017
+    }
   ],
   [
     "Kardeşlerim",
@@ -4269,8 +4467,11 @@
     "PLTLp6QTqSRy8ZpihQ0c4U9CJmTLxYBPG2",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/297/742631.jpg",
-    "",
-    true
+    "Anne ve babalarını kaybeden dört kardeş, birbirlerine tutunarak hayatlarını sürdürmeye çalışır. Okulda karşılaştıkları farklı yaşamlar ve aile sırları mücadelelerini zorlaştırır.",
+    true,
+    {
+      "year": 2021
+    }
   ],
   [
     "Yasak Elma",
@@ -4280,8 +4481,11 @@
     "PL5lvu13_TMfD2zL1SeVQva0b0Cwu11vjw",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/366/916950.jpg",
-    "",
-    true
+    "Birbirinden farklı hayalleri olan Zeynep ve Yıldız kardeşler, İstanbul'un varlıklı çevreleriyle tanışır. Aşk, para ve güç mücadeleleri hayatlarını değiştirir.",
+    true,
+    {
+      "year": 2018
+    }
   ],
   [
     "Bir Zamanlar Çukurova",
@@ -4433,8 +4637,11 @@
     "PLuHVBmVfl-DCarzH9t3K-NuGBlKs88jUs",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/165/414709.jpg",
-    "",
-    true
+    "Züleyha ve Yılmaz, geçmişlerinden kaçarak Adana'da yeni bir hayat kurmaya çalışır. Yaman ailesinin çiftliğinde karşılaştıkları güç ilişkileri aşklarını sınar.",
+    true,
+    {
+      "year": 2018
+    }
   ],
   [
     "Sen Anlat Karadeniz",
@@ -4488,8 +4695,11 @@
     "PLi1026PfRpeXjDH305KzfUDNBSqKA7_Y1",
     "",
     "https://tr.web.img4.acsta.net/r_1280_720/pictures/18/02/14/12/49/1254036.jpg",
-    "",
-    true
+    "Yıllarca şiddet gören Nefes, oğluyla birlikte kaçmaya çalışırken Tahir'den yardım görür. Karadeniz'de özgür ve güvenli bir yaşam kurmak için mücadele eder.",
+    true,
+    {
+      "year": 2018
+    }
   ],
   [
     "Hercai",
@@ -4569,8 +4779,11 @@
     "PL9CjazF9Elyubs1m1YiI3Ycb8f26X8C5u",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/188/470745.jpg",
-    "",
-    true
+    "Miran, ailesinin intikamını almak için Reyyan'la yakınlaşır. Ancak gerçek duygular geliştikçe geçmişten gelen düşmanlıklar ve aile sırları sorgulanır.",
+    true,
+    {
+      "year": 2019
+    }
   ],
   [
     "Güneşin Kızları",
@@ -4620,8 +4833,11 @@
     "PLo03MOjWKDUTpDpfLh-gXCsg_26MdJx1e",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/63/159409.jpg",
-    "",
-    true
+    "Üç kızıyla yaşayan Güneş, Haluk'la evlenerek İstanbul'da yeni bir hayata başlar. İki ailenin birleşmesi gençlerin aşklarını ve gizli kalmış geçmişi gündeme getirir.",
+    true,
+    {
+      "year": 2015
+    }
   ],
   [
     "Kızılcık Şerbeti",
@@ -4782,8 +4998,11 @@
     "PLusr3qjmF4tA8NqLIba4SEhtyWkL9G6uz",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/596/1490153.jpg",
-    "",
-    false
+    "Doğa ve Fatih'in evliliği, farklı yaşam tarzlarına ve değerlere sahip iki aileyi bir araya getirir. Aileler arasındaki anlaşmazlıklar ilişkileri sınar.",
+    false,
+    {
+      "year": 2022
+    }
   ],
   [
     "Yalı Çapkını",
@@ -4799,8 +5018,11 @@
     "PL3qZLHWaEvNnR6XxdqXvJqEXpuG6F_pzj",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/562/1405288.jpg",
-    "",
-    true
+    "Sorumsuz Ferit, ailesinin kararıyla Seyran'la evlenir. İkili, geleneksel aile düzeni ve kendi istekleri arasında bir ilişki kurmaya çalışır.",
+    true,
+    {
+      "year": 2022
+    }
   ],
   [
     "Kızıl Goncalar",
@@ -4810,8 +5032,11 @@
     "PLgP_RgprJFegucBkLgTzIRrinOJ1EGSOQ",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/502/1257446.jpg",
-    "",
-    true
+    "Psikiyatrist Levent ile muhafazakâr bir çevrede yaşayan Meryem'in yolları kesişir. İnanç, eğitim ve aile baskısı etrafındaki çatışmalar hayatlarını etkiler.",
+    true,
+    {
+      "year": 2023
+    }
   ],
   [
     "Muhteşem Yüzyıl",
@@ -4821,8 +5046,14 @@
     "PLhs6M1ctjWI-risQRmf_fZy1d2a4donGU",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/23/58121.jpg",
-    "",
-    true
+    "Kanuni Sultan Süleyman döneminde saraya getirilen Hürrem, Osmanlı sarayının güç mücadeleleri içinde yükselmeye çalışır. Aşk ve iktidar hikâyenin merkezindedir.",
+    true,
+    {
+      "year": 2011,
+      "imdb": 7.1,
+      "votes": 23000,
+      "source": "https://www.imdb.com/list/ls593643596/"
+    }
   ],
   [
     "Muhteşem Yüzyıl: Kösem",
@@ -4893,8 +5124,11 @@
     "PLhRiyemLsikzpAD5UtC3Ilo3x3-qVKrpb",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/64/162155.jpg",
-    "",
-    true
+    "Genç yaşta Osmanlı sarayına getirilen Anastasia, Kösem Sultan olarak hanedan içindeki iktidar mücadelelerinde etkili bir konuma ulaşmaya çalışır.",
+    true,
+    {
+      "year": 2015
+    }
   ],
   [
     "Gönül Dağı",
@@ -5048,8 +5282,11 @@
     "PLskt8bvhVjrUbynLtGtzHAvpArB7sWFVv",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/278/695346.jpg",
-    "",
-    false
+    "Bozkır kasabasında yaşayan Taner ve kuzenleri, icatlarıyla hayallerini gerçekleştirmeye çalışır. Aile, dostluk ve aşk hikâyeleri kasaba hayatıyla iç içe geçer.",
+    false,
+    {
+      "year": 2020
+    }
   ],
   [
     "Ekmek Teknesi",
@@ -5084,8 +5321,14 @@
     "PLKHGgHqxyT5-ggUQ7vr6udWMPgn-ytXqF",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/640/1600098.jpg",
-    "",
-    true
+    "Fırıncı Nusret, ailesi ve mahalle sakinleriyle İstanbul'da sıcak bir hayat sürer. Aile ilişkileri, komşuluk ve mahalle kahvesindeki hikâyeler dizinin merkezindedir.",
+    true,
+    {
+      "year": 2002,
+      "imdb": 8,
+      "votes": 4100,
+      "source": "https://www.imdb.com/pt/list/ls564914042/"
+    }
   ],
   [
     "Hayat Bilgisi",
@@ -5105,8 +5348,11 @@
     "PLeBke5oPASwDtpUJvW39i0enSvg01LM4h",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/572/1430582.jpg",
-    "",
-    true
+    "İdealist öğretmen Afet, öğrencilerinin yalnızca dersleriyle değil, hayatlarındaki sorunlarla da ilgilenir. Okul arkadaşlıkları ve gençlik maceraları komediyle anlatılır.",
+    true,
+    {
+      "year": 2003
+    }
   ],
   [
     "Kavak Yelleri",
@@ -5287,8 +5533,11 @@
     "PLusHGjn4Zhj-9qt1Zh9Zryew7x7sEmPFC",
     "",
     "https://tr.web.img4.acsta.net/c_310_420/medias/nmedia/18/82/50/89/19624399.jpg",
-    "",
-    false
+    "Ege'de büyüyen dört gencin dostluğu, aşkları ve gelecek hayalleri zamanla değişir. Yetişkinliğe adım atarken ilişkileri ve seçimleri sınanır.",
+    false,
+    {
+      "year": 2007
+    }
   ],
   [
     "Asmalı Konak",
@@ -5353,8 +5602,11 @@
     "PLWSon20xJ8FyfJKkgb-4s9s7r_jYcKJ7k",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/151/379309.jpg",
-    "",
-    true
+    "İstanbul'da yetişen Bahar, Seymen'le evlenip Kapadokya'ya yerleşir. Yeni ailesinin gelenekleri ve konağın geçmişi, çiftin ilişkisini zorlar.",
+    true,
+    {
+      "year": 2002
+    }
   ],
   [
     "Sihirli Annem",
@@ -5486,8 +5738,11 @@
     "PL46omGzrC2FcDdMelgp0vgRb6I8WKY1Zw",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/570/1426852.jpg",
-    "",
-    true
+    "Peri Betüş, insan olan Sadık'la evlenir ve çocuklarıyla sıradan bir aile hayatı kurmaya çalışır. Sihirli ailesinin müdahaleleri eğlenceli maceralara yol açar.",
+    true,
+    {
+      "year": 2003
+    }
   ],
   [
     "Bez Bebek",
@@ -5599,8 +5854,11 @@
     "PLXn658MG4fVLUU3DfhjKJjdlZZX2SnzML",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/477/1193354.jpg",
-    "",
-    true
+    "Oyuncaklar dünyasından gelen bez bebek Nana, insan olma hayaliyle gerçek dünyaya adım atar. Çocuklarla kurduğu dostluk ve sihirli maceralar hayatını şekillendirir.",
+    true,
+    {
+      "year": 2007
+    }
   ],
   [
     "Acemi Cadı",
@@ -5644,8 +5902,11 @@
     "PLNZeMhxWWh_1UQ0-Qe0Ydja1iiemv1Ta7",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/631/1578308.jpg",
-    "",
-    true
+    "Genç Ayşegül, cadı olduğunu öğrendikten sonra halalarının yardımıyla güçlerini kullanmayı öğrenir. Okul, arkadaşlık ve aşk hayatı sihirli olaylarla karışır.",
+    true,
+    {
+      "year": 2006
+    }
   ],
   [
     "Güneşi Beklerken",
@@ -5710,8 +5971,11 @@
     "PLbSh-XQ8jyjzvEZGYNWDkDmQF_nrDajOp",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/23/59532.jpg",
-    "",
-    true
+    "Annesiyle İstanbul'a taşınan Zeynep, yeni okulunda Kerem'le karşılaşır. Başlangıçtaki çatışmaları, aile sırları ve gençlik ilişkileriyle karmaşık bir hikâyeye dönüşür.",
+    true,
+    {
+      "year": 2013
+    }
   ],
   [
     "Tozluyaka",
@@ -5748,8 +6012,11 @@
     "PLGxz2X8jHZHvu5XHptu35ulZHu-tU-znf",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/413/1034914.jpg",
-    "",
-    true
+    "Bir arkadaşlarının ölümünün ardından gerçeği araştıran mahalleli gençler, ayrıcalıklı öğrencilerin bulunduğu bir okula girer. Dostluk ve adalet arayışı onları bir arada tutar.",
+    true,
+    {
+      "year": 2022
+    }
   ],
   [
     "4N1K İlk Aşk",
@@ -5759,8 +6026,11 @@
     "PLNm0LhCuArzSBqaJIhDqP8JFbv1dHhNZI",
     "",
     "https://www.dizisi.info.tr/usr/image/gallery/185/1.jpg",
-    "",
-    true
+    "Yaprak ve dört erkek arkadaşının uzun yıllara dayanan dostluğu, gençlik aşkları ve yeni ilişkilerle değişmeye başlar.",
+    true,
+    {
+      "year": 2018
+    }
   ],
   [
     "Pis Yedili",
@@ -5853,8 +6123,11 @@
     "PLCAjC6J6eCHr8YJomnS0SQJAlOxHve0Co",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/342/856784.jpg",
-    "",
-    true
+    "Farklı bir çevreden gelen yedi öğrenci, varlıklı öğrencilerin bulunduğu özel okula geçer. Önyargılar, arkadaşlıklar ve rekabet eğlenceli olaylara yol açar.",
+    true,
+    {
+      "year": 2011
+    }
   ],
   [
     "Kırgın Çiçekler",
@@ -5864,8 +6137,14 @@
     "PL9Mwa4xkeUDRjua13ZcQ8Ru9quTI5HwLV",
     "",
     "https://static.tvmaze.com/uploads/images/original_untouched/28/70776.jpg",
-    "",
-    true
+    "Yetiştirme yurdunda yolları kesişen genç kızlar, ailelerinden ve çevrelerinden kaynaklanan sorunlara karşı birbirlerine destek olur.",
+    true,
+    {
+      "year": 2015,
+      "imdb": 5.8,
+      "votes": 1600,
+      "source": "https://www.imdb.com/fr-ca/list/ls024664566/"
+    }
   ],
   [
     "Behzat Ç.",
@@ -5923,6 +6202,12 @@
     "https://www.youtube.com/@behzatc",
     "https://tr.web.img4.acsta.net/c_310_420/medias/nmedia/18/82/55/33/19626854.jpg",
     "Ankara Cinayet Büro Amiri Behzat Ç. ve ekibi, karmaşık cinayetleri çözmeye çalışırken kendi hayatlarındaki sorunlarla da yüzleşir.",
-    true
+    true,
+    {
+      "year": 2010,
+      "imdb": 8.8,
+      "votes": 37000,
+      "source": "https://www.imdb.com/list/ls039432302/"
+    }
   ]
 ]
