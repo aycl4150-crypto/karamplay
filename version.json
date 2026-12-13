@@ -1,4 +1,4 @@
 {
-  "version": "0.4.10",
-  "notes": "Mobil klavye açıldığında otomatik yakınlaştırma düzeltmesi."
+  "version": "0.4.11",
+  "notes": "Mobil sinema: görüntü oranı korunarak üst ve alt boşluklar azaltıldı."
 }
