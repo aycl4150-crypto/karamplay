@@ -1,4 +1,1 @@
-{
-  "version": "0.5.1",
-  "notes": "Netflix tarzına yakın animasyonlu açılış ekranı ve açılış sırasında güncelleme kontrolü eklendi."
-}
+{"version": "0.5.2", "notes": "Üyeliksiz profil fotoğrafı; arkadaş sistemi kaldırıldı."}
