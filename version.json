@@ -1,4 +1,4 @@
 {
   "version": "0.7.32",
-  "notes": "FIX 1–4: Mobil tasarım ve video senkronizasyonu; FIX 4 ek düzeltme: YouTube sessiz otomatik oynatma ve iframe izinleri."
+  "notes": "FIX 1–5: Mobil tasarım, katılım senkronizasyonu ve YouTube ilk doğal oynatma komutu."
 }
