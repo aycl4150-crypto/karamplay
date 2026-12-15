@@ -1,4 +1,4 @@
 {
-  "version": "0.7.21",
-  "notes": "PC ve mobil yatayda logo, tavşan ve yükleme animasyonu; mobil dikey korunur. Ekran yönü değişiminde ortak animasyon akışı."
+  "version": "0.7.23",
+  "notes": "Mobil dikey, PC ve mobil yatay için orijinal referanslarla beş aşamalı sinematik giriş; ortak animasyon akışı ve dinamik yüklenme çubuğu."
 }
