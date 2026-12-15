@@ -1,4 +1,4 @@
 {
-  "version": "0.7.19",
-  "notes": "Orijinal yatay ve dikey intro videoları, tam ekran kaplama ve yön değişiminde oynatma zamanı korunur."
+  "version": "0.7.20",
+  "notes": "Mobil dikey 0.7.17 logo ve yükleme animasyonu geri getirildi. PC ve mobil yatay orijinal video tam ekran."
 }
