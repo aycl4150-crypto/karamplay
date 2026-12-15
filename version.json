@@ -1,4 +1,4 @@
 {
-  "version": "0.7.24",
-  "notes": "Mobil dikey giriş: orijinal görseller, referans koordinatlarına bağlı logo ve yüklenme çubuğu; yatay tasarım korundu."
+  "version": "0.7.25",
+  "notes": "Arkadaşlık sistemi, kullanıcı arama, çevrimiçi durum, oda davetleri, engelleme ve anlık uygulama içi bildirimler."
 }
