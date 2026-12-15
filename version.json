@@ -1,4 +1,4 @@
 {
-  "version": "0.7.29",
-  "notes": "Aynı odadaki arkadaşlara tekrar davet engeli ve otomatik video senkronizasyonu."
+  "version": "0.7.30",
+  "notes": "Canlı oda üye sayısı, 45 saniye bağlantı toleransı ve güvenilir ayrılma bildirimleri."
 }
