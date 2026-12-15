@@ -1,4 +1,4 @@
 {
-  "version": "0.7.20",
-  "notes": "Mobil dikey 0.7.17 logo ve yükleme animasyonu geri getirildi. PC ve mobil yatay orijinal video tam ekran."
+  "version": "0.7.21",
+  "notes": "PC ve mobil yatayda logo, tavşan ve yükleme animasyonu; mobil dikey korunur. Ekran yönü değişiminde ortak animasyon akışı."
 }
