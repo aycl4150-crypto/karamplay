@@ -44,3 +44,18 @@
 #kpSettings .kp-session-card{padding:8px;display:grid;gap:5px;overflow-wrap:anywhere}
 @media(max-width:600px){#kpSettings .kp-settings-shell{padding:9px;gap:8px}#kpSettings .kp-settings-section{padding:7px}#kpSettings .kp-settings-head{top:-9px}#kpSettings .kp-privacy-row{padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){#kpSettings *{transition:none!important}}
+
+/* FIX7 rev3: profile settings retain the original profile bounds. */
+#kpSettings .kp-settings-shell{padding:14px;gap:12px;display:flex;flex-direction:column;align-items:stretch;}
+#kpSettings .kp-settings-head{top:0;background:linear-gradient(105deg,#30202c,#201a24);border-radius:10px;padding:8px;box-shadow:0 5px 12px #0002;}
+#kpSettings .kp-settings-section{padding:10px;background:linear-gradient(150deg,#ffffff07,#ffffff02);border-color:#ffffff17;border-radius:12px;}
+#kpSettings summary{min-height:38px;padding:5px 6px;color:#f8b4c7;}
+#kpSettings .kp-settings-section-body{gap:6px;padding-top:8px;}
+#kpAccountPanel #kpSettings button.kp-settings-row{background:#ffffff04;border:1px solid #ffffff09;min-height:49px;padding:9px 10px;}
+#kpSettings .kp-settings-row strong,#kpSettings .kp-privacy-label strong{font-weight:650;font-size:13px;}
+#kpSettings .kp-settings-row small,#kpSettings .kp-privacy-label small{font-weight:400;color:#bcb0bd;}
+#kpSettings .kp-privacy-row{min-height:54px;padding:9px 10px;border:1px solid #ffffff09;}
+#kpAccountPanel #kpSettings button.kp-privacy-switch{flex:0 0 46px;min-height:27px;}
+#kpSettings .kp-settings-arrow{flex:0 0 auto!important;display:block!important;}
+#kpSettings .kp-settings-intro{padding:0 3px 2px;}
+@media(max-width:600px){#kpSettings .kp-settings-shell{padding:9px;gap:9px}#kpSettings .kp-settings-section{padding:7px}#kpSettings .kp-settings-head{padding:6px}#kpSettings .kp-privacy-row{padding:8px 6px}#kpAccountPanel #kpSettings button.kp-settings-row{padding:8px;min-height:46px}}
