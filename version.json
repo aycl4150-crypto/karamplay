@@ -1,4 +1,4 @@
 {
-  "version": "0.7.23",
-  "notes": "Mobil dikey, PC ve mobil yatay için orijinal referanslarla beş aşamalı sinematik giriş; ortak animasyon akışı ve dinamik yüklenme çubuğu."
+  "version": "0.7.24",
+  "notes": "Mobil dikey giriş: orijinal görseller, referans koordinatlarına bağlı logo ve yüklenme çubuğu; yatay tasarım korundu."
 }
