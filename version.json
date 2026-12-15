@@ -1,4 +1,4 @@
 {
-  "version": "0.7.30",
-  "notes": "Canlı oda üye sayısı, 45 saniye bağlantı toleransı ve güvenilir ayrılma bildirimleri."
+  "version": "0.7.31",
+  "notes": "Oda oturumuna özel canlı üye takibi ve bağımsız bağlantı sinyali."
 }
