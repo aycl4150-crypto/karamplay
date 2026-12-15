@@ -24,7 +24,39 @@ async function blocks(){header('Engellenenler',true);const token=page;shell.appe
 function logout(){formPage('Tüm cihazlardan çıkış yap',f=>{f.append(E('p','Bu cihaz dahil tüm yenileme oturumları sonlandırılır. Diğer cihazların mevcut erişim jetonları süreleri dolana kadar geçerli olabilir.'));return kpAccountField(f,'Mevcut şifre','password','password','','current-password');},async p=>{if(roomId)throw Error('Önce ana menüye dön.');await verify(p.value);kpWatchFlush();await kpAccountFlush();if(kpAccountDirty.size)throw Error('Kaydedilmemiş verilerin var.');const r=await db.auth.signOut({scope:'global'});if(r.error)throw r.error;location.reload();});}
 function reset(){formPage('Hesabımı sıfırla',f=>{f.append(E('p','İzleme geçmişi, favoriler, daha sonra izle listesi ve kişisel öneriler silinir. Profilin ve arkadaşların korunur. Diğer cihazlarda açık oturumları önce kapat.'));return [kpAccountField(f,'Mevcut şifre','password','password','','current-password'),kpAccountField(f,'SIFIRLA yaz','confirm')];},async([p,c])=>{if(roomId)throw Error('Önce ana menüye dön.');if(c.value!=='SIFIRLA')throw Error('SIFIRLA yazmalısın.');await verify(p.value);kpWatchFlush();await kpAccountFlush();if(kpAccountBusy||kpAccountDirty.size)throw Error('Veri kaydı sürüyor; tekrar dene.');await rpc('account_reset');const prefix='kp_account:'+kpAccountScope+':';for(let i=kpRawStorage.length-1;i>=0;i--){const key=kpRawStorage.key(i);if(key.startsWith(prefix)&&/^(kp_watch_v1:|kp_lib_fav$|kp_lib_later$|kp_lib_sort$|kp_taste_v1$|kp_positions$|kp_recent_v1$)/.test(key.slice(prefix.length)))kpRawStorage.removeItem(key);}location.reload();});}
 async function sessions(){header('Aktif oturumlar',true);shell.append(msg);msg.textContent='Yükleniyor…';try{const data=await rpc('account_sessions');if(d.hidden||shell.querySelector('h2')?.textContent!=='Aktif oturumlar')return;msg.textContent='Listede mevcut sunucu oturumları gösterilir. Bu liste anlık çevrimiçi cihaz sayısı değildir.';const sectionEl=section('Cihazlar');for(const x of data){const a=E('div',null,'kp-session-card');a.append(E('strong',x.current?'Bu cihaz':'Diğer oturum'),E('small',String(x.user_agent||'Cihaz bilgisi yok')),E('small','Giriş: '+new Date(x.created_at).toLocaleString('tr-TR')));sectionEl.append(a);}if(!data.length)sectionEl.append(E('p','Oturum bulunamadı.'));}catch(e){msg.textContent=e.message||'Oturumlar alınamadı.';}}
+function deleteAccount(){
+ header('Hesabımı sil',true);
+ const warning=E('div',null,'kp-delete-warning');
+ warning.append(E('strong','Bu işlem geri alınamaz.'),E('p','Profilin, arkadaşlıkların, izleme geçmişin, favorilerin, ayarların ve mesajların silinir. Sahibi olduğun odalar kapanır; diğer üyeler bu odalara erişemez.'));
+ shell.append(warning);
+ const f=E('form');shell.append(f);
+ const pw=kpAccountField(f,'Mevcut şifre','delete-password','password','','current-password');
+ const confirm=kpAccountField(f,'Onaylamak için HESABIMI SİL yaz','delete-confirm');
+ pw.required=true;confirm.required=true;confirm.autocomplete='off';confirm.spellcheck=false;
+ const submit=E('button','Hesabımı kalıcı olarak sil','red kp-delete-submit');submit.type='submit';submit.disabled=true;
+ const update=()=>{submit.disabled=working||!pw.value||confirm.value.trim()!=='HESABIMI SİL';};
+ pw.addEventListener('input',update);confirm.addEventListener('input',update);
+ f.append(submit,button('Vazgeç',()=>{if(!working)home();},'kp-delete-cancel'),msg);
+ f.onsubmit=async ev=>{
+  ev.preventDefault();if(working||confirm.value.trim()!=='HESABIMI SİL')return;
+  if(roomId){msg.textContent='Önce ana menüye dön.';return;}
+  const uid=kpAccountScope; if(!uid){msg.textContent='Oturum gerekli.';return;}
+  working=true;update();msg.textContent='Şifren doğrulanıyor…';
+  try{
+   await verify(pw.value);pw.value='';
+   msg.textContent='Hesap siliniyor…';
+   const r=await db.rpc('kp_delete_own_account',{p_confirmation:confirm.value.trim()});
+   if(r.error)throw r.error;
+   if(r.data?.deleted!==true)throw Error('Silme işlemi doğrulanamadı.');
+  }catch(e){msg.textContent=e.message||'İşlem başarısız.';working=false;update();return;}
+  msg.textContent='Hesabın silindi. Giriş ekranına dönülüyor.';
+  clearInterval(kpAccountTimer);kpAccountScope='';kpAccountProfile=null;kpAccountDirty.clear();
+  try{await db.auth.signOut({scope:'local'});}catch{}
+  try{const authKey='sb-'+new URL(URL_BASE).hostname.split('.')[0]+'-auth-token';for(let i=kpRawStorage.length-1;i>=0;i--){const k=kpRawStorage.key(i);if(k&&(k.startsWith('kp_account:'+uid+':')||k==='kp_dirty:'+uid||k==='kp_migration_pending:'+uid||k===authKey||k.startsWith(authKey+'.')))kpRawStorage.removeItem(k);}}catch{}
+  location.reload();
+ };
+}
 function unavailable(t){header(t,true);shell.append(E('p','Bu işlem henüz güvenli sunucu altyapısıyla desteklenmiyor. Hesabında herhangi bir değişiklik yapılmadı.'));}
-function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı dondur','Henüz kullanılamıyor.',()=>unavailable('Hesabımı dondur'),true);row(s,'Hesabımı sil','Henüz kullanılamıyor.',()=>unavailable('Hesabımı sil'),true);}
+function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
 window.kpOpenSettings=()=>{if(working)return;panel.hidden=false;$('kpProfileToggle').setAttribute('aria-expanded','true');if(d.hidden){const height=panel.getBoundingClientRect().height;if(height>0)panel.style.setProperty('--kp-settings-height',height+'px');for(const el of original)el.hidden=true;panel.classList.add('kp-settings-active');d.hidden=false;expanded.clear();}home();};
 })();
