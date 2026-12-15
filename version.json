@@ -1,4 +1,4 @@
 {
-  "version": "0.7.31",
-  "notes": "Oda oturumuna özel canlı üye takibi ve bağımsız bağlantı sinyali."
+  "version": "0.7.32",
+  "notes": "FIX 1: Mobil oda üyeleri tek satır; oda bildirimleri 5 saniye sonra kaybolur."
 }
