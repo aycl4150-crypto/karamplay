@@ -1,4 +1,4 @@
 {
-  "version": "0.7.27",
-  "notes": "Anlık izleme daveti paneli, oda ve oynatılan video bilgisi, engellenenler ve davet profil fotoğrafları."
+  "version": "0.7.28",
+  "notes": "Yeşil çevrimiçi durumu ve bugün, dün, tarih biçimli son görülme bilgisi."
 }
