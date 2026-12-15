@@ -409,6 +409,46 @@ html.kp-intro-active #kpSplash{position:fixed;inset:0!important;width:auto!impor
 #members .kp-member-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){#kpRoomEvents .kp-room-event,.kp-system{transition:none}}
+</style><style id="kp-fix-0732-3">
+/* FIX 3: intrinsic invitation height, no stretching on mobile Safari. */
+@media (max-width:850px), (pointer:coarse) and (max-width:1250px), (max-height:550px) {
+ #kpInviteDialog:not([open]){display:none!important}
+ #kpInviteDialog[open]{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;
+  position:fixed;inset:0;
+  top:max(12px,env(safe-area-inset-top));bottom:max(12px,env(safe-area-inset-bottom));
+  left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
+  margin:auto;width:auto;width:fit-content;min-width:0;
+  width:min(420px,calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));
+  height:auto;height:max-content;min-height:0;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100svh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+  max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+  overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+  padding:clamp(14px,4vw,20px);border-radius:20px;
+  animation:kpInviteFade0732 .16s ease-out;transform:none;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+ }
+ #kpInviteDialog[open]>*{flex:0 0 auto;min-width:0;max-width:100%;margin-block:0}
+ #kpInviteDialog h3{font-size:clamp(20px,5.5vw,26px);line-height:1.18;overflow-wrap:anywhere}
+ #kpInviteDialog .kp-invite-brand{font-size:16px;flex-wrap:wrap;gap:5px}
+ #kpInviteDialog .kp-invite-kicker{font-size:9px;letter-spacing:1px}
+ #kpInviteDialog .kp-invite-person{gap:10px}
+ #kpInviteDialog .kp-invite-person>div:last-child{min-width:0}
+ #kpInviteDialog .kp-invite-avatar{width:44px;height:44px;font-size:16px}
+ #kpInviteDialog .kp-invite-person small{font-size:12px}
+ #kpInviteDialog p{font-size:14px;line-height:1.45}
+ #kpInviteDialog .kp-invite-room{display:flex;flex-direction:column;gap:5px;padding:11px;border-radius:12px}
+ #kpInviteDialog .kp-invite-room strong{font-size:16px;line-height:1.3}
+ #kpInviteDialog #kpInviteVideoTitle{font-size:14px}
+ #kpInviteDialog .kp-invite-actions{display:flex;gap:8px;align-items:stretch}
+ #kpInviteDialog .kp-invite-actions button{flex:1 1 0;min-width:0;min-height:46px;height:auto;padding:11px 8px;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+ #kpInviteDialog .kp-invite-actions button:focus-visible{outline:2px solid #f3a3b8;outline-offset:2px}
+ @media(pointer:coarse){#kpInviteDialog .kp-invite-actions button:focus:not(:focus-visible){outline:none;box-shadow:none}}
+}
+@media(max-height:450px){#kpInviteDialog[open]{gap:8px;padding:12px}#kpInviteDialog h3{font-size:20px}#kpInviteDialog .kp-invite-avatar{width:36px;height:36px}}
+@keyframes kpInviteFade0732{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#kpInviteDialog[open]{animation:none}}
 </style></head><body><div id="kpSplash" aria-label="KaramPlay sinematik açılış"><div id="kpMobileStage"><img id="kpPortraitArt" class="kpIntroArt kpIntroPortrait" src="intro-portrait-bg-0724.webp" alt="" fetchpriority="high"><img id="kpLandscapeArt" class="kpIntroArt kpIntroLandscape" src="intro-landscape-bg-0723.webp" alt="" fetchpriority="high"><img id="kpPortraitLogo" class="kpIntroLogo kpIntroPortrait" src="intro-portrait-logo-0724.webp" alt="KaramPlay" fetchpriority="high"><img id="kpLandscapeLogo" class="kpIntroLogo kpIntroLandscape" src="intro-landscape-logo-0723.webp" alt="KaramPlay" fetchpriority="high"><div id="kpMobileLoad"><div id="kpMobileTrack" role="progressbar" aria-label="Açılış" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="kpMobileFill"></div></div><div id="kpMobileText" role="status">KaramPlay yükleniyor…</div></div></div><div id="kpMobileBlack"></div><div id="kpSplashStatus">Güncellemeler kontrol ediliyor…</div><button type="button" id="kpIntroSound" aria-pressed="false">♪ Sesi aç</button></div>
 <script id="kp-intro-controller-0723">
 (()=>{
