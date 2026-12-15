@@ -8,3 +8,28 @@
 #kpInviteDialog{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 28px));max-width:420px;max-height:calc(100dvh - 28px);overflow:auto;box-sizing:border-box;padding:22px;background:radial-gradient(ellipse at 8% 0,#4a192a 0,transparent 52%),#202026;border:1px solid #454550;border-radius:22px;color:#fff;box-shadow:0 18px 60px #000b;overscroll-behavior:contain}#kpInviteDialog[open]{display:grid;gap:15px;animation:kpInviteIn .2s ease-out}#kpInviteDialog::backdrop{background:rgba(5,6,10,.70);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#kpInviteDialog h3{font-size:clamp(24px,4.8vw,31px);line-height:1.12;margin:0;letter-spacing:-.5px}#kpInviteDialog p{margin:0;overflow-wrap:anywhere} .kp-invite-brand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:17px}.kp-invite-brand b{color:#e50935}.kp-invite-kicker{font-size:10px;letter-spacing:1.3px;color:#f1a2b5;font-weight:700}.kp-invite-person{display:flex;align-items:center;gap:12px;min-width:0}.kp-invite-person strong,.kp-invite-person small{display:block;overflow-wrap:anywhere}.kp-invite-person small{color:#bcb3bf;margin-top:3px}.kp-invite-avatar{width:52px;height:52px;font-size:19px}.kp-invite-room{background:#131318;border:1px solid #ffffff1c;border-radius:13px;padding:13px;display:grid;gap:6px;overflow-wrap:anywhere}.kp-invite-room span{display:block;color:#bcb3bf;font-size:10px;font-weight:700;letter-spacing:1px}.kp-invite-room strong{font-size:17px;display:block}#kpInviteVideo{border-top:1px solid #ffffff14;padding-top:10px;margin-top:4px}#kpInviteVideo[hidden]{display:none!important}#kpInviteVideoTitle{font-size:14px;margin-top:4px}#kpInviteStatus{color:#ff9bb3;font-size:13px}#kpInviteStatus:empty{display:none}.kp-invite-actions{display:flex;gap:9px}.kp-invite-actions button{flex:1;min-height:56px;font-size:16px;font-weight:700;border-radius:12px}.kp-invite-actions button:disabled{opacity:.55;cursor:wait}@keyframes kpInviteIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}@media(max-width:640px){#kpInviteDialog{width:min(460px,calc(100% - 20px));padding:20px 18px;border-radius:24px}.kp-invite-actions button{font-size:15px}}@media(prefers-reduced-motion:reduce){#kpInviteDialog[open]{animation:none}}
 
 .kp-social-info .kp-social-online{color:#52d88b;font-weight:600}
+
+/* Alpha 0.7.32 FIX 2: responsive friends panel and profile-only block list. */
+#kpProfileBlocks[hidden],#kpSocialTabs[hidden]{display:none!important}
+#kpSocialDialog button:focus-visible{outline:2px solid #f3a3b8;outline-offset:2px}
+@media(max-width:700px){
+ #kpSocialDialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));border-radius:18px;overscroll-behavior:contain}
+ #kpSocialDialog[open]{display:flex;flex-direction:column}
+ #kpSocialDialog .kp-social-top{flex:none;padding:16px 14px 10px}
+ #kpSocialDialog h2{font-size:clamp(18px,5vw,22px)}
+ #kpSocialDialog .kp-social-top small{font-size:11px}
+ #kpSocialDialog #kpSocialClose{width:40px;min-height:40px;padding:0;font-size:23px;flex:none}
+ #kpSocialTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px 12px 10px;flex:none}
+ #kpSocialTabs button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(10px,3.2vw,13px);padding:8px 3px;min-height:44px;line-height:1.2}
+ #kpSocialSearch{padding:10px 12px 0;flex:none;min-width:0}
+ #kpSocialQuery{font-size:16px;padding:10px 8px}
+ #kpSocialList{min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px;flex:0 1 auto;gap:7px}
+ #kpSocialDialog .kp-social-row{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:10px;border-radius:12px}
+ #kpSocialDialog .kp-social-info{min-width:0;font-size:14px}
+ #kpSocialDialog .kp-social-actions{grid-column:1/-1;display:flex;width:100%;padding:0;gap:6px;flex-wrap:wrap}
+ #kpSocialDialog .kp-social-actions button{flex:1 1 auto;min-width:0;min-height:44px;font-size:12px;padding:7px 8px;overflow-wrap:anywhere}
+ #kpFriendsStatus{flex:none;min-height:0;padding:0 12px 12px;font-size:12px}
+ #kpFriendsStatus:empty{display:none}
+}
+@media(max-width:700px) and (pointer:coarse){#kpSocialDialog button:focus:not(:focus-visible){outline:none;box-shadow:none}}
+@media(max-height:450px) and (orientation:landscape){#kpSocialDialog{max-height:calc(100dvh - 16px)}#kpSocialDialog .kp-social-top{padding-top:8px;padding-bottom:6px}}

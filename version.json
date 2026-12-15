@@ -1,4 +1,4 @@
 {
   "version": "0.7.32",
-  "notes": "FIX 1: Mobil oda üyeleri tek satır; oda bildirimleri 5 saniye sonra kaybolur."
+  "notes": "FIX 1 + FIX 2: Mobil oda üyeleri, geçici bildirimler, mobil arkadaşlar ve profil engellenenler paneli."
 }
