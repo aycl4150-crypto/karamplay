@@ -1,1 +1,4 @@
-{"version": "0.7.17", "notes": "Mobil dikey sinematik açılış: logo, kayma, tavşan, yüklenme ve yumuşak geçiş."}
+{
+  "version": "0.7.18",
+  "notes": "PC ve mobil yatay için sinematik video açılışı; mobil dikey intro korundu."
+}
