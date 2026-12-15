@@ -1,4 +1,1 @@
-{
-  "version": "0.7.32",
-  "notes": "FIX 6 Rev2: YouTube başlığını oynatmadan çözümleme."
-}
+{"version":"0.7.32","notes":"FIX 7: Profil içi hesap ayarları ve gizlilik anahtarları."}
