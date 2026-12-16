@@ -1,29 +1,52 @@
-/* KaramPlay Voice Chat · Alpha 0.8.5
+/* KaramPlay Voice Chat · Alpha 0.8.6
    Ephemeral WebRTC mesh signaling over Supabase Realtime Broadcast/Presence. */
 (()=>{
  'use strict';
- console.log('[KaramPlay Voice] Alpha 0.8.5 ses modülü yüklendi');
+ console.log('[KaramPlay Voice] Alpha 0.8.6 ses modülü yüklendi');
  const $=id=>document.getElementById(id);
- const state={channel:null,room:null,uid:null,userId:null,stream:null,peers:new Map(),remote:new Map(),enabled:false,starting:false,muted:false,volume:1,subscribed:false,iceQueue:new Map(),lastError:'',generation:0,retry:new Map(),queues:new Map()};
- const btn=document.createElement('button');btn.type='button';btn.id='kpVoiceToggle';btn.className='kp-voice-toggle';btn.title='Mikrofonu aç';btn.setAttribute('aria-label','Mikrofonu aç');btn.setAttribute('aria-pressed','false');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
- const panel=document.createElement('div');panel.id='kpVoicePanel';panel.className='kp-voice-panel';panel.hidden=true;panel.innerHTML='<div class="kp-voice-panel-title">Sesli sohbet <span id="kpVoiceStatus">Kapalı</span></div><label class="kp-voice-volume"><span>Karşı tarafın sesi</span><input id="kpVoiceVolume" type="range" min="0" max="1" step="0.01" value="1"></label><div id="kpVoicePeers" class="kp-voice-peers">Henüz ses bağlantısı yok.</div><button id="kpVoiceListen" type="button" style="margin-top:8px;width:100%">Sesi dinle</button><button id="kpVoiceClose" type="button" style="margin-top:5px;width:100%">Paneli kapat</button>';
+ const state={channel:null,room:null,uid:null,userId:null,stream:null,peers:new Map(),remote:new Map(),enabled:false,starting:false,muted:false,volume:1,subscribed:false,iceQueue:new Map(),lastError:'',generation:0,retry:new Map(),queues:new Map(),micIntent:0,wantMic:false,levels:new Map(),audioRoutes:new Map()};
+ const btn=document.createElement('button');btn.type='button';btn.id='kpVoiceToggle';btn.className='kp-voice-toggle';btn.title='Mikrofonu aç';btn.setAttribute('aria-label','Mikrofonu aç');btn.setAttribute('aria-pressed','false');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/><path class="kp-mic-slash" d="M3 3l18 18"/></svg>';
+ const speakerIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
+ const muteIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg>';
+ const volBtn=document.createElement('button');volBtn.type='button';volBtn.id='kpVoiceSettings';volBtn.className='kp-voice-toggle';volBtn.innerHTML=speakerIcon;volBtn.title='Ses ayarları';volBtn.setAttribute('aria-label','Ses ayarları');volBtn.setAttribute('aria-expanded','false');volBtn.setAttribute('aria-controls','kpVoicePanel');
+ const panel=document.createElement('div');panel.id='kpVoicePanel';panel.className='kp-voice-panel';panel.hidden=true;panel.innerHTML='<div class="kp-voice-panel-title">Sesli sohbet</div><div id="kpVoiceStatus" role="status">Kapalı</div><div class="kp-voice-volume"><output id="kpVoicePercent" for="kpVoiceVolume">100%</output><input id="kpVoiceVolume" aria-label="Karşı tarafın sesi" type="range" min="0" max="100" step="1" value="100"><button id="kpVoiceMute" type="button" aria-label="Karşı tarafın sesini sustur" aria-pressed="false">'+speakerIcon+'</button></div><div id="kpVoicePeers" class="kp-voice-peers">Ses bağlantısı bekleniyor…</div><button id="kpVoiceListen" type="button">Sesi dinle</button><button id="kpVoiceRetry" type="button" hidden>Yeniden bağlan</button><button id="kpVoiceClose" type="button">Kapat</button>';
  const style=document.createElement('style');style.textContent=`
- #player.kp-cinema .kp-voice-toggle{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top));left:calc(64px + env(safe-area-inset-left));width:44px;height:44px;padding:10px;border-radius:50%;display:grid;place-items:center;background:#141419c9;border:1px solid #ffffff30;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
- .kp-voice-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.kp-voice-toggle[aria-pressed=true]{background:#b50932;border-color:#ff5576}.kp-voice-toggle.kp-voice-busy{opacity:.55}
- .kp-voice-panel{pointer-events:auto;position:absolute;z-index:12;top:calc(64px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:min(270px,calc(100vw - 24px));padding:13px;border-radius:14px;background:#17171eeF;border:1px solid #ffffff25;box-shadow:0 8px 28px #0008;color:#fff;font:13px system-ui;backdrop-filter:blur(12px)}.kp-voice-panel-title{display:flex;justify-content:space-between;gap:8px;font-weight:750;margin-bottom:12px}.kp-voice-panel-title span{font-weight:500;color:#aaa}.kp-voice-volume{display:grid;gap:7px;color:#bbb}.kp-voice-volume input{width:100%;accent-color:#e50935}.kp-voice-peers{margin-top:10px;color:#bbb;font-size:12px;line-height:1.6}.kp-voice-peer{display:flex;align-items:center;gap:7px}.kp-voice-dot{width:7px;height:7px;border-radius:50%;background:#777}.kp-voice-dot.on{background:#54d88c;box-shadow:0 0 8px #54d88c}
+ #player.kp-cinema .kp-voice-toggle{position:absolute;z-index:8;top:max(7px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:var(--kp34-btn,42px);height:var(--kp34-btn,42px);padding:0;border-radius:14px;display:grid;place-items:center;background:#242127d9;border:1px solid #ffffff30;color:#fff;opacity:.75;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ #player.kp-cinema #kpVoiceSettings{top:calc(max(7px,env(safe-area-inset-top)) + var(--kp34-btn,42px) + 7px)}
+ #player.kp-cinema.kp34-mobile .kp-voice-toggle{left:max(7px,env(safe-area-inset-left))}
+ #player.kp-cinema.kp-show-controls .kp-voice-toggle,#player.kp-cinema .kp-voice-toggle:is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){opacity:1}
+ .kp-voice-toggle svg,#kpVoiceMute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #kpVoiceToggle[aria-pressed=false] svg{opacity:.85}#kpVoiceToggle[aria-pressed=true] .kp-mic-slash{display:none}#kpVoiceToggle[aria-pressed=true]{background:#b50932!important;border-color:#ff5576!important}#kpVoiceToggle.kp-speaking{background:#176642!important;border-color:#62e8a0!important;box-shadow:0 0 0 3px #51dd8440,0 0 14px #31c77a66!important}
+ #kpVoiceToggle.kp-voice-busy{opacity:.55!important}#kpVoiceSettings.kp-muted{color:#ff829a}
+ .kp-voice-panel[hidden],#kpVoiceRetry[hidden]{display:none!important}
+ .kp-voice-panel{pointer-events:auto;position:absolute;z-index:12;top:calc(max(7px,env(safe-area-inset-top)) + 2 * var(--kp34-btn,42px) + 14px);left:max(7px,env(safe-area-inset-left));width:148px;max-height:calc(100% - max(7px,env(safe-area-inset-top)) - 2 * var(--kp34-btn,42px) - 22px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;padding:9px;border-radius:14px;background:#17171ef5;border:1px solid #ffffff25;box-shadow:0 8px 28px #0008;color:#fff;font:12px system-ui;backdrop-filter:blur(12px)}
+ .kp-voice-panel-title{font-weight:750;text-align:center;margin-bottom:5px}#kpVoiceStatus{color:#bcb9c2;text-align:center;line-height:1.25;overflow-wrap:anywhere;font-size:11px}
+ .kp-voice-volume{display:flex;flex-direction:column;align-items:center;gap:5px;margin:8px auto;color:#eee}
+ #kpVoicePercent{font-variant-numeric:tabular-nums;font-weight:700}
+ #kpVoiceVolume{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:ltr;box-sizing:border-box;width:30px;height:clamp(75px,25dvh,148px);margin:0;padding:0;border:0;border-radius:99px;touch-action:none;cursor:pointer;background:linear-gradient(to bottom,#e50935 0 var(--kp-vol,100%),#56535f var(--kp-vol,100%) 100%)}
+ #kpVoiceVolume::-webkit-slider-runnable-track{background:transparent;border:0;border-radius:99px;width:30px}
+ #kpVoiceVolume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:9px;border-radius:99px;border:1px solid #fff;background:#fff}
+ #kpVoiceVolume::-moz-range-track{background:transparent;border:0}#kpVoiceVolume::-moz-range-thumb{width:28px;height:9px;border-radius:99px;background:#fff;border:0}
+ #player.kp-cinema #kpVoiceMute{width:34px;height:32px;padding:3px;display:grid;place-items:center;border-radius:10px}
+ #kpVoiceMute[aria-pressed=true]{color:#ff829a!important}
+ #player.kp-cinema .kp-voice-panel>button{width:100%;padding:6px 4px;margin-top:5px;font-size:11px;border-radius:8px}
+ .kp-voice-peers{color:#bbb;font-size:11px;line-height:1.4}.kp-voice-peer{display:flex;align-items:center;gap:5px}.kp-voice-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#777}.kp-voice-dot.on{background:#55a981}.kp-voice-dot.talking{background:#72f4ad;box-shadow:0 0 9px #54d88c}
+ #player.kp-cinema.kp34-chat-open .kp-voice-toggle,#player.kp-cinema.kp34-chat-open .kp-voice-panel{visibility:hidden;pointer-events:none}
+ @media(max-height:420px){.kp-voice-panel{width:140px;padding:6px}#kpVoiceVolume{height:75px}.kp-voice-volume{margin:4px auto;gap:3px}}
  `;document.head.append(style);
+ function showPanel(on){panel.hidden=!on;volBtn.setAttribute('aria-expanded',String(on));}
  const log=(...a)=>console.log('[KaramPlay Voice]',...a);
  const warn=(...a)=>console.warn('[KaramPlay Voice]',...a);
  function context(){return window.kpVoiceContext?.()||{};}
- function status(s){$('kpVoiceStatus').textContent=s;state.lastError=s;log(s);}
+ function status(s){$('kpVoiceStatus').textContent=s;state.lastError=s;const retry=$('kpVoiceRetry');retry.hidden=!/TURN|bağlantısı:|başarısız/i.test(s);log(s);}
  function validPeer(id){return typeof id==='string'&&id!==state.uid&&!!state.channel?.presenceState()?.[id]?.some(m=>context().members?.has(m.user_id));}
  function render(){
    const el=$('kpVoicePeers');if(!el)return;
    el.replaceChildren();
    for(const [id,p] of state.peers){
      const line=document.createElement('div');line.className='kp-voice-peer';
-     const dot=document.createElement('i');dot.className='kp-voice-dot'+(p.pc.connectionState==='connected'?' on':'');
-     const text=document.createElement('span');text.textContent='Katılımcı · '+({connected:'Bağlı',connecting:'Bağlanıyor',failed:'Bağlantı başarısız',disconnected:'Bağlantı kesildi',new:'Hazırlanıyor'}[p.pc.connectionState]||p.pc.connectionState);
+     const dot=document.createElement('i');dot.className='kp-voice-dot'+(p.pc.connectionState==='connected'?' on':'')+(p.talking?' talking':'');
+     const text=document.createElement('span');text.textContent=(p.talking?'Konuşuyor · ':'Katılımcı · ')+({connected:'Bağlı',connecting:'Bağlanıyor',failed:'Bağlantı başarısız',disconnected:'Bağlantı kesildi',new:'Hazırlanıyor'}[p.pc.connectionState]||p.pc.connectionState);
      line.append(dot,text);el.append(line);
    }
    if(!el.childNodes.length)el.textContent='Ses bağlantısı bekleniyor…';
@@ -35,19 +58,45 @@
    if(kind!=='ice')log(kind+' gönderildi');
    return true;
  }
- function playRemote(){for(const a of state.remote.values())a.play().catch(e=>warn('Ses oynatma izni:',e.name));}
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let audioCtx=null, gainRequested=false;
+ function removeRoute(a){const r=state.audioRoutes.get(a);if(r){try{r.source.disconnect();r.gain.disconnect();}catch{}state.audioRoutes.delete(a);}a.muted=state.muted;}
+ function applyAudio(a){
+   const r=state.audioRoutes.get(a);if(r){r.gain.gain.value=state.muted?0:state.volume;a.muted=true;return;}
+   a.muted=state.muted||state.volume===0;try{a.volume=state.volume;}catch{}
+ }
+ async function enableGain(){
+   if(!ios||!gainRequested)return;
+   try{
+     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+     if(!audioCtx){audioCtx=new AC();audioCtx.onstatechange=()=>{if(audioCtx.state!=='running'){for(const a of [...state.audioRoutes.keys()]){removeRoute(a);applyAudio(a);a.play().catch(()=>{});}}};}await audioCtx.resume();if(audioCtx.state!=='running')return;
+     for(const a of state.remote.values()){
+       if(!a.srcObject||state.audioRoutes.has(a))continue;
+       const source=audioCtx.createMediaStreamSource(a.srcObject),gain=audioCtx.createGain();gain.gain.value=state.muted?0:state.volume;
+       source.connect(gain);gain.connect(audioCtx.destination);state.audioRoutes.set(a,{source,gain});applyAudio(a);
+     }
+   }catch(e){warn('iOS ses seviyesi:',e.message);}
+ }
+ function updateVolume(){
+   $('kpVoicePercent').textContent=state.muted?'Sessiz':Math.round(state.volume*100)+'%';
+   $('kpVoiceVolume').style.setProperty('--kp-vol',Math.round(state.volume*100)+'%');
+   $('kpVoiceMute').innerHTML=state.muted?muteIcon:speakerIcon;$('kpVoiceMute').setAttribute('aria-pressed',String(state.muted));$('kpVoiceMute').setAttribute('aria-label',state.muted?'Karşı tarafın sesini aç':'Karşı tarafın sesini sustur');
+   volBtn.classList.toggle('kp-muted',state.muted||state.volume===0);volBtn.innerHTML=state.muted||state.volume===0?muteIcon:speakerIcon;
+   for(const a of state.remote.values())applyAudio(a);
+ }
+ function playRemote(){if(gainRequested)void enableGain();for(const a of state.remote.values())a.play().catch(e=>warn('Ses oynatma izni:',e.name));}
  function audioFor(p,e){
    if(state.peers.get(p.id)!==p)return;
    let a=state.remote.get(p.id);
    if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;a.setAttribute('playsinline','');a.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';$('player').append(a);state.remote.set(p.id,a);}
-   a.srcObject=e.streams?.[0]||new MediaStream([e.track]);a.volume=state.volume;
+   removeRoute(a);a.srcObject=e.streams?.[0]||new MediaStream([e.track]);applyAudio(a);
    a.play().then(()=>log('Uzak ses oynatılıyor')).catch(()=>status('Sesi dinle düğmesine dokunun'));
    e.track.onunmute=()=>{log('Uzak ses akışı başladı');a.play().catch(()=>{});};
-   log('Uzak ses kanalı alındı');render();
+   if(gainRequested)void enableGain();log('Uzak ses kanalı alındı');render();
  }
  function dropPeer(id){
-   const p=state.peers.get(id);if(p){state.peers.delete(id);p.pc.ontrack=null;p.pc.onicecandidate=null;p.pc.onconnectionstatechange=null;p.pc.close();}
-   const a=state.remote.get(id);if(a){a.pause();a.srcObject=null;a.remove();state.remote.delete(id);}
+   const p=state.peers.get(id);if(p){for(const key of state.levels.keys())if(key.startsWith(id+':'))state.levels.delete(key);state.peers.delete(id);p.pc.ontrack=null;p.pc.onicecandidate=null;p.pc.onconnectionstatechange=null;p.pc.close();}
+   const a=state.remote.get(id);if(a){removeRoute(a);a.pause();a.srcObject=null;a.remove();state.remote.delete(id);}
    render();
  }
  function makePeer(id,call,initiator){
@@ -119,7 +168,7 @@
      const p=state.peers.get(id);
      if(p&&(p.pc.connectionState==='failed'||p.disconnectedAt&&Date.now()-p.disconnectedAt>7000||p.pc.connectionState!=='connected'&&Date.now()-p.started>25000)){
        dropPeer(id);const last=state.retry.get(id)||0;state.retry.set(id,last+1);
-       if(last>=2){status('Doğrudan bağlantı kurulamadı · TURN gerekebilir');continue;}
+       if(last>=2){status(/OPR\//.test(navigator.userAgent||'')?'Opera bağlantısı kurulamadı · Edge veya Chrome deneyin · TURN gerekebilir':'Doğrudan bağlantı kurulamadı · TURN gerekebilir');continue;}
      }
      if(!state.peers.has(id)&&(state.retry.get(id)||0)<3)void startOffer(id);
    }
@@ -130,29 +179,31 @@
    const result=await state.channel.track({user_id:state.userId,client_id:state.uid,voice:state.enabled});
    if(result!=='ok')warn('Presence:',result);
  }
- function showMic(on){btn.setAttribute('aria-pressed',String(on));btn.title=on?'Mikrofonu kapat':'Mikrofonu aç';btn.setAttribute('aria-label',btn.title);}
+ function showMic(on){btn.setAttribute('aria-pressed',String(on));btn.title=on?'Mikrofonu kapat':'Mikrofonu aç / basılı tutarak konuş';btn.setAttribute('aria-label',btn.title);if(!on)btn.classList.remove('kp-speaking');}
  async function replaceMic(track){
-   for(const p of state.peers.values())if(p.transceiver)try{await p.transceiver.sender.replaceTrack(track);}catch(e){warn('Mikrofon kanalı:',e.message);}
+   // Invoke all sender updates immediately; later mic intents win in sender order.
+   await Promise.all([...state.peers.values()].filter(p=>p.transceiver).map(async p=>{try{await p.transceiver.sender.replaceTrack(track);}catch(e){warn('Mikrofon kanalı:',e.message);}}));
  }
  async function enable(){
-   if(state.starting||state.enabled)return;
-   const generation=state.generation;state.starting=true;btn.classList.add('kp-voice-busy');panel.hidden=false;
+   if(state.wantMic)return;
+   const generation=state.generation,intent=++state.micIntent;state.wantMic=true;state.starting=true;btn.classList.add('kp-voice-busy');
    try{
      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-     if(generation!==state.generation){stream.getTracks().forEach(t=>t.stop());return;}
+     if(generation!==state.generation||intent!==state.micIntent||!state.wantMic){stream.getTracks().forEach(t=>t.stop());return;}
      state.stream=stream;state.enabled=true;showMic(true);status('Mikrofon açık');
      stream.getAudioTracks()[0].onended=()=>{if(state.stream===stream)void disable();};
-     await replaceMic(stream.getAudioTracks()[0]);await trackVoice();sync();playRemote();
-   }catch(e){if(generation===state.generation)status('Mikrofon açılamadı: '+e.name+' · Ses dinlenebilir');warn(e.message);}
-   finally{if(generation===state.generation){state.starting=false;btn.classList.remove('kp-voice-busy');}}
+     await replaceMic(stream.getAudioTracks()[0]);if(intent!==state.micIntent||generation!==state.generation)return;await trackVoice().catch(warn);sync();playRemote();
+   }catch(e){if(generation===state.generation&&intent===state.micIntent){state.wantMic=false;status('Mikrofon açılamadı: '+e.name);showPanel(true);showMic(false);}warn(e.message);}
+   finally{if(generation===state.generation&&intent===state.micIntent){state.starting=false;btn.classList.remove('kp-voice-busy');}}
  }
  async function disable(){
-   state.enabled=false;const stream=state.stream;state.stream=null;stream?.getTracks().forEach(t=>t.stop());showMic(false);status('Mikrofon kapalı · Ses alımı açık');
-   await replaceMic(null);await trackVoice();
+   const intent=++state.micIntent,generation=state.generation;
+   state.wantMic=false;state.starting=false;state.enabled=false;const stream=state.stream;state.stream=null;stream?.getTracks().forEach(t=>t.stop());showMic(false);btn.classList.remove('kp-voice-busy');status('Mikrofon kapalı · Ses alımı açık');
+   await replaceMic(null);if(intent===state.micIntent&&generation===state.generation)await trackVoice().catch(warn);
  }
  function leave(){
-   state.generation++;const ch=state.channel;state.channel=null;state.subscribed=false;state.starting=false;state.enabled=false;state.stream?.getTracks().forEach(t=>t.stop());state.stream=null;
-   for(const id of [...state.peers.keys()])dropPeer(id);state.retry.clear();state.queues.clear();state.room=null;state.uid=null;state.userId=null;showMic(false);btn.classList.remove('kp-voice-busy');panel.hidden=true;
+   cancelHold();state.micIntent++;state.wantMic=false;state.generation++;const ch=state.channel;state.channel=null;state.subscribed=false;state.starting=false;state.enabled=false;state.stream?.getTracks().forEach(t=>t.stop());state.stream=null;
+   for(const id of [...state.peers.keys()])dropPeer(id);state.retry.clear();state.queues.clear();state.levels.clear();state.localTalkingUntil=0;state.room=null;state.uid=null;state.userId=null;showMic(false);btn.classList.remove('kp-voice-busy');showPanel(false);
    if(ch)context().db?.removeChannel(ch).catch(()=>{});
  }
  function join(){
@@ -163,17 +214,42 @@
    .on('presence',{event:'sync'},()=>{if(ch===state.channel){log('Presence peers:',Object.keys(ch.presenceState()).filter(validPeer).length);sync();}})
    .subscribe(async s=>{if(ch!==state.channel)return;log('Realtime channel:',s);state.subscribed=s==='SUBSCRIBED';if(state.subscribed){try{await trackVoice();sync();}catch(e){warn(e.message);}}else status('Ses sinyal bağlantısı: '+s);});
  }
- btn.addEventListener('click',()=>{panel.hidden=false;playRemote();if(!state.channel){status('Önce bir odaya katılın');return;}if(state.enabled)void disable();else void enable();});
- panel.querySelector('#kpVoiceVolume').addEventListener('input',e=>{state.volume=Number(e.target.value);for(const a of state.remote.values())a.volume=state.volume;});
+ let hold=null,suppressClick=false;
+ function cancelHold(){
+   if(!hold)return;const h=hold;hold=null;clearTimeout(h.timer);
+   if(h.long){suppressClick=true;if(h.temporary)void disable();}
+ }
+ btn.addEventListener('pointerdown',e=>{
+   if(e.button!==0||hold)return;suppressClick=false;e.stopPropagation();
+   const h={id:e.pointerId,long:false,temporary:false,timer:0};hold=h;
+   try{btn.setPointerCapture(e.pointerId);}catch{}
+   h.timer=setTimeout(()=>{if(hold!==h)return;h.long=true;suppressClick=true;playRemote();if(!state.channel){showPanel(true);status('Önce bir odaya katılın');return;}if(!state.wantMic){h.temporary=true;void enable();}},350);
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(name,e=>{if(hold?.id===e.pointerId){e.stopPropagation();cancelHold();}});
+ btn.addEventListener('contextmenu',e=>e.preventDefault());
+ btn.addEventListener('click',e=>{e.stopPropagation();if(suppressClick&&e.detail!==0){suppressClick=false;return;}suppressClick=false;playRemote();if(!state.channel){showPanel(true);status('Önce bir odaya katılın');return;}if(state.wantMic)void disable();else void enable();});
+ volBtn.addEventListener('click',e=>{e.stopPropagation();showPanel(panel.hidden);playRemote();});
+ panel.querySelector('#kpVoiceVolume').addEventListener('input',e=>{state.volume=Number(e.target.value)/100;state.muted=false;gainRequested||=ios&&state.volume>0&&state.volume<1;updateVolume();if(gainRequested)void enableGain();});
+ panel.querySelector('#kpVoiceMute').addEventListener('click',()=>{state.muted=!state.muted;if(!state.muted&&state.volume===0){state.volume=1;$('kpVoiceVolume').value=100;}updateVolume();playRemote();});
  panel.querySelector('#kpVoiceListen').addEventListener('click',playRemote);
- panel.querySelector('#kpVoiceClose').addEventListener('click',()=>{panel.hidden=true;});
- panel.addEventListener('click',e=>e.stopPropagation());
- function mount(){const tools=$('cinemaTools');if(tools&&!btn.isConnected)tools.append(btn,panel);}
+ function retryConnection(){state.retry.clear();if(!state.subscribed||[...state.peers].some(([id,p])=>p.pc.connectionState!=='connected'&&state.uid.localeCompare(id)>0)){leave();join();return;}for(const [id,p] of state.peers)if(p.pc.connectionState!=='connected'&&state.uid.localeCompare(id)<0)dropPeer(id);status('Bağlantı yeniden deneniyor');sync();}
+ panel.querySelector('#kpVoiceRetry').addEventListener('click',retryConnection);
+ panel.querySelector('#kpVoiceClose').addEventListener('click',()=>showPanel(false));
+ for(const name of ['click','pointerdown','pointerup','pointercancel','touchstart','touchend'])panel.addEventListener(name,e=>e.stopPropagation());
+ window.addEventListener('blur',cancelHold);
+ window.addEventListener('online',()=>{if(state.channel){state.retry.clear();sync();}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelHold();});
+ new MutationObserver(()=>{if(!$('player').classList.contains('kp-cinema')||$('player').classList.contains('kp34-chat-open')){cancelHold();showPanel(false);}}).observe($('player'),{attributes:true,attributeFilter:['class']});
+ function mount(){const tools=$('cinemaTools');if(tools&&!btn.isConnected)tools.append(btn,volBtn,panel);}
+ // Speech feedback is passive: sample WebRTC stats without touching the live audio path.
+ let meterBusy=false;
+ function level(stat,key){if(typeof stat.audioLevel==='number')return stat.audioLevel;const prev=state.levels.get(key);state.levels.set(key,{energy:stat.totalAudioEnergy,duration:stat.totalSamplesDuration});if(!prev||!Number.isFinite(stat.totalAudioEnergy)||!(stat.totalSamplesDuration>prev.duration))return 0;return Math.sqrt(Math.max(0,(stat.totalAudioEnergy-prev.energy)/(stat.totalSamplesDuration-prev.duration)));}
+ setInterval(async()=>{if(meterBusy)return;meterBusy=true;let local=0;const gen=state.generation;try{for(const [id,p] of state.peers){if(p.pc.connectionState!=='connected')continue;let remote=0;try{for(const stat of (await p.pc.getStats()).values()){if(stat.kind!=='audio'&&stat.mediaType!=='audio')continue;if(stat.type==='media-source')local=Math.max(local,level(stat,id+':'+stat.id));if(stat.type==='inbound-rtp')remote=Math.max(remote,level(stat,id+':'+stat.id));}if(gen!==state.generation||state.peers.get(id)!==p)continue;const now=Date.now();if(remote>.035)p.talkingUntil=now+450;const talking=(p.talkingUntil||0)>now;if(talking!==!!p.talking){p.talking=talking;render();}}catch{}}if(gen===state.generation){if(state.enabled&&local>.035)state.localTalkingUntil=Date.now()+450;btn.classList.toggle('kp-speaking',state.enabled&&(state.localTalkingUntil||0)>Date.now());}}finally{meterBusy=false;}},300);
  document.addEventListener('click',playRemote);
  window.addEventListener('kp-room-changed',()=>{if(context().roomId)join();else leave();});
  window.addEventListener('pagehide',leave);
  setInterval(()=>{if(!context().roomId&&state.channel)leave();else if(context().roomId&&!state.channel)join();else sync();},2500);
  setInterval(async()=>{for(const p of state.peers.values()){if(p.pc.connectionState!=='connected')continue;try{let tx=0,rx=0;for(const stat of (await p.pc.getStats()).values()){if(stat.kind!=='audio'&&stat.mediaType!=='audio')continue;if(stat.type==='inbound-rtp')rx+=stat.bytesReceived||0;if(stat.type==='outbound-rtp')tx+=stat.bytesSent||0;}log('Ses paketleri · Gönderilen:',tx,'Alınan:',rx);}catch{}}},5000);
- mount();if(context().roomId)join();
+ mount();updateVolume();if(context().roomId)join();
  log('Arayüz ve oda olayları hazır');
 })();

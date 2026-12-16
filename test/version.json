@@ -1,4 +1,4 @@
 {
-  "version": "0.8.5",
-  "notes": "Sesli sohbet SDP müzakeresi yeniden düzenlendi; mikrofon izninden bağımsız çift yönlü bağlantı, ICE aday sırası ve bağlantı tanılaması."
+  "version": "0.8.6",
+  "notes": "Sesli sohbet: kısa bas aç/kapat, uzun bas konuş, dikey ses kontrolü, susturma, konuşma göstergesi ve yeniden bağlanma."
 }
