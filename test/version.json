@@ -1,4 +1,4 @@
 {
-  "version": "0.8.0",
-  "notes": "Sesli sohbet altyapısının ilk test sürümü: WebRTC mikrofon aktarımı ve oda içi Supabase Realtime sinyalleşmesi."
+  "version": "0.8.4",
+  "notes": "Güncelleme bildirimi döngüsü düzeltildi. HTML ve sürüm dosyası eşitlendi, ses modülü ve güncelleme kontrolü için konsol tanılaması eklendi."
 }
