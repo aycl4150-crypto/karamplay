@@ -1,4 +1,1 @@
-{
-  "version": "0.7.40",
-  "notes": "Kütüphane arka plan geçişi, eşit 2:3 afiş alanları ve Behzat Ç. afişi."
-}
+{"version": "0.7.41", "notes": "Dört yerel dizi afişi doğrudan kataloğa gömüldü."}
