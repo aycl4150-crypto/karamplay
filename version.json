@@ -1,4 +1,4 @@
 {
-  "version": "0.7.38",
-  "notes": "Film kapakları afiş alanını tamamen doldurur; geniş ekran küçük resim ve yedek görsel desteği."
+  "version": "0.7.39",
+  "notes": "Afişlerde boşluk bırakmayan kapak düzeltmesi; A.B.İ., Taşacak Bu Deniz ve Gaddar dizi kütüphaneye eklendi."
 }
