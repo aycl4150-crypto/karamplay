@@ -1,1 +1,1 @@
-{"version": "0.7.47", "notes": "Google hesap bağlama sırasında bekleyen kayıtların korunması ve eşzamanlı kayıt düzeltmesi."}
+{"version": "0.7.48", "notes": "İlk açılışta Giriş yap ekranı gösterilir. Google giriş ve mevcut kayıt ekranı korunur."}
