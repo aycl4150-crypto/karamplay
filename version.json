@@ -1,4 +1,4 @@
 {
-  "version": "0.8.1",
-  "notes": "Sesli sohbet bağlantı düzeltmesi: Supabase Presence üzerinden mikrofon durumu keşfi, bağlantı müzakeresi ve erken ICE adaylarının kuyruğa alınması."
+  "version": "0.8.2",
+  "notes": "Ses alma ve mikrofon gönderimi ayrıldı. Mikrofon izni olmayan cihazlar da WebRTC üzerinden karşı tarafın sesini alabilir."
 }
