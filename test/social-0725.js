@@ -44,8 +44,36 @@ function friendStatus(x,now=new Date()){
 function alreadyHere(x){return Boolean(roomId&&(kpRoomRosterReady?kpRoomActive.has(x.id):x.in_room===roomId));}
 function updateInviteButton(b,x){const here=alreadyHere(x);const target=x.join_room;const req=(data.join_outgoing||[]).find(r=>r.host_id===x.id&&['pending','approved'].includes(r.status));b.textContent=roomId?(here?'Zaten Odada':'Davet et'):req?'İstek gönderildi':target?(x.join_available?'Odaya katıl':'Oda dolu'):'Odaya katıl';b.disabled=roomId?here:!target||!x.join_available||!!req;b.title=b.textContent;b.classList.toggle('kp-social-primary',!b.disabled);b.onclick=()=>act(roomId?'invite':'join_request',x.id);}
 function updateFriendStatuses(){for(const b of list.querySelectorAll('[data-invite-user]')){const x=data.links.find(v=>v.id===b.dataset.inviteUser);if(x)updateInviteButton(b,x);}for(const node of list.querySelectorAll('[data-friend-status]')){const x=data.links.find(v=>v.id===node.dataset.friendStatus);if(!x)continue;node.textContent=friendStatus(x);node.classList.toggle('kp-social-online',Boolean(x.online));}for(const node of list.querySelectorAll('[data-friend-watching]')){const x=data.links.find(v=>v.id===node.dataset.friendWatching);node.textContent=x?watchingText(x):'';}}
-function render(){for(const b of $('kpSocialTabs').children){b.setAttribute('aria-pressed',String(b.dataset.tab===tab));}const f=data.links.filter(x=>!x.accepted&&x.incoming).length;$('kpSocialTabs').children[2].textContent='İstekler'+(f?` (${f})`:'');$('kpSocialSearch').hidden=tab!=='search';list.replaceChildren();
-if(tab==='friends'){const arr=data.links.filter(x=>x.accepted).sort((a,b)=>Number(b.online)-Number(a.online));if(!arr.length)empty('Henüz arkadaşın yok. Kullanıcı ara bölümünden arkadaş ekleyebilirsin.');for(const x of arr){const a=person(x,friendStatus(x),true);const invite=actionBtn('Davet et','invite',x.id,'kp-social-primary');invite.dataset.inviteUser=x.id;updateInviteButton(invite,x);a.append(invite,actionBtn('Sil','remove',x.id),actionBtn('Engelle','block',x.id));}if(arr.length&&!roomId)list.prepend(el('p','Müsait odası olan arkadaşlarına katılma isteği gönderebilirsin.','kp-social-empty'));}
+const desktopSocial=matchMedia('(min-width:851px) and (hover:hover) and (pointer:fine)');
+const standaloneDesktop=()=>desktopSocial.matches&&root.parentElement===$('kp61SocialPage');
+function moreActions(actions,person){
+ const remove=actionBtn('Sil','remove',person.id),block=actionBtn('Engelle','block',person.id);
+ if(!standaloneDesktop()){actions.append(remove,block);return;}
+ const details=el('details',undefined,'kp63More'),toggle=el('summary','•••'),menu=el('div',undefined,'kp63Menu');
+ toggle.setAttribute('aria-label',(person.name||person.username)+' için diğer işlemler');
+ remove.textContent='Arkadaşlıktan çıkar';
+ menu.append(remove,block);details.append(toggle,menu);actions.append(details);
+ menu.addEventListener('click',()=>{details.open=false;});
+ details.addEventListener('keydown',e=>{if(e.key==='Escape'){details.open=false;toggle.focus();}});
+}
+function desktopHeading(){
+ const wide=standaloneDesktop();
+ const accepted=data.links.filter(x=>x.accepted);
+ $('kpSocialTitle').textContent=wide?'Sosyal':tab==='blocks'?'Engellenenler':'Arkadaşlar';
+ $('kpSocialSubtitle').textContent=wide?accepted.length+' arkadaş · '+accepted.filter(x=>x.online).length+' çevrimiçi':tab==='blocks'?'KaramPlay · Gizlilik':'KaramPlay · Sosyal';
+ for(const b of $('kpSocialTabs').children){
+  b.querySelector('svg')?.remove();if(!wide)continue;
+  const paths={friends:'M2 20v-2a6 6 0 0 1 12 0v2 M8 11a4 4 0 1 1 0-8 4 4 0 1 1 0 8 M16 4a4 4 0 0 1 0 7 M17 13q5 1 5 7',search:'M10 17a7 7 0 1 1 0-14 7 7 0 1 1 0 14 M15 15l6 6',requests:'M3 5h18v14H3z M3 6l9 7 9-7'};
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:20,height:20,fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+  path.setAttribute('d',paths[b.dataset.tab]);svg.append(path);b.prepend(svg);
+ }
+}
+document.addEventListener('click',e=>{for(const d of list.querySelectorAll('.kp63More[open]'))if(!d.contains(e.target))d.open=false;});
+const resizeSocial=()=>{if(root.open&&root.parentElement===$('kp61SocialPage'))render();};
+if(desktopSocial.addEventListener)desktopSocial.addEventListener('change',resizeSocial);else desktopSocial.addListener(resizeSocial);
+function render(){for(const b of $('kpSocialTabs').children){b.setAttribute('aria-pressed',String(b.dataset.tab===tab));}const f=data.links.filter(x=>!x.accepted&&x.incoming).length;$('kpSocialTabs').children[2].textContent='İstekler'+(f?` (${f})`:'');$('kpSocialSearch').hidden=tab!=='search';list.replaceChildren();desktopHeading();
+if(tab==='friends'){const arr=data.links.filter(x=>x.accepted).sort((a,b)=>Number(b.online)-Number(a.online));if(!arr.length)empty('Henüz arkadaşın yok. Kullanıcı ara bölümünden arkadaş ekleyebilirsin.');for(const x of arr){const a=person(x,friendStatus(x),true);const invite=actionBtn('Davet et','invite',x.id,'kp-social-primary');invite.dataset.inviteUser=x.id;updateInviteButton(invite,x);a.append(invite);moreActions(a,x);}if(arr.length&&!roomId)list.prepend(el('p','Müsait odası olan arkadaşlarına katılma isteği gönderebilirsin.','kp-social-empty'));}
 if(tab==='search'){if(!results.length)empty('Kullanıcı adı veya ad soyad ile ara. En az 2 karakter.');for(const x of results){const l=data.links.find(z=>z.id===x.id);const a=person(x,l?(l.accepted?'Arkadaşın':l.incoming?'Sana istek gönderdi':'İstek gönderildi'):'');if(!l)a.append(actionBtn('İstek gönder','request',x.id,'kp-social-primary'));else if(!l.accepted&&l.incoming)a.append(actionBtn('Kabul et','accept',x.id,'kp-social-primary'));a.append(actionBtn('Engelle','block',x.id));}}
 if(tab==='requests'){const arr=data.links.filter(x=>!x.accepted);if(!arr.length)empty('Bekleyen arkadaşlık isteği yok.');for(const x of arr){const a=person(x,x.incoming?'Gelen istek':'Gönderilen istek');if(x.incoming)a.append(actionBtn('Kabul et','accept',x.id,'kp-social-primary'),actionBtn('Reddet','reject',x.id));else a.append(actionBtn('İptal et','remove',x.id));a.append(actionBtn('Engelle','block',x.id));}}
 if(tab==='blocks'){if(!data.blocks.length)empty('Engellenen kullanıcı yok.');for(const x of data.blocks){person(x,'Engellendi').append(actionBtn('Engeli kaldır','unblock',x.id));}}
@@ -54,8 +82,24 @@ async function doSearch(){const q=search.value.trim(),seq=++searchSeq;if(q.lengt
 async function act(a,id){if(busySocial)return;if(a==='invite'&&!roomId){status.textContent='Önce bir izleme odası aç.';return;}if(a==='invite'&&alreadyHere(data.links.find(x=>x.id===id)||{id})){status.textContent='Zaten Odada';return;}if(['remove','block'].includes(a)&&!confirm(a==='block'?'Bu kullanıcı engellensin mi?':'Arkadaşlık veya istek kaldırılsın mı?'))return;busySocial=true;status.textContent='İşleniyor…';try{const r=await call(a,id,a==='invite'?roomId:a==='join_request'?data.links.find(x=>x.id===id)?.join_room:null,a==='invite'?await invitePayload():null);if(a==='block')results=results.filter(x=>x.id!==id);status.textContent=a==='join_request'?'Katılma isteği gönderildi.':a==='invite'?'Davet gönderildi.':a==='request'?'Arkadaşlık isteği gönderildi.':'İşlem tamamlandı.';if(a==='invite'||a==='request')toast(status.textContent);}catch(e){status.textContent=e.message;}finally{busySocial=false;await refresh();if(root.open)render();}}
 for(const [t,label] of tabs){const b=makeBtn(label,()=>setTab(t));b.dataset.tab=t;$('kpSocialTabs').append(b);}
 $('kpSocialSearch').onsubmit=e=>{e.preventDefault();void doSearch();};let debounce;search.oninput=()=>{clearTimeout(debounce);searchSeq++;debounce=setTimeout(doSearch,350);};
-function open(t='friends'){if(!started)return;$('kpAccountPanel').hidden=true;$('kpProfileToggle').setAttribute('aria-expanded','false');if(!root.open)root.showModal();setTab(t);void refresh();}
-launch.onclick=()=>open();$('kpProfileBlocks').onclick=()=>open('blocks');$('kpSocialClose').onclick=()=>root.close();root.addEventListener('click',e=>{if(e.target===root){const r=root.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)root.close();}});
+const socialPageHost=$('kp61SocialPage'),socialDialogParent=root.parentElement,socialDialogNext=root.nextSibling;
+let socialPageActive=false;
+function restoreSocialPage(){if(!socialPageActive)return;socialPageActive=false;socialDialogParent.insertBefore(root,socialDialogNext);socialPageHost.hidden=true;document.body.classList.remove('kp61-social-view');launch.setAttribute('aria-pressed','false');window.scrollTo({top:0,behavior:'instant'});}
+function closeSocialPage(){if(!socialPageActive)return;if(root.open)root.close();restoreSocialPage();}
+window.kpCloseSocialPage=closeSocialPage;
+root.addEventListener('close',()=>{if(!root.open)restoreSocialPage();});
+function open(t='friends',fromHeader=false){if(!started)return;$('kpAccountPanel').hidden=true;$('kpProfileToggle').setAttribute('aria-expanded','false');
+const page=fromHeader&&!roomId&&$('room').hidden;
+if(page){
+ if(socialPageActive){closeSocialPage();return;}
+ if(root.open)root.close();
+ window.kpLibraryView?.(false);
+ socialPageHost.hidden=false;socialPageHost.append(root);document.body.classList.add('kp61-social-view');socialPageActive=true;launch.setAttribute('aria-pressed','true');
+ try{root.show();}catch(e){restoreSocialPage();throw e;}
+ window.scrollTo({top:0,behavior:'instant'});
+}else{if(socialPageActive)closeSocialPage();if(!root.open)root.showModal();}
+setTab(t);void refresh();}
+launch.onclick=()=>open('friends',true);$('kpProfileBlocks').onclick=()=>open('blocks');$('kpSocialClose').onclick=()=>{if(socialPageActive)closeSocialPage();else root.close();};root.addEventListener('click',e=>{if(!socialPageActive&&e.target===root){const r=root.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)root.close();}});
 
 let joinRequestActive=null,joinConsuming=false,joinResultSeen=new Set();
 function showJoinRequest(){const x=(data.join_incoming||[]).find(v=>v.room_id===roomId);if(!x){if(joinRequestActive){joinRequestActive=null;activeInvite=null;inviteStamp='';if(inviteDialog.open)inviteDialog.close();}return false;}if(joinRequestActive===x.id&&inviteDialog.open)return true;joinRequestActive=x.id;activeInvite=null;inviteStamp='';$('kpInviteTitle').textContent='Bir arkadaşın odana katılmak istiyor!';inviteDialog.querySelector('.kp-invite-kicker').textContent='KATILMA İSTEĞİ';$('kpInviteAvatar').replaceChildren(avatarNode(x,'kp-social-avatar kp-invite-avatar'));$('kpInviteSender').textContent=x.name||x.username;$('kpInviteHandle').textContent='@'+x.username;$('kpInviteMessage').textContent='Arkadaş listenden @'+x.username+' odana katılmak istiyor.';$('kpInviteRoom').textContent=x.room_name||'İzleme odası';$('kpInviteVideo').hidden=true;$('kpInviteVideoTitle').textContent='';inviteJoin.textContent='Kabul et';inviteStatus.textContent='';if(!inviteDialog.open)inviteDialog.showModal();return true;}
@@ -65,7 +109,7 @@ async function consumeJoinResult(){if(joinConsuming||busySocial||busy||document.
 let watchPublishBusy=false, watchPublished='', watchPublishedAt=0;
 async function publishWatching(){if(!started||document.hidden||watchPublishBusy||!roomId||!room?.source_url||room.source_type==='none')return;const id=roomId,type=room.source_type,url=room.source_url;watchPublishBusy=true;try{let title=type==='youtube'?knownYTTitle(url):kpRecentTitle(type,url);if(type==='youtube'&&!title)title=await lookupYTTitle(url);if(id!==roomId||room?.source_type!==type||room?.source_url!==url)return;const payload=JSON.stringify({source_type:type,source_url:url,title:realTitle(title)||''});const signature=id+'|'+payload;if(signature===watchPublished&&Date.now()-watchPublishedAt<60000)return;await call('watching_publish',null,id,payload);watchPublished=signature;watchPublishedAt=Date.now();}catch(e){console.warn('KaramPlay watching metadata',e.message);}finally{watchPublishBusy=false;}}
 let heartBusy=false,heartAgain=false;async function heartbeat(){if(!started||(document.hidden&&roomId))return;if(heartBusy){heartAgain=true;return;}heartBusy=true;try{await call('heartbeat',null,roomId);}catch(e){console.warn('KaramPlay social heartbeat',e.message);}finally{heartBusy=false;if(heartAgain){heartAgain=false;void heartbeat().then(refresh);}}}
-window.addEventListener('kp-room-changed',()=>{if(root.open&&tab==='friends')updateFriendStatuses();syncInvite();void heartbeat().then(refresh);});
+window.addEventListener('kp-room-changed',()=>{if(socialPageActive&&roomId)closeSocialPage();if(root.open&&tab==='friends')updateFriendStatuses();syncInvite();void heartbeat().then(refresh);});
 window.addEventListener('kp-room-presence',()=>{if(root.open&&tab==='friends')updateFriendStatuses();});
 const startup=setInterval(()=>{if(!user?.id||!kpAccountScope)return;clearInterval(startup);started=true;launch.hidden=false;$('kpProfileBlocks').hidden=false;channelSocial=db.channel('kp-social-'+user.id+'-'+crypto.randomUUID()).on('postgres_changes',{event:'*',schema:'public',table:'kp_social_signal',filter:'uid=eq.'+user.id},()=>void refresh()).subscribe(s=>{if(s==='SUBSCRIBED')void refresh();});void heartbeat().then(refresh);setInterval(heartbeat,10000);setInterval(()=>void publishWatching(),2000);void publishWatching();setInterval(()=>{if(!document.hidden&&root.open)void refresh();},2000);setInterval(()=>{if(!root.open&&!document.hidden)void refresh();},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){void heartbeat().then(refresh);}});window.addEventListener('focus',()=>{void heartbeat().then(refresh);});window.addEventListener('online',()=>{void heartbeat().then(refresh);});window.addEventListener('pageshow',()=>{void heartbeat().then(refresh);});},300);
 })();

@@ -1,1 +1,4 @@
-{"version": "0.8.0", "notes": "Netflix Connect deneysel PC entegrasyonu"}
+{
+  "version": "0.8.0",
+  "notes": "Sesli sohbet altyapısının ilk test sürümü: WebRTC mikrofon aktarımı ve oda içi Supabase Realtime sinyalleşmesi."
+}
