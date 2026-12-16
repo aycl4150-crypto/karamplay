@@ -575,26 +575,25 @@
     }
   ],
   [
-    "Sevginin Gücü",
-    "Macera / Komedi / Dram",
+    "Leon: Sevginin Gücü",
+    "Aksiyon / Suç / Dram / Gerilim",
     1,
     {
-      "1": "IiDMYNtRsM4"
+      "1": "PjnFI5MsTmY"
     },
     "",
     "",
-    "https://i.ytimg.com/vi/IiDMYNtRsM4/hqdefault.jpg",
-    "",
+    "https://i.ytimg.com/vi/PjnFI5MsTmY/hqdefault.jpg",
+    "New York’ta yalnız yaşayan profesyonel tetikçi Léon, ailesi öldürülen 12 yaşındaki Mathilda’yı koruması altına alır. İkili arasında beklenmedik bir bağ kurulurken Mathilda, ailesinin intikamını almak ister ve Léon tehlikeli bir hesaplaşmanın içine çekilir.",
     false,
     {
       "film": true,
       "key": "film:IiDMYNtRsM4",
-      "year": 2015,
+      "year": 1994,
       "origin": "Yabancı",
-      "duration": 9514,
+      "duration": 6600,
       "quality": "hd",
-      "original": "Bajrangi Bhaijaan",
-      "channel": "Sinemood"
+      "original": "Léon: The Professional"
     }
   ],
   [
