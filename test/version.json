@@ -1,4 +1,4 @@
 {
-  "version": "0.8.4",
-  "notes": "Güncelleme bildirimi döngüsü düzeltildi. HTML ve sürüm dosyası eşitlendi, ses modülü ve güncelleme kontrolü için konsol tanılaması eklendi."
+  "version": "0.8.5",
+  "notes": "Sesli sohbet SDP müzakeresi yeniden düzenlendi; mikrofon izninden bağımsız çift yönlü bağlantı, ICE aday sırası ve bağlantı tanılaması."
 }
