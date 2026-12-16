@@ -1,4 +1,4 @@
 {
-  "version": "0.8.2",
-  "notes": "Ses alma ve mikrofon gönderimi ayrıldı. Mikrofon izni olmayan cihazlar da WebRTC üzerinden karşı tarafın sesini alabilir."
+  "version": "0.8.3",
+  "notes": "Sesli sohbet cihaz oturumu kimliği düzeltmesi. Aynı hesapla birden fazla cihazdan odaya katılım ve WebRTC bağlantı durumları iyileştirildi."
 }
