@@ -1,1 +1,4 @@
-{"version": "0.7.37", "notes": "Film kütüphanesi, yerli/yabancı ve tür filtreleri."}
+{
+  "version": "0.7.38",
+  "notes": "Film kapakları afiş alanını tamamen doldurur; geniş ekran küçük resim ve yedek görsel desteği."
+}
