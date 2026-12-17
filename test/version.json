@@ -1,4 +1,1 @@
-{
-  "version": "0.8.6",
-  "notes": "Sesli sohbet: kısa bas aç/kapat, uzun bas konuş, dikey ses kontrolü, susturma, konuşma göstergesi ve yeniden bağlanma."
-}
+{"version":"0.8.7","notes":"Kompakt dikey ses kontrolü; konuşma sırasında film sesi %60, son sesten 2 saniye sonra yumuşak geri dönüş."}
