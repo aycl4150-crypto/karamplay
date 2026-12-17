@@ -1,1 +1,1 @@
-{"version":"0.8.10","notes":"Mobil tam ekran görüntüsünü kırpmadan ortalama, yalnızca video üzerinde iki parmakla yakınlaştırma ve sayfa yakınlaştırma engeli."}
+{"version":"0.8.11","notes":"Tam ekran emoji tepkileri iki cihazda da yükselen animasyon olarak gösterilir; normal mesaj bildirimi oluşturmaz. Mobil sığdırma ve video yakınlaştırma düzeltmeleri dahildir."}
