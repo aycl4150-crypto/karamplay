@@ -1,41 +1,51 @@
-/* KaramPlay Voice Chat · Alpha 0.8.7
+/* KaramPlay Voice Chat · Alpha 0.8.8
    Ephemeral WebRTC mesh signaling over Supabase Realtime Broadcast/Presence. */
 (()=>{
  'use strict';
- console.log('[KaramPlay Voice] Alpha 0.8.7 ses modülü yüklendi');
+ console.log('[KaramPlay Voice] Alpha 0.8.8 ses modülü yüklendi');
  const $=id=>document.getElementById(id);
  const state={channel:null,room:null,uid:null,userId:null,stream:null,peers:new Map(),remote:new Map(),enabled:false,starting:false,muted:false,volume:1,subscribed:false,iceQueue:new Map(),lastError:'',generation:0,retry:new Map(),queues:new Map(),micIntent:0,wantMic:false,levels:new Map(),audioRoutes:new Map()};
  const btn=document.createElement('button');btn.type='button';btn.id='kpVoiceToggle';btn.className='kp-voice-toggle';btn.title='Mikrofonu aç';btn.setAttribute('aria-label','Mikrofonu aç');btn.setAttribute('aria-pressed','false');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/><path class="kp-mic-slash" d="M3 3l18 18"/></svg>';
  const speakerIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
  const muteIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg>';
  const volBtn=document.createElement('button');volBtn.type='button';volBtn.id='kpVoiceSettings';volBtn.className='kp-voice-toggle';volBtn.innerHTML=speakerIcon;volBtn.title='Ses ayarları';volBtn.setAttribute('aria-label','Ses ayarları');volBtn.setAttribute('aria-expanded','false');volBtn.setAttribute('aria-controls','kpVoicePanel');
- const panel=document.createElement('div');panel.id='kpVoicePanel';panel.className='kp-voice-panel';panel.hidden=true;panel.innerHTML='<input id="kpVoiceVolume" aria-label="Karşı tarafın sesi" type="range" min="0" max="100" step="1" value="100"><button id="kpVoiceMute" type="button" aria-label="Karşı tarafın sesini sustur" aria-pressed="false">'+speakerIcon+'</button>';
+ const panel=document.createElement('div');panel.id='kpVoicePanel';panel.className='kp-voice-panel';panel.hidden=true;panel.innerHTML='<div class="kp-voice-fader"><div class="kp-voice-rail" aria-hidden="true"></div><input id="kpVoiceVolume" aria-label="Karşı tarafın sesi" type="range" min="0" max="100" step="1" value="100"></div><button id="kpVoiceMute" type="button" aria-label="Karşı tarafın sesini sustur" aria-pressed="false">'+speakerIcon+'</button>';
  const alertBox=document.createElement('div');alertBox.id='kpVoiceAlert';alertBox.hidden=true;alertBox.innerHTML='<span id="kpVoiceStatus" role="status"></span><button id="kpVoiceRetry" type="button" hidden>Tekrar bağlan</button>';
  const style=document.createElement('style');style.textContent=`
- #player.kp-cinema .kp-voice-toggle{position:absolute;z-index:8;top:max(7px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:var(--kp34-btn,42px);height:var(--kp34-btn,42px);padding:0;border-radius:14px;display:grid;place-items:center;background:#242127d9;border:1px solid #ffffff30;color:#fff;opacity:.75;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
- #player.kp-cinema #kpVoiceSettings{top:calc(max(7px,env(safe-area-inset-top)) + var(--kp34-btn,42px) + 7px)}
- #player.kp-cinema.kp34-mobile .kp-voice-toggle{left:max(7px,env(safe-area-inset-left))}
+ #player.kp-cinema{--kp-voice-left:max(12px,env(safe-area-inset-left));--kp-voice-width:var(--kp34-btn,42px);--kp-voice-glass:linear-gradient(155deg,rgba(38,39,45,.88),rgba(15,15,20,.94));--kp-voice-stroke:rgba(255,255,255,.16)}
+ #player.kp-cinema.kp34-mobile{--kp-voice-left:max(7px,env(safe-area-inset-left))}
+ #player.kp-cinema .kp-voice-toggle{position:absolute;z-index:8;top:max(7px,env(safe-area-inset-top));left:var(--kp-voice-left);width:var(--kp-voice-width);height:var(--kp-voice-width);padding:0;border-radius:13px;display:grid;place-items:center;background:var(--kp-voice-glass);border:1px solid var(--kp-voice-stroke);color:#f4f4f6;opacity:.88;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 3px 12px #0005,inset 0 1px 0 #ffffff09;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .18s,background .18s,border-color .18s,box-shadow .18s}
+ #player.kp-cinema #kpVoiceSettings{top:calc(max(7px,env(safe-area-inset-top)) + var(--kp-voice-width) + 7px)}
  #player.kp-cinema.kp-show-controls .kp-voice-toggle,#player.kp-cinema .kp-voice-toggle:is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){opacity:1}
- .kp-voice-toggle svg,#kpVoiceMute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- #kpVoiceToggle[aria-pressed=false] svg{opacity:.85}#kpVoiceToggle[aria-pressed=true] .kp-mic-slash{display:none}#kpVoiceToggle[aria-pressed=true]{background:#b50932!important;border-color:#ff5576!important}#kpVoiceToggle.kp-speaking{background:#176642!important;border-color:#62e8a0!important;box-shadow:0 0 0 3px #51dd8440,0 0 14px #31c77a66!important}
+ #player.kp-cinema #kpVoiceSettings[aria-expanded=true]{border-color:#ffffff42;background:linear-gradient(145deg,#36373cdb,#1c1b21f0)}
+ .kp-voice-toggle svg,#kpVoiceMute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ #kpVoiceToggle[aria-pressed=false] svg{opacity:.85}#kpVoiceToggle[aria-pressed=true] .kp-mic-slash{display:none}
+ #player.kp-cinema #kpVoiceToggle[aria-pressed=true]{background:linear-gradient(150deg,#ab153b,#720d28);border-color:#ef507466;color:#fff}
+ #player.kp-cinema #kpVoiceToggle.kp-speaking{background:linear-gradient(150deg,#21744d,#12442e);border-color:#70e5a6bb;box-shadow:0 0 0 2px #51dd8420,0 0 12px #31c77a44}
  #kpVoiceSettings.kp-remote-speaking{border-color:#62e8a0!important;box-shadow:0 0 10px #31c77a66!important}
  #kpVoiceToggle.kp-voice-busy{opacity:.55!important}#kpVoiceSettings.kp-muted{color:#ff829a}
  .kp-voice-panel[hidden],#kpVoiceRetry[hidden],#kpVoiceAlert[hidden]{display:none!important}
- #player.kp-cinema{--kp-voice-left:max(12px,env(safe-area-inset-left));--kp-voice-width:var(--kp34-btn,42px)}
- #player.kp-cinema.kp34-mobile{--kp-voice-left:max(7px,env(safe-area-inset-left))}
- #player.kp-cinema .kp-voice-toggle{left:var(--kp-voice-left);width:var(--kp-voice-width)}
- #player.kp-cinema.kp34-mobile .kp-voice-toggle{left:var(--kp-voice-left)}
- .kp-voice-panel{pointer-events:auto;position:absolute;z-index:12;top:calc(max(7px,env(safe-area-inset-top)) + 2 * var(--kp-voice-width) + 14px);left:var(--kp-voice-left);width:var(--kp-voice-width);padding:0;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:0;border:1px solid #ffffff30;border-radius:13px;overflow:hidden;background:#242127e8;box-shadow:0 3px 12px #0005;box-sizing:border-box}
- #player.kp-cinema #kpVoiceVolume{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:ltr;display:block;box-sizing:border-box;width:100%;min-width:0;height:clamp(75px,32dvh,180px);margin:0;padding:0;border:0;border-radius:0;touch-action:none;cursor:pointer;background:linear-gradient(to bottom,#e50935 0 var(--kp-vol,100%),#56535f var(--kp-vol,100%) 100%)}
+ .kp-voice-panel{--kp-vol:100%;pointer-events:auto;position:absolute;z-index:12;top:calc(max(7px,env(safe-area-inset-top)) + 2 * var(--kp-voice-width) + 14px);left:var(--kp-voice-left);width:var(--kp-voice-width);padding:0 0 3px;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--kp-voice-stroke);border-radius:14px;overflow:hidden;background:var(--kp-voice-glass);box-shadow:0 8px 25px #0006,inset 0 1px 0 #ffffff0a;box-sizing:border-box;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:kp-voice-enter .15s ease-out}
+ @keyframes kp-voice-enter{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+ /* A decorative narrow rail leaves the full panel width available to touch. */
+ .kp-voice-fader{position:relative;height:clamp(88px,28dvh,150px);flex:none;min-width:0;touch-action:none}
+ .kp-voice-rail{pointer-events:none;position:absolute;top:13px;bottom:13px;left:50%;transform:translateX(-50%);width:6px;border-radius:8px;background:linear-gradient(to bottom,#ff3158 0%,#e50935 var(--kp-vol),#53535c var(--kp-vol),#53535c 100%);box-shadow:inset 0 0 0 1px #ffffff12}
+ .kp-voice-rail::after{content:'';position:absolute;top:var(--kp-vol);left:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#f8f8fa;border:1px solid #ffffffb3;box-shadow:0 2px 5px #0009}
+ #player.kp-cinema #kpVoiceVolume{position:absolute;inset:0;appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:ltr;display:block;box-sizing:border-box;width:100%;height:100%;margin:0;padding:7px 0;border:0;opacity:0;touch-action:none;cursor:pointer;background:transparent}
  #kpVoiceVolume::-webkit-slider-runnable-track{background:transparent;border:0;width:100%}
- #kpVoiceVolume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:calc(var(--kp-voice-width) - 2px);height:5px;border-radius:0;border:0;background:#fff}
- #kpVoiceVolume::-moz-range-track{background:transparent;border:0}#kpVoiceVolume::-moz-range-thumb{width:calc(var(--kp-voice-width) - 2px);height:5px;border-radius:0;background:#fff;border:0}
- #player.kp-cinema #kpVoiceMute{flex:none;width:100%;height:32px;min-width:0;padding:0;display:grid;place-items:center;border:0;border-top:1px solid #ffffff30;border-radius:0;background:#242127;box-shadow:none}
- #kpVoiceMute[aria-pressed=true]{color:#ff829a!important}
+ #kpVoiceVolume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;border:0}
+ #kpVoiceVolume::-moz-range-track{background:transparent;border:0}#kpVoiceVolume::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:0}
+ .kp-voice-fader:focus-within .kp-voice-rail::after{box-shadow:0 0 0 3px #ffffff25,0 2px 5px #0009}
+ #player.kp-cinema #kpVoiceMute{flex:none;width:calc(100% - 6px);height:28px;min-width:0;margin:0 3px;padding:0;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;box-shadow:none;color:#dddde2;transition:background .16s,color .16s}
+ #player.kp-cinema #kpVoiceMute:is(:hover,:focus-visible){background:#ffffff12;color:#fff}
+ #player.kp-cinema #kpVoiceMute svg{width:18px;height:18px}
+ #player.kp-cinema #kpVoiceMute[aria-pressed=true]{color:#ff6686;background:#e5093517}
+ .kp-voice-panel.kp-muted .kp-voice-rail{background:#53535c}.kp-voice-panel.kp-muted .kp-voice-rail::after{background:#bbbcc4;border-color:#bbbcc4}
+ @media(prefers-reduced-motion:reduce){.kp-voice-panel{animation:none}.kp-voice-toggle{transition:none}}
  #kpVoiceAlert{position:absolute;top:max(7px,env(safe-area-inset-top));left:calc(var(--kp-voice-left) + var(--kp-voice-width) + 6px);width:min(215px,calc(100% - 120px));padding:6px 8px;border-radius:8px;z-index:15;background:#17171ef2;color:#fff;font:11px system-ui;pointer-events:auto}
  #player.kp-cinema #kpVoiceRetry{display:block;margin:5px 0 0;width:100%;padding:5px;font-size:11px}
  #player.kp-cinema.kp34-chat-open :is(.kp-voice-toggle,.kp-voice-panel,#kpVoiceAlert){visibility:hidden;pointer-events:none}
- @media(max-height:320px){#player.kp-cinema #kpVoiceVolume{height:65px}}
+ @media(max-height:320px){.kp-voice-fader{height:78px}}
  `;document.head.append(style);
  function showPanel(on){panel.hidden=!on;volBtn.setAttribute('aria-expanded',String(on));}
  const log=(...a)=>console.log('[KaramPlay Voice]',...a);
@@ -72,7 +82,8 @@
    }catch(e){warn('iOS ses seviyesi:',e.message);}
  }
  function updateVolume(){
-   $('kpVoiceVolume').style.setProperty('--kp-vol',(state.muted?0:Math.round(state.volume*100))+'%');
+   panel.style.setProperty('--kp-vol',Math.round(state.volume*100)+'%');
+   panel.classList.toggle('kp-muted',state.muted||state.volume===0);
    $('kpVoiceVolume').setAttribute('aria-valuetext',state.muted?'Sessiz':Math.round(state.volume*100)+'%');
    $('kpVoiceMute').innerHTML=state.muted?muteIcon:speakerIcon;$('kpVoiceMute').setAttribute('aria-pressed',String(state.muted));$('kpVoiceMute').setAttribute('aria-label',state.muted?'Karşı tarafın sesini aç':'Karşı tarafın sesini sustur');
    volBtn.classList.toggle('kp-muted',state.muted||state.volume===0);volBtn.innerHTML=state.muted||state.volume===0?muteIcon:speakerIcon;
