@@ -1,1 +1,4 @@
-{"version": "0.7.71", "notes": "Dizi tercihleri ekranına 11 yeni seçenek eklendi. Artık 50 dizi arasından seçim yapabilirsin."}
+{
+  "version": "0.8.9",
+  "notes": "Sesli sohbet artık ana sürümde: bas-konuş, mikrofon ve ses kontrolleri, konuşurken film sesini otomatik kısma. Tam ekrandaki eski panel düğmesi kaldırıldı."
+}
