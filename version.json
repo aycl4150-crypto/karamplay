@@ -1,1 +1,1 @@
-{"version":"0.8.11","notes":"Tam ekran emoji tepkileri iki cihazda da yükselen animasyon olarak gösterilir; normal mesaj bildirimi oluşturmaz. Mobil sığdırma ve video yakınlaştırma düzeltmeleri dahildir."}
+{"version": "0.8.12", "notes": "Mobil tam ekranda video ortalandı. Yakınlaştırma kapalıyken görüntü en-boy oranı korunarak ekrana sığdırılır."}
