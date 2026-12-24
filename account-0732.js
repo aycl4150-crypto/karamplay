@@ -58,7 +58,7 @@ function deleteAccount(){
  };
 }
 function unavailable(t){header(t,true);shell.append(E('p','Bu işlem henüz güvenli sunucu altyapısıyla desteklenmiyor. Hesabında herhangi bir değişiklik yapılmadı.'));}
-const developerUid='780d1ae8-6eca-490f-8f3b-a37d42005381';
+const developerUid='94109e14-c015-453f-8c02-8a3b91b213ce';
 function developerMenu(){
  if(kpAccountScope!==developerUid)return;
  header('Geliştirici Menüsü',true);
