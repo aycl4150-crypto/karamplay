@@ -58,6 +58,34 @@ function deleteAccount(){
  };
 }
 function unavailable(t){header(t,true);shell.append(E('p','Bu işlem henüz güvenli sunucu altyapısıyla desteklenmiyor. Hesabında herhangi bir değişiklik yapılmadı.'));}
-function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
+const developerUid='780d1ae8-6eca-490f-8f3b-a37d42005381';
+function developerMenu(){
+ if(kpAccountScope!==developerUid)return;
+ header('Geliştirici Menüsü',true);
+ const s=section('Premium yönetimi');
+ const status=E('p','Üyelik kontrol ediliyor…','kp-settings-msg');
+ const toggle=button('Premium Mod',null,'red');toggle.disabled=true;
+ const form=E('form');
+ const name=kpAccountField(form,'@Kullanıcı adı','username');name.required=true;
+ const days=kpAccountField(form,'Süre (gün)','days','number','7');days.min='1';days.max='3650';days.step='1';days.required=true;days.value='7';
+ const grant=E('button','Premium ver','red');grant.type='submit';grant.disabled=true;form.append(grant);
+ const result=E('p','','kp-settings-msg');result.setAttribute('role','status');
+ s.append(status,toggle,form,result);
+ let enabled=false;
+ async function run(action,username='',duration=7){
+  if(working)return;working=true;toggle.disabled=grant.disabled=true;result.textContent='İşleniyor…';
+  try{const r=await db.rpc('kp_premium_admin_825',{p_action:action,p_username:username,p_days:duration});if(r.error)throw r.error;
+   enabled=r.data.test;toggle.textContent='Premium Mod: '+(enabled?'ON':'OFF');toggle.setAttribute('aria-pressed',String(enabled));status.textContent='Hesap durumu: '+(r.data.premium?'Premium':'Ücretsiz');
+   result.textContent=action==='grant'?'Premium verildi. Bitiş: '+new Date(r.data.expires_at).toLocaleString('tr-TR'):'';
+   toggle.disabled=grant.disabled=false;window.dispatchEvent(new Event('kp-atmos-refresh'));
+  }catch(e){result.textContent=e.message||'İşlem başarısız.';if(action!=='status')toggle.disabled=grant.disabled=false;}
+  finally{working=false;}
+ }
+ toggle.onclick=()=>run(enabled?'off':'on');
+ form.onsubmit=e=>{e.preventDefault();const n=name.value.trim(),v=Number(days.value);if(!n||!Number.isInteger(v)||v<1||v>3650)return;if(confirm(n+' hesabına '+v+' gün Premium verilsin mi?'))run('grant',n,v);};
+ run('status');
+}
+
+function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);if(kpAccountScope===developerUid)row(s,'Geliştirici Menüsü','Premium test ve üyelik yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
 window.kpOpenSettings=()=>{if(working)return;panel.hidden=false;$('kpProfileToggle').setAttribute('aria-expanded','true');if(d.hidden){const height=panel.getBoundingClientRect().height;if(height>0)panel.style.setProperty('--kp-settings-height',height+'px');for(const el of original)el.hidden=true;panel.classList.add('kp-settings-active');d.hidden=false;expanded.clear();}home();};
 })();
