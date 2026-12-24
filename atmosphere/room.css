@@ -43,3 +43,7 @@ body.kpa-on>header{background:#0d0912b0!important}
 .kpa-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.kpa-toggle-row span{display:grid;gap:4px}.kpa-toggle-row small{font-size:10px;color:#f4cd91;letter-spacing:1px}
 #kpa-toggle{width:64px;flex:none;border-radius:24px;background:#48434d;color:white;padding:8px;font-weight:700}#kpa-toggle[aria-checked=true]{background:#d41445}#kpa-toggle:disabled{opacity:.55}
 #kpa-inline #kpa-controls[hidden]{display:none!important}#kpa-inline #kpa-controls{margin:12px 0 0;gap:8px}#kpa-inline #kpa-controls label{min-width:0;flex:1 1 125px}#kpa-inline select{min-width:0;width:100%}#kpa-inline #kpa-info{margin:8px 0 0;font-size:12px}#kpa-inline #kpa-info:empty{display:none}
+
+/* Reveal the actual viewport background, including live effects, through the room header. */
+body.kpa-on:not(.kp-library-view) #room:not([hidden]) .roomhead{background:linear-gradient(90deg,#100a14 0%,#100a14f7 36%,#100a1470 48%,#100a1400 65%)!important;background-color:transparent!important;box-shadow:none!important;}
+@media(max-width:699px){body.kpa-on:not(.kp-library-view) #room:not([hidden]) .roomhead{background:linear-gradient(90deg,#100a14ed 0%,#100a14b0 42%,#100a1420 100%)!important;}}
