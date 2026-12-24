@@ -71,6 +71,35 @@ function activityView(){
  note.setAttribute('role','status');
  const refresh=button('Yenile',()=>load());
  nav.append(note,refresh);wrap.append(stats,q,nav,list);shell.append(wrap);
+ const box=E('details',null,'ka-chart'),sum=E('summary','Saatlik yoğunluk'),pick=E('select'),bars=E('div',null,'ka-bars'),info=E('div',null,'ka-note');
+ pick.setAttribute('aria-label','Yoğunluk tarihi');
+ box.append(sum,pick,bars,info,E('div','TSİ · Her hesap saat başına bir kez sayılır. Çizgi, kayıt bulunmadığını gösterir.','ka-note'));
+ stats.after(box);
+ let metrics=null;
+ const two=n=>String(n).padStart(2,'0');
+ function draw(){
+  if(!metrics)return;
+  if(pick.dataset.today!==metrics.today){
+   pick.dataset.today=metrics.today;pick.replaceChildren();
+   for(let i=0;i<30;i++){
+    const day=new Date(Date.parse(metrics.today+'T12:00:00Z')-86400000*i);
+    pick.add(new Option((i===0?'Bugün · ':i===1?'Dün · ':'')+day.toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'}),String(i)));
+   }
+  }
+  const values=Array(24).fill(0);
+  for(const [day,h,n] of metrics.hours)if(day===Number(pick.value))values[h]=n;
+  const max=Math.max(...values);
+  bars.replaceChildren();
+  values.forEach((n,h)=>{
+    const cell=E('div'),fill=E('i');
+    fill.style.height=(n?Math.max(3,36*n/max):1)+'px';
+    cell.append(E('b',n?String(n):'–'),fill,E('span',two(h)));
+    bars.append(cell);
+  });
+  info.textContent=max?'En yoğun saat · '+values.map((n,h)=>n===max?two(h)+':00':null).filter(Boolean).join(', ')+' · '+max+' hesap':'Bu gün için henüz kayıt yok.';
+  sum.textContent='Saatlik yoğunluk · '+(max?'Zirve '+max+' hesap':'Kayıt yok');
+ }
+ pick.onchange=draw;
  let data=[],mode='all',pending=false;
  const filters=[['all','Tümü'],['online','Aktif'],['offline','Çevrim dışı']];
  const buttons=filters.map(([key,label])=>{
@@ -89,9 +118,9 @@ function activityView(){
      if(mode!=='all'&&x.state!==mode||!x.username.toLowerCase().includes(term))continue;
      const card=E('div',null,'ka-row '+x.state);
      const top=E('div',null,'ka-line');
-     top.append(E('strong','@'+x.username),E('em',({online:'Aktif',offline:'Çevrim dışı',private:'Gizli',unknown:'Veri yok'})[x.state]));
+     top.append(E('strong','@'+x.username),E('em',({online:'Aktif',offline:'Çevrim dışı',private:'Gizli',unknown:x.login?'Durum bilinmiyor':'Kayıt yok'})[x.state]));
      card.append(top);
-     const sub=x.state==='online'?(x.title?'▶ '+x.title:''):x.state==='offline'?(x.last?'Son görülme · '+date.format(new Date(x.last)):'Son görülme gizli'):'';
+     const sub=x.state==='online'?(x.title?'▶ '+x.title:''):x.state==='offline'?(x.last?'Son görülme · '+date.format(new Date(x.last)):'Son görülme gizli'):x.state==='unknown'&&x.login?'Son hesap girişi · '+date.format(new Date(x.login)):'';
      if(sub)card.append(E('div',sub,'ka-sub'));
      rows.append(card);
    }
@@ -104,15 +133,15 @@ function activityView(){
    if(!alive()||document.hidden||pending)return;
    pending=true;refresh.disabled=true;
    try{
-     const r=await db.rpc('kp_activity_list_839').abortSignal(AbortSignal.timeout(12000));
+     const r=await db.rpc('kp_dashboard_840').abortSignal(AbortSignal.timeout(12000));
      if(!alive())return;
-     if(r.error||!Array.isArray(r.data))throw r.error||Error();
-     data=r.data.filter(x=>x.username).sort((a,b)=>Number(b.state==='online')-Number(a.state==='online')||Date.parse(b.last||'1970')-Date.parse(a.last||'1970')||a.username.localeCompare(b.username,'tr'));
+     if(r.error||!Array.isArray(r.data?.accounts))throw r.error||Error();
+     metrics=r.data;draw();data=r.data.accounts.filter(x=>x.username).sort((a,b)=>Number(b.state==='online')-Number(a.state==='online')||Date.parse(b.last||b.login||'1970')-Date.parse(a.last||a.login||'1970')||a.username.localeCompare(b.username,'tr'));
      render();note.textContent='Güncellendi · '+new Date().toLocaleTimeString('tr-TR')+' · TSİ kayıtları';
    }catch(e){
      if(!alive())return;
      data=[];render();list.replaceChildren();
-     note.textContent=e.code==='42501'?'Geliştirici UID ve @aycl50 eşleşmesini kontrol et.':e.code==='PGRST202'?'06-aktivite.sql kurulmalı.':'Liste alınamadı. Bağlantıyı kontrol et.';
+     note.textContent=e.code==='42501'?'Geliştirici UID ve @aycl50 eşleşmesini kontrol et.':e.code==='PGRST202'?'07.sql kurulmalı.':'Liste alınamadı. Bağlantıyı kontrol et.';
    }finally{pending=false;refresh.disabled=false}
  }
  const timer=setInterval(load,15000);
@@ -149,6 +178,6 @@ function developerMenu(){
  run('status');
 }
 
-function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s.append(E('p','Açık olan çevrim içi, son görülme ve izleme bilgilerini uygulama geliştiricisi de görebilir. Çevrim içi durumunu kapatarak bu bilgileri geliştiriciden gizleyebilirsin.','kp-settings-msg'));s=section('Hesap Yönetimi',true);if(isDeveloper())row(s,'Geliştirici Menüsü','Hesap etkinliği ve Premium yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
+function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s.append(E('p','Açık olan çevrim içi, son görülme ve izleme bilgilerini uygulama geliştiricisi de görebilir. Saatlik yoğunluk için aktif hesaplar sayılır. Geliştirici son hesap girişini de görebilir. Çevrim içi durumunu kapatırsan durumun, son görülmen ve izlediğin içerik gizlenir. Saatlik toplamda sayılmaya devam edersin.','kp-settings-msg'));s=section('Hesap Yönetimi',true);if(isDeveloper())row(s,'Geliştirici Menüsü','Hesap etkinliği ve Premium yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
 window.kpOpenSettings=()=>{if(working)return;panel.hidden=false;$('kpProfileToggle').setAttribute('aria-expanded','true');if(d.hidden){const height=panel.getBoundingClientRect().height;if(height>0)panel.style.setProperty('--kp-settings-height',height+'px');for(const el of original)el.hidden=true;panel.classList.add('kp-settings-active');d.hidden=false;expanded.clear();}home();};
 })();
