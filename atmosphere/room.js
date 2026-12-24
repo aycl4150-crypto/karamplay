@@ -1,7 +1,7 @@
 // Loaded after the existing KaramPlay client. The player is observed, never controlled.
 (()=>{
 'use strict';
-const names={default:'Varsayılan',auto:'Akıllı Atmosfer',love:'Aşk',football:'Futbol',war:'Savaş',space:'Uzay',rain:'Yağmurlu Gece',fire:'Şömine',sea:'Deniz',gaming:'Gaming',horror:'Korku',cinema:'Sinema'};
+const names={default:'Varsayılan',auto:'Akıllı Atmosfer',love:'Aşk',football:'Futbol',war:'Savaş',space:'Uzay',rain:'Yağmurlu Gece',fire:'Şömine',sea:'Deniz',gaming:'Gaming',horror:'Korku',cinema:'Sinema',crime:"Mafya ve Suç",police:"Polisiye",action:"Aksiyon",mystery:"Gerilim ve Gizem",comedy:"Komedi",drama:"Dram",family:"Aile",nostalgia:"Nostalji",youth:"Gençlik",fantasy:"Fantastik",history:"Tarih",adventure:"Macera",western:"Western",music:"Müzik",motorsport:"Motor Sporları"};
 const open=$('kpAtmosOpen');
 if(!open)return;
 const panel=document.createElement('section');panel.id='kpa-inline';
@@ -10,7 +10,7 @@ open.replaceWith(panel);
 const toggle=$('kpa-toggle'),controls=$('kpa-controls'),info=$('kpa-info'),scope=$('kpa-scope'),level=$('kpa-level');
 const bg=document.createElement('div'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
 bg.id='kpa-bg';bg.setAttribute('aria-hidden','true');bg.append(canvas);
-const imagePath=(id,small=false)=>'atmosphere/'+id+(small?'-sm':'')+'.webp?v=824';
+const imagePath=(id,small=false)=>'atmosphere/'+id+(small?'-sm':'')+'.webp?v=830';
 let state=null,selected='default',active='default',session=0,revision=0,busy=false,readPending=false;
 let expiry=0,poll=0,refresh=0,stamp=0,quality=0;
 const prefs=()=> 'kp_atmos_quality_'+(user?.id||'guest');
@@ -62,9 +62,11 @@ async function changeSmart(mode,enabled,move=false){
 toggle.onclick=()=>{const enabled=toggle.getAttribute('aria-checked')==='true';changeSmart(enabled?scope.value:'personal',!enabled)};
 scope.onchange=()=>changeSmart(scope.value,true,true);
 level.onchange=()=>{kpStore(prefs(),level.value);setQuality()};
+const catalogThemes={"Ulan İstanbul": "comedy", "Ezel": "crime", "İçerde": "crime", "Poyraz Karayel": "crime", "Avrupa Yakası": "comedy", "Leyla ile Mecnun": "comedy", "Kiralık Aşk": "love", "Erkenci Kuş": "love", "Aşk Yeniden": "love", "Kurtlar Vadisi": "crime", "Arka Sokaklar": "police", "Yargı": "police", "Deli Yürek": "crime", "Deha": "crime", "Yalan Dünya": "comedy", "Geniş Aile": "comedy", "Kardeş Payı": "comedy", "Çocuklar Duymasın": "comedy", "Cennet Mahallesi": "comedy", "Avrupa Avrupa": "comedy", "Bir Demet Tiyatro": "comedy", "Kaygısızlar": "comedy", "Alemin Kıralı": "comedy", "Aşk Laftan Anlamaz": "love", "İnadına Aşk": "love", "Çilek Kokusu": "love", "Bay Yanlış": "love", "Tatlı İntikam": "love", "Baht Oyunu": "love", "Benim Tatlı Yalanım": "love", "Aşk-ı Memnu": "love", "Yaprak Dökümü": "drama", "Kuzey Güney": "drama", "Kara Sevda": "love", "Medcezir": "love", "Adını Feriha Koydum": "love", "Fatmagül’ün Suçu Ne?": "drama", "Öyle Bir Geçer Zaman ki": "nostalgia", "Ufak Tefek Cinayetler": "mystery", "Masumlar Apartmanı": "drama", "Anne": "drama", "Kardeşlerim": "drama", "Bir Zamanlar Çukurova": "drama", "Hercai": "love", "Güneşin Kızları": "youth", "Kızılcık Şerbeti": "drama", "Yalı Çapkını": "love", "Muhteşem Yüzyıl": "history", "Muhteşem Yüzyıl: Kösem": "history", "Gönül Dağı": "family", "Ekmek Teknesi": "nostalgia", "Hayat Bilgisi": "nostalgia", "Kavak Yelleri": "youth", "Asmalı Konak": "nostalgia", "Sihirli Annem": "fantasy", "Bez Bebek": "fantasy", "Acemi Cadı": "fantasy", "Güneşi Beklerken": "youth", "Tozluyaka": "youth", "4N1K İlk Aşk": "youth", "Pis Yedili": "youth", "Behzat Ç.": "police", "A.B.İ.": "comedy", "Taşacak Bu Deniz": "sea", "Gaddar": "action", "Eşref Rüya": "crime", "Arıza": "action", "Akasya Durağı": "nostalgia", "Eşkiya Dünyaya Hükümdar Olmaz": "crime", "Halka": "crime", "Babam ve Oğlum": "family", "A.R.O.G.": "adventure", "Nefes: Vatan Sağolsun": "war", "Kabadayı": "crime", "Kader": "drama", "Neredesin Firuze": "music", "Beyaz Melek": "drama", "Kurtlar Vadisi: Irak": "war", "7. Koğuştaki Mucize": "drama", "Dağ II": "war", "Ayla": "war", "Ölümlü Dünya": "comedy", "Müslüm": "music", "Mucize": "love", "Mucize 2: Aşk": "love", "Av Mevsimi": "police", "Aşk Tesadüfleri Sever": "love", "Eltilerin Savaşı": "comedy", "İllegal Hayatlar": "comedy", "Biz Böyleyiz": "family", "Amelie": "love", "Hücre 211": "mystery", "Aşk ve Gurur": "love", "Whiplash": "music", "Zafere Hücum": "motorsport", "Leon: Sevginin Gücü": "action", "Florida Projesi": "drama", "Süperstar": "music", "Kefernahum": "drama", "Force of Nature: The Dry 2": "mystery", "Milyonluk Bela": "comedy", "Dipte": "sea", "İntikam Vakti": "action", "Kasap Geçidi": "western", "Lamborghini: The Man Behind the Legend": "motorsport", "Dogman": "action", "Yan Yana": "comedy", "Dayı: Bir Adamın Hikâyesi": "crime", "Uncharted": "adventure", "Özgür Adam": "space", "Görevimiz Tehlike: Son Hesaplaşma": "action", "Yedi": "mystery", "Şeytanın Avukatı": "mystery"};
 function classify(title){
+ if(Object.prototype.hasOwnProperty.call(catalogThemes,title))return catalogThemes[title];
  const t=String(title||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
- const rules=[['football',/\b(futbol|football|soccer|super lig|champions league|galatasaray|fenerbahce|besiktas|premier league)\b/],['gaming',/\b(gaming|gameplay|minecraft|fortnite|valorant|oyun|roblox)\b/],['horror',/\b(korku|horror|zombi|zombie|paranormal)\b/],['space',/\b(bilim kurgu|sci fi|science fiction|uzay|space|interstellar|star wars|galaksi|astronomi)\b/],['war',/\b(savas|war|military|askeri|ww2|battlefield)\b/],['love',/\b(romantik|romance|romantic|ask|love)\b/],['sea',/\b(deniz|ocean|okyanus|underwater|sualti|sea)\b/],['rain',/\b(yagmur|rain|rainy|thunderstorm)\b/],['fire',/\b(aile|family|dram|drama|somine|fireplace)\b/]];
+ const rules=[['police',/\b(polisiye|police|dedektif|detective)\b/],['crime',/\b(mafya|mafia|gangster|suc|crime)\b/],['mystery',/\b(gerilim|gizem|thriller|mystery)\b/],['motorsport',/\b(formula 1|motorsport|rally)\b/],['history',/\b(tarih|historical|ottoman)\b/],['music',/\b(muzik|music|konser|concert)\b/],['action',/\b(aksiyon|action)\b/],['comedy',/\b(komedi|comedy)\b/],['football',/\b(futbol|football|soccer|super lig|champions league|galatasaray|fenerbahce|besiktas|premier league)\b/],['gaming',/\b(gaming|gameplay|minecraft|fortnite|valorant|oyun|roblox)\b/],['horror',/\b(korku|horror|zombi|zombie|paranormal)\b/],['space',/\b(bilim kurgu|sci fi|science fiction|uzay|space|interstellar|star wars|galaksi|astronomi)\b/],['war',/\b(savas|war|military|askeri|ww2|battlefield)\b/],['love',/\b(romantik|romance|romantic|ask|love)\b/],['sea',/\b(deniz|ocean|okyanus|underwater|sualti|sea)\b/],['rain',/\b(yagmur|rain|rainy|thunderstorm)\b/],['family',/\b(aile|family)\b/],['drama',/\b(dram|drama)\b/],['fire',/\b(somine|fireplace)\b/]];
  return rules.find(([,re])=>re.test(t))?.[0]||'cinema';
 }
 function smartTheme(){
@@ -72,8 +74,8 @@ function smartTheme(){
  const {source_type:type,source_url:url}=room;
  let title='';
  try{
-  const catalog=type==='youtube'?kpSeries.find(d=>Object.values(d[3]).includes(url)):type==='url'?kpCloudFilms.find(d=>url===kpCloudBase+'/media/'+d[3][1]+'.mp4'):null;
-  if(catalog)title=[catalog[0],catalog[1]].join(' ');
+  const catalog=type==='youtube'?[...kpSeries,...kpMovies].find(d=>Object.values(d[3]).includes(url)):type==='url'?kpCloudFilms.find(d=>url===kpCloudBase+'/media/'+d[3][1]+'.mp4'):null;
+  if(catalog)return catalogThemes[catalog[0]]||classify(catalog[1]);
   else title=kpRecentTitle(type,url);
  }catch{}
  return classify(title);
@@ -179,6 +181,15 @@ function paint(t){
  ctx.clearRect(0,0,w,h);
  const size=Math.max(w,h*2),left=(w-size)*(({fire:.13,war:.19,space:.18,sea:.08,love:.18})[active]??.5),top=(h-size/2)/2;
  const n=10+quality*7;
+ const palette={crime:['#ffb05a','#547db1'],police:['#ff193c','#225dff'],action:['#8ebcff','#ff9c4c'],mystery:['#8ba8c0','#506d80'],comedy:['#ffba62','#ff8498'],drama:['#789bbd','#d5a16a'],family:['#ff9c45','#ffd28a'],nostalgia:['#ffb56b','#d19a65'],youth:['#e78eff','#ffbe76'],fantasy:['#32caff','#ffce62'],history:['#ffb04b','#ffd27a'],adventure:['#e5c68a','#8bbca6'],western:['#ff8c39','#ffd088'],music:['#b13aff','#5b9dff'],motorsport:['#b4d9ff','#ff344b']};
+ if(palette[active]){
+  const [a,b]=palette[active];ctx.save();ctx.globalCompositeOperation='lighter';
+  const pulse=active==='police'?.07+.07*Math.pow(Math.sin(t*2),2):.055+.025*Math.sin(t*.8);
+  glow(w*.23,h*.35,w*.32,a,pulse);glow(w*.78,h*.42,w*.30,b,pulse);
+  for(let j=0;j<n;j++){const x=w*((j*.618+t*.009)%1),y=h*((j*.371-t*.012+100)%1);ctx.globalAlpha=.10+.10*Math.sin(t+j);ctx.fillStyle=j%2?a:b;
+   if(['police','drama','motorsport'].includes(active)){ctx.fillRect(x,(y+t*32)%h,1,5+quality*2);}else{ctx.beginPath();ctx.arc(x,y,1+quality*.2,0,Math.PI*2);ctx.fill();}}
+  ctx.restore();return;
+ }
  const fire=active==='fire',mist=active==='horror',sea=active==='sea';
  const light=.25+.06*sin(8*t)+.04*sin(14*t)+.03*sin(22.6*t);
  const x0=left+size*.159,y0=top+size*.309;
