@@ -69,12 +69,17 @@ function classify(title){
  const rules=[['police',/\b(polisiye|police|dedektif|detective)\b/],['crime',/\b(mafya|mafia|gangster|suc|crime)\b/],['mystery',/\b(gerilim|gizem|thriller|mystery)\b/],['motorsport',/\b(formula 1|motorsport|rally)\b/],['history',/\b(tarih|historical|ottoman)\b/],['music',/\b(muzik|music|konser|concert)\b/],['action',/\b(aksiyon|action)\b/],['comedy',/\b(komedi|comedy)\b/],['football',/\b(futbol|football|soccer|super lig|champions league|galatasaray|fenerbahce|besiktas|premier league)\b/],['gaming',/\b(gaming|gameplay|minecraft|fortnite|valorant|oyun|roblox)\b/],['horror',/\b(korku|horror|zombi|zombie|paranormal)\b/],['space',/\b(bilim kurgu|sci fi|science fiction|uzay|space|interstellar|star wars|galaksi|astronomi)\b/],['war',/\b(savas|war|military|askeri|ww2|battlefield)\b/],['love',/\b(romantik|romance|romantic|ask|love)\b/],['sea',/\b(deniz|ocean|okyanus|underwater|sualti|sea)\b/],['rain',/\b(yagmur|rain|rainy|thunderstorm)\b/],['family',/\b(aile|family)\b/],['drama',/\b(dram|drama)\b/],['fire',/\b(somine|fireplace)\b/]];
  return rules.find(([,re])=>re.test(t))?.[0]||'cinema';
 }
+let cachedCatalog;
 function smartTheme(){
  if(!room||room.source_type==='none')return 'default';
  const {source_type:type,source_url:url}=room;
  let title='';
  try{
-  const catalog=type==='youtube'?[...kpSeries,...kpMovies].find(d=>Object.values(d[3]).includes(url)):type==='url'?kpCloudFilms.find(d=>url===kpCloudBase+'/media/'+d[3][1]+'.mp4'):null;
+  if(!cachedCatalog||cachedCatalog.url!==url||cachedCatalog.type!==type||cachedCatalog.movies!==kpMovies||cachedCatalog.series!==kpSeries||cachedCatalog.cloud!==kpCloudFilms){
+   const entry=type==='youtube'?(kpEpisodeContext()?.d||kpMovies.find(d=>Object.values(d[3]).includes(url))):type==='url'?kpCloudFilms.find(d=>url===kpCloudBase+'/media/'+d[3][1]+'.mp4'):null;
+   cachedCatalog={type,url,movies:kpMovies,series:kpSeries,cloud:kpCloudFilms,entry};
+  }
+  const catalog=cachedCatalog.entry;
   if(catalog)return catalogThemes[catalog[0]]||classify(catalog[1]);
   else title=kpRecentTitle(type,url);
  }catch{}
@@ -85,7 +90,7 @@ function updateSmart(){
  const choice=state.personal==='default'?state.shared:state.personal;
  const id=choice==='auto'?smartTheme():choice;
  display(Object.prototype.hasOwnProperty.call(names,id)&&id!=='auto'?id:'default');
- if(choice==='auto'&&!busy)info.textContent='Seçilen atmosfer: '+names[id];
+ if(choice==='auto'&&!busy&&info.textContent!=='Seçilen atmosfer: '+names[id])info.textContent='Seçilen atmosfer: '+names[id];
 }
 // Observe metadata only; never change playback or fetch video pixels.
 setInterval(()=>{if(roomId&&state&&!document.hidden&&(state.personal==='auto'||(state.personal==='default'&&state.shared==='auto')))updateSmart()},2000);
@@ -154,13 +159,13 @@ function loop(now){
   last+=Math.max(1,Math.floor((now-last+.4)/step))*step;
   paint(now*.001);
  }
- if(auto&&now-start>=3000){
+ if(auto&&now-start>=2000){
   const next=media?.getVideoPlaybackQuality?.();
   const total=next?.totalVideoFrames-sample?.totalVideoFrames;
   const lost=next?.droppedVideoFrames-sample?.droppedVideoFrames;
-  slow=(count*1000/(now-start)<38||(total>35&&lost/total>.045))?slow+1:0;
+  slow=(count*1000/(now-start)<38||(total>25&&lost/total>.02))?slow+1:0;
   start=now;count=0;sample=next;
-  if(slow>=2){quality--;restart();return}
+  if(slow>=2||(total>25&&lost/total>.08)){quality--;restart();return}
  }
  frame=requestAnimationFrame(loop);
 }
