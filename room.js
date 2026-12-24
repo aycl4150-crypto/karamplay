@@ -21,7 +21,7 @@ bg.id='kpa-bg';bg.setAttribute('aria-hidden','true');bg.append(canvas);
 const imagePath=(id,small=false)=>'atmosphere/'+id+(small?'-sm':'')+'.webp?v=824';
 let state=null,selected='default',active='default',session=0,revision=0,busy=false,readPending=false;
 let expiry=0,poll=0,refresh=0,stamp=0,quality=0;
-const prefs=()=> 'kp_atmos_quality_'+user.id;
+const prefs=()=> 'kp_atmos_quality_'+(user?.id||'guest');
 const lowMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const initial=()=>lowMotion.matches?0:innerWidth<760?2:3;
 function options(){
@@ -55,9 +55,10 @@ open.onclick=()=>{
   grid.append(button);
  }
  scope.value='personal';level.value=kpStore(prefs())||'auto';
- selectCurrent();modal.showModal();load();
+ selectCurrent();if(!modal.open){if(typeof modal.showModal==='function')modal.showModal();else modal.setAttribute('open','');}load();
 };
-$('kpa-close').onclick=()=>modal.close();
+function closeModal(){if(typeof modal.close==='function')modal.close();else modal.removeAttribute('open');}
+$('kpa-close').onclick=closeModal;
 scope.onchange=selectCurrent;
 function present(data){
  const changed=state?.premium!==data.premium||state?.host!==data.host;
@@ -67,12 +68,12 @@ function present(data){
   state=null;display('default');open.textContent='Oda Atmosferi';options();load();
  },Math.max(100,Math.ceil(data.ttl*1000)));
  const id=data.personal==='default'?data.shared:data.personal;
- display(Object.hasOwn(names,id)?id:'default');
+ display(Object.prototype.hasOwnProperty.call(names,id)?id:'default');
  open.textContent='Oda Atmosferi'+(id==='default'?'':' · '+names[id]);
  if(modal.open){if(changed)selectCurrent();else options()}
 }
 async function request(mode='read',theme='default'){
- const {data,error}=await db.rpc('kp_atmosphere_824',{p_room:roomId,p_scope:mode,p_theme:theme}).abortSignal(AbortSignal.timeout(12000));
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let response;try{response=await db.rpc('kp_atmosphere_824',{p_room:roomId,p_scope:mode,p_theme:theme}).abortSignal(controller.signal);}finally{clearTimeout(timer);}const {data,error}=response;
  if(error||!data)throw error||Error();
  return data;
 }
@@ -93,14 +94,14 @@ save.onclick=async()=>{
  try{
   const data=state.premium?await request(mode,pick):state;
   if(session!==s)return;
-  kpStore(prefs(),setting);present(data);setQuality();modal.close();
+  kpStore(prefs(),setting);present(data);setQuality();closeModal();
   if(mode==='room'&&kpPresence)kpPresence.send({type:'broadcast',event:'kp-atmosphere',payload:{}}).catch(()=>{});
  }catch{
   if(session===s)info.textContent='Kaydedilemedi. Üyeliğini ve oda yetkini kontrol edip tekrar dene.';
  }finally{if(session===s){busy=false;save.disabled=!state}}
 };
 function reset(){
- session++;revision++;busy=readPending=false;state=null;modal.close();
+ session++;revision++;busy=readPending=false;state=null;closeModal();
  clearInterval(poll);clearTimeout(refresh);clearTimeout(expiry);
  display('default');open.textContent='Oda Atmosferi';
  if(roomId&&user){

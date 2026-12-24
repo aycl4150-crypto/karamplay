@@ -59,8 +59,9 @@ function deleteAccount(){
 }
 function unavailable(t){header(t,true);shell.append(E('p','Bu işlem henüz güvenli sunucu altyapısıyla desteklenmiyor. Hesabında herhangi bir değişiklik yapılmadı.'));}
 const developerUid='94109e14-c015-453f-8c02-8a3b91b213ce';
+function isDeveloper(){return (user?.id || kpAccountScope)===developerUid;}
 function developerMenu(){
- if(kpAccountScope!==developerUid)return;
+ if(!isDeveloper())return;
  header('Geliştirici Menüsü',true);
  const s=section('Premium yönetimi');
  const status=E('p','Üyelik kontrol ediliyor…','kp-settings-msg');
@@ -86,6 +87,6 @@ function developerMenu(){
  run('status');
 }
 
-function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);if(kpAccountScope===developerUid)row(s,'Geliştirici Menüsü','Premium test ve üyelik yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
+function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);if(isDeveloper())row(s,'Geliştirici Menüsü','Premium test ve üyelik yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
 window.kpOpenSettings=()=>{if(working)return;panel.hidden=false;$('kpProfileToggle').setAttribute('aria-expanded','true');if(d.hidden){const height=panel.getBoundingClientRect().height;if(height>0)panel.style.setProperty('--kp-settings-height',height+'px');for(const el of original)el.hidden=true;panel.classList.add('kp-settings-active');d.hidden=false;expanded.clear();}home();};
 })();
