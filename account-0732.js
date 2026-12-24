@@ -5,11 +5,11 @@ const original=[...panel.children];
 const d=E('div',null,'kp-settings');d.id='kpSettings';d.hidden=true;panel.append(d);
 const shell=E('div',null,'kp-settings-shell');d.append(shell);let working=false, page=0;
 let expanded=new Set();
-function closeSettings(){page++;d.hidden=true;for(const el of original)el.hidden=false;panel.classList.remove('kp-settings-active');panel.style.removeProperty('--kp-settings-height');expanded.clear();}
+function closeSettings(){stopActivityView();page++;d.hidden=true;for(const el of original)el.hidden=false;panel.classList.remove('kp-settings-active');panel.style.removeProperty('--kp-settings-height');expanded.clear();}
 new MutationObserver(()=>{if(panel.hidden&&!d.hidden)closeSettings();}).observe(panel,{attributes:true,attributeFilter:['hidden']});
 const msg=E('p',null,'kp-settings-msg');msg.setAttribute('role','status');
 function button(t,fn,cls=''){const b=E('button',t,cls);b.type='button';b.onclick=fn;return b;}
-function header(t,back){page++;shell.replaceChildren();d.scrollTop=0;const h=E('div',null,'kp-settings-head');const name=E('h2',t);name.id='kpSettingsTitle';h.append(button('‹',()=>{if(!working){if(back)home();else closeSettings();}},'kp-settings-back'),name);h.firstChild.setAttribute('aria-label',back?'Hesap Ayarlarına dön':'Profil paneline dön');shell.append(h);msg.textContent='';}
+function header(t,back){stopActivityView();page++;shell.replaceChildren();d.scrollTop=0;const h=E('div',null,'kp-settings-head');const name=E('h2',t);name.id='kpSettingsTitle';h.append(button('‹',()=>{if(!working){if(back)home();else closeSettings();}},'kp-settings-back'),name);h.firstChild.setAttribute('aria-label',back?'Hesap Ayarlarına dön':'Profil paneline dön');shell.append(h);msg.textContent='';}
 function settingsIcon(t){const paths={'Güvenlik':'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z M9 12l2 2 4-4','Gizlilik':'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6','Hesap Yönetimi':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2','Şifreni değiştir':'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v3','Güvenlik sorusunu değiştir':'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z M10 10a2 2 0 1 1 3 2l-1 1v1 M12 17h.01','Aktif oturumlar':'M3 4h18v12H3z M8 20h8 M12 16v4','Giriş geçmişi':'M3 12a9 9 0 1 0 3-7 M3 3v6h6 M12 7v5l3 2','Tüm cihazlardan çıkış yap':'M10 4H5v16h5 M9 12h12m-4-4 4 4-4 4','Engellenenler':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M6 6l12 12','Çevrimiçi durumum':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4','Son görülme':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2','İzleme durumum':'M3 5h18v14H3z M9 9l6 3-6 3z','Arkadaşlık istekleri':'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-2a7 7 0 0 1 14 0v2 M19 8v6m-3-3h6','Oda davetleri':'M3 5h18v14H3z M3 5l9 8 9-8','Hesabımı sıfırla':'M3 12a9 9 0 1 0 3-7 M3 3v6h6','Hesabımı sil':'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7'};const box=E('span',null,'kp-settings-icon');const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);const path=document.createElementNS(ns,'path');path.setAttribute('d',paths[t]||paths['Güvenlik']);svg.append(path);box.append(svg);return box;}
 function section(t,accordion=false){const s=E(accordion?'details':'section',null,'kp-settings-section');if(accordion){const h=E('summary');const info=E('span',null,'kp-settings-summary-text');info.append(E('strong',t),E('small',({'Güvenlik':'Hesabını koru','Gizlilik':'Görünürlüğünü yönet','Hesap Yönetimi':'Hesap ve kişisel verilerin'})[t]||''));h.append(settingsIcon(t),info);s.append(h);s.open=expanded.has(t);s.addEventListener('toggle',()=>{if(s.open)expanded.add(t);else expanded.delete(t);});const body=E('div',null,'kp-settings-section-body');s.append(body);shell.append(s);return body;}s.append(E('h3',t));shell.append(s);return s;}
 function row(s,t,desc,fn,danger=false){const b=button('',fn,'kp-settings-row'+(danger?' danger':''));const text=E('span');text.append(E('strong',t),E('small',desc));b.append(settingsIcon(t),text,E('span','›','kp-settings-arrow'));s.append(b);return b;}
@@ -20,7 +20,7 @@ function question(){formPage('Güvenlik sorusunu değiştir',f=>{const p=kpAccou
 async function rpc(a,q=null){const r=await db.rpc('kp_social_action',{p_action:a,p_other:null,p_room:null,p_query:q});if(r.error)throw r.error;return r.data;}
 const prefs=[['online','Çevrimiçi durumum'],['last_seen','Son görülme'],['watching','İzleme durumum'],['requests','Arkadaşlık istekleri'],['invites','Oda davetleri']];
 const descriptions={online:'Arkadaşların çevrimiçi durumunu görebilsin.',last_seen:'Arkadaşların son görülmeni görebilsin.',watching:'Arkadaşların ne izlediğini görebilsin.',requests:'Arkadaşlık isteği al.',invites:'Arkadaşlarından oda daveti al.'};
-function privacySwitches(s){const controls=[];const notice=E('p','Tercihler yükleniyor…','kp-settings-msg');for(const [k,t] of prefs){const r=E('div',null,'kp-privacy-row');const label=E('div',null,'kp-privacy-label');label.append(E('strong',t),E('small',descriptions[k]));const toggle=button('',null,'kp-privacy-switch');toggle.setAttribute('role','switch');toggle.setAttribute('aria-label',t);toggle.disabled=true;toggle.setAttribute('aria-checked','false');toggle.append(E('i'));r.append(settingsIcon(t),label,toggle);s.append(r);controls.push({k,toggle});}s.append(notice);const token=page;rpc('privacy_get').then(current=>{if(token!==page)return;notice.textContent='';for(const {k,toggle} of controls){if(!['friends','everyone','nobody'].includes(current?.[k])){notice.textContent='Bazı tercihler okunamadı.';continue;}toggle.setAttribute('aria-checked',String(current[k]!=='nobody'));toggle.disabled=false;toggle.onclick=async()=>{if(toggle.disabled)return;const was=toggle.getAttribute('aria-checked')==='true';toggle.disabled=true;toggle.setAttribute('aria-checked',String(!was));notice.textContent='';try{await rpc('privacy_set',JSON.stringify({key:k,value:was?'nobody':k==='requests'?'everyone':'friends'}));}catch(e){toggle.setAttribute('aria-checked',String(was));notice.textContent=e.message||'Tercih kaydedilemedi.';}finally{toggle.disabled=false;}};}}).catch(e=>{if(token===page)notice.textContent=e.message||'Tercihler alınamadı.';});}
+function privacySwitches(s){const controls=[];const notice=E('p','Tercihler yükleniyor…','kp-settings-msg');for(const [k,t] of prefs){const r=E('div',null,'kp-privacy-row');const label=E('div',null,'kp-privacy-label');label.append(E('strong',t),E('small',descriptions[k]));const toggle=button('',null,'kp-privacy-switch');toggle.setAttribute('role','switch');toggle.setAttribute('aria-label',t);toggle.disabled=true;toggle.setAttribute('aria-checked','false');toggle.append(E('i'));r.append(settingsIcon(t),label,toggle);s.append(r);controls.push({k,toggle});}s.append(notice);const token=page;rpc('privacy_get').then(current=>{if(token!==page)return;notice.textContent='';for(const {k,toggle} of controls){if(!['friends','everyone','nobody'].includes(current?.[k])){notice.textContent='Bazı tercihler okunamadı.';continue;}toggle.setAttribute('aria-checked',String(current[k]!=='nobody'));toggle.disabled=false;toggle.onclick=async()=>{if(toggle.disabled)return;const was=toggle.getAttribute('aria-checked')==='true';toggle.disabled=true;toggle.setAttribute('aria-checked',String(!was));notice.textContent='';try{await rpc('privacy_set',JSON.stringify({key:k,value:was?'nobody':k==='requests'?'everyone':'friends'}));window.dispatchEvent(new Event('kp-privacy-updated'));}catch(e){toggle.setAttribute('aria-checked',String(was));notice.textContent=e.message||'Tercih kaydedilemedi.';}finally{toggle.disabled=false;}};}}).catch(e=>{if(token===page)notice.textContent=e.message||'Tercihler alınamadı.';});}
 async function blocks(){header('Engellenenler',true);const token=page;shell.append(msg);msg.textContent='Yükleniyor…';try{const data=await rpc('state');if(token!==page||d.hidden)return;msg.textContent='';const list=E('div',null,'kp-block-list');shell.append(list);for(const x of data.blocks||[]){const r=E('div',null,'kp-block-row');const av=E('div',null,'kp-block-avatar');const url=kpSafeAvatar(x.avatar);if(url){const img=E('img');img.src=url;img.alt='';av.append(img);}else av.textContent=(x.name||x.username||'?').slice(0,1).toUpperCase();const label=E('div',null,'kp-privacy-label');label.append(E('strong',x.name||x.username),E('small','@'+x.username));const b=button('Engeli kaldır',async()=>{b.disabled=true;try{const res=await db.rpc('kp_social_action',{p_action:'unblock',p_other:x.id,p_room:null,p_query:null});if(res.error)throw res.error;if(token===page)await blocks();}catch(e){if(token===page)msg.textContent=e.message||'İşlem başarısız.';b.disabled=false;}},'kp-block-unblock');r.append(av,label,b);list.append(r);}if(!list.children.length)list.append(E('p','Engellenen kullanıcı yok.'));}catch(e){if(token===page)msg.textContent=e.message||'Liste alınamadı.';}}
 function logout(){formPage('Tüm cihazlardan çıkış yap',f=>{f.append(E('p','Bu cihaz dahil tüm yenileme oturumları sonlandırılır. Diğer cihazların mevcut erişim jetonları süreleri dolana kadar geçerli olabilir.'));return kpAccountField(f,'Mevcut şifre','password','password','','current-password');},async p=>{if(roomId)throw Error('Önce ana menüye dön.');await verify(p.value);kpWatchFlush();await kpAccountFlush();if(kpAccountDirty.size)throw Error('Kaydedilmemiş verilerin var.');const r=await db.auth.signOut({scope:'global'});if(r.error)throw r.error;location.reload();});}
 function reset(){formPage('Hesabımı sıfırla',f=>{f.append(E('p','İzleme geçmişi, favoriler, daha sonra izle listesi ve kişisel öneriler silinir. Profilin ve arkadaşların korunur. Diğer cihazlarda açık oturumları önce kapat.'));return [kpAccountField(f,'Mevcut şifre','password','password','','current-password'),kpAccountField(f,'SIFIRLA yaz','confirm')];},async([p,c])=>{if(roomId)throw Error('Önce ana menüye dön.');if(c.value!=='SIFIRLA')throw Error('SIFIRLA yazmalısın.');await verify(p.value);kpWatchFlush();await kpAccountFlush();if(kpAccountBusy||kpAccountDirty.size)throw Error('Veri kaydı sürüyor; tekrar dene.');await rpc('account_reset');const prefix='kp_account:'+kpAccountScope+':';for(let i=kpRawStorage.length-1;i>=0;i--){const key=kpRawStorage.key(i);if(key.startsWith(prefix)&&/^(kp_watch_v1:|kp_lib_fav$|kp_lib_later$|kp_lib_sort$|kp_taste_v1$|kp_positions$|kp_recent_v1$)/.test(key.slice(prefix.length)))kpRawStorage.removeItem(key);}location.reload();});}
@@ -60,9 +60,71 @@ function deleteAccount(){
 function unavailable(t){header(t,true);shell.append(E('p','Bu işlem henüz güvenli sunucu altyapısıyla desteklenmiyor. Hesabında herhangi bir değişiklik yapılmadı.'));}
 const developerUid='94109e14-c015-453f-8c02-8a3b91b213ce';
 function isDeveloper(){return (user?.id || kpAccountScope)===developerUid;}
+let stopActivityView=()=>{};
+function activityView(){
+ if(!isDeveloper())return;
+ header('Hesap etkinliği',true);
+ const token=page;
+ const back=shell.querySelector('.kp-settings-back');back.onclick=developerMenu;back.setAttribute('aria-label','Geliştirici menüsüne dön');
+ const wrap=E('div',null,'ka-view'),stats=E('div',null,'ka-stats'),list=E('div',null,'ka-list'),q=E('input'),note=E('div','Yükleniyor…','ka-note'),nav=E('div',null,'ka-nav');
+ q.type='search';q.placeholder='Kullanıcı ara…';q.setAttribute('aria-label','Kullanıcı ara');
+ note.setAttribute('role','status');
+ const refresh=button('Yenile',()=>load());
+ nav.append(note,refresh);wrap.append(stats,q,nav,list);shell.append(wrap);
+ let data=[],mode='all',pending=false;
+ const filters=[['all','Tümü'],['online','Aktif'],['offline','Çevrim dışı']];
+ const buttons=filters.map(([key,label])=>{
+   const b=button(label,()=>{mode=key;render()});stats.append(b);return b;
+ });
+ const date=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ function render(){
+   const term=q.value.trim().replace(/^@/,'').toLowerCase();
+   filters.forEach(([key,label],i)=>{
+     const b=buttons[i];
+     b.setAttribute('aria-pressed',String(mode===key));
+     b.replaceChildren(E('b',String(key==='all'?data.length:data.filter(x=>x.state===key).length)),E('span',label));
+   });
+   const rows=document.createDocumentFragment();
+   for(const x of data){
+     if(mode!=='all'&&x.state!==mode||!x.username.toLowerCase().includes(term))continue;
+     const card=E('div',null,'ka-row '+x.state);
+     const top=E('div',null,'ka-line');
+     top.append(E('strong','@'+x.username),E('em',({online:'Aktif',offline:'Çevrim dışı',private:'Gizli',unknown:'Veri yok'})[x.state]));
+     card.append(top);
+     const sub=x.state==='online'?(x.title?'▶ '+x.title:''):x.state==='offline'?(x.last?'Son görülme · '+date.format(new Date(x.last)):'Son görülme gizli'):'';
+     if(sub)card.append(E('div',sub,'ka-sub'));
+     rows.append(card);
+   }
+   if(!rows.childNodes.length)rows.append(E('div','Gösterilecek hesap yok.','ka-note'));
+   list.replaceChildren(rows);
+ }
+ q.oninput=render;
+ const alive=()=>token===page&&!d.hidden&&!panel.hidden&&wrap.isConnected;
+ async function load(){
+   if(!alive()||document.hidden||pending)return;
+   pending=true;refresh.disabled=true;
+   try{
+     const r=await db.rpc('kp_activity_list_839').abortSignal(AbortSignal.timeout(12000));
+     if(!alive())return;
+     if(r.error||!Array.isArray(r.data))throw r.error||Error();
+     data=r.data.filter(x=>x.username).sort((a,b)=>Number(b.state==='online')-Number(a.state==='online')||Date.parse(b.last||'1970')-Date.parse(a.last||'1970')||a.username.localeCompare(b.username,'tr'));
+     render();note.textContent='Güncellendi · '+new Date().toLocaleTimeString('tr-TR')+' · TSİ kayıtları';
+   }catch(e){
+     if(!alive())return;
+     data=[];render();list.replaceChildren();
+     note.textContent=e.code==='42501'?'Geliştirici UID ve @aycl50 eşleşmesini kontrol et.':e.code==='PGRST202'?'06-aktivite.sql kurulmalı.':'Liste alınamadı. Bağlantıyı kontrol et.';
+   }finally{pending=false;refresh.disabled=false}
+ }
+ const timer=setInterval(load,15000);
+ document.addEventListener('visibilitychange',load);
+ stopActivityView=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',load);data=[];wrap.remove();stopActivityView=()=>{}};
+ load();
+}
+
 function developerMenu(){
  if(!isDeveloper())return;
  header('Geliştirici Menüsü',true);
+ row(section('Hesaplar'),'Hesap etkinliği','Aktif hesaplar, son görülme ve izlenen içerik',activityView);
  const s=section('Premium yönetimi');
  const status=E('p','Üyelik kontrol ediliyor…','kp-settings-msg');
  const toggle=button('Premium Mod',null,'red');toggle.disabled=true;
@@ -87,6 +149,6 @@ function developerMenu(){
  run('status');
 }
 
-function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s=section('Hesap Yönetimi',true);if(isDeveloper())row(s,'Geliştirici Menüsü','Premium test ve üyelik yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
+function home(){if(working)return;header('Hesap Ayarları');shell.append(E('p','Hesabını, güvenliğini ve gizliliğini yönet.','kp-settings-intro'));let s=section('Güvenlik',true);row(s,'Şifreni değiştir','Yeni bir şifre belirle.',password);row(s,'Güvenlik sorusunu değiştir','Kurtarma bilgilerini güncelle.',question);row(s,'Aktif oturumlar','Mevcut hesap oturumlarını görüntüle.',sessions);row(s,'Giriş geçmişi','Henüz kullanılamıyor.',()=>unavailable('Giriş geçmişi'));row(s,'Tüm cihazlardan çıkış yap','Açık oturumları sonlandır.',logout);s=section('Gizlilik',true);row(s,'Engellenenler','Engellediğin kullanıcıları yönet.',blocks);privacySwitches(s);s.append(E('p','Açık olan çevrim içi, son görülme ve izleme bilgilerini uygulama geliştiricisi de görebilir. Çevrim içi durumunu kapatarak bu bilgileri geliştiriciden gizleyebilirsin.','kp-settings-msg'));s=section('Hesap Yönetimi',true);if(isDeveloper())row(s,'Geliştirici Menüsü','Hesap etkinliği ve Premium yönetimi',developerMenu);row(s,'Hesabımı sıfırla','İzleme verilerini ve listelerini temizle.',reset,true);row(s,'Hesabımı sil','Hesabını ve verilerini kalıcı olarak sil.',deleteAccount,true);}
 window.kpOpenSettings=()=>{if(working)return;panel.hidden=false;$('kpProfileToggle').setAttribute('aria-expanded','true');if(d.hidden){const height=panel.getBoundingClientRect().height;if(height>0)panel.style.setProperty('--kp-settings-height',height+'px');for(const el of original)el.hidden=true;panel.classList.add('kp-settings-active');d.hidden=false;expanded.clear();}home();};
 })();
