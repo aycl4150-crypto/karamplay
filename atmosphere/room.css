@@ -36,3 +36,6 @@ body.kpa-on>header{background:#0d0912b0!important}
  body.kpa-on:not(.kp-library-view) #room:not([hidden]) .roomhead{
  background:linear-gradient(90deg,#100a14 41%,#100a14f7 43%,#100a1420 52%,#100a1410),var(--kpa-cover) right 60% / 57% auto no-repeat!important}
 }
+
+#kpa-grid .kpa-smart{background:radial-gradient(ellipse at 20% 15%,#805b36,transparent 70%),linear-gradient(135deg,#432447,#151a35);border-color:#ad8957}
+#kpa-grid .kpa-smart:before{content:"✦";position:absolute;top:12%;left:12%;font-size:26px;color:#f4cd91}

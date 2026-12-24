@@ -1,7 +1,7 @@
 // Loaded after the existing KaramPlay client. The player is observed, never controlled.
 (()=>{
 'use strict';
-const names={default:'Varsayılan',love:'Aşk',football:'Futbol',war:'Savaş',space:'Uzay',rain:'Yağmurlu Gece',fire:'Şömine',sea:'Deniz',gaming:'Gaming',horror:'Korku',cinema:'Sinema'};
+const names={default:'Varsayılan',auto:'Akıllı Atmosfer',love:'Aşk',football:'Futbol',war:'Savaş',space:'Uzay',rain:'Yağmurlu Gece',fire:'Şömine',sea:'Deniz',gaming:'Gaming',horror:'Korku',cinema:'Sinema'};
 const open=$('kpAtmosOpen');
 if(!open)return;
 const modal=document.createElement('dialog');
@@ -40,6 +40,7 @@ function options(){
  scope.value==='room'?'Odadaki herkes için uygulanır. Kendi kişisel seçimin sıfırlanır.':
  'Kişisel seçimin ortak temadan önce gelir. Varsayılan ile odanın temasına dönersin.'+
  (state.host?'':' Ortak temayı yalnızca Premium oda sahibi değiştirebilir.');
+ if(premium&&selected==='auto')info.textContent+=' Akıllı Atmosfer: '+(smartTheme()==='default'?'Video bekleniyor':names[smartTheme()])+' (içerik bilgisine göre).';
 }
 function selectCurrent(){
  selected=state?.[scope.value==='room'?'shared':'personal']||'default';
@@ -50,7 +51,8 @@ open.onclick=()=>{
  if(!grid.children.length)for(const [id,name] of Object.entries(names)){
   const button=document.createElement('button');
   button.value=id;button.innerHTML='<span>'+name+'</span>';
-  if(id!=='default')button.style.backgroundImage='url('+imagePath(id,true)+')';
+  if(id==='auto')button.classList.add('kpa-smart');
+  else if(id!=='default')button.style.backgroundImage='url('+imagePath(id,true)+')';
   button.onclick=()=>{selected=id;options()};
   grid.append(button);
  }
@@ -67,9 +69,7 @@ function present(data){
  if(data.ttl!=null&&data.ttl<86400)expiry=setTimeout(()=>{
   state=null;display('default');open.textContent='Oda Atmosferi';options();load();
  },Math.max(100,Math.ceil(data.ttl*1000)));
- const id=data.personal==='default'?data.shared:data.personal;
- display(Object.prototype.hasOwnProperty.call(names,id)?id:'default');
- open.textContent='Oda Atmosferi'+(id==='default'?'':' · '+names[id]);
+ updateSmart();
  if(modal.open){if(changed)selectCurrent();else options()}
 }
 async function request(mode='read',theme='default'){
@@ -100,6 +100,31 @@ save.onclick=async()=>{
   if(session===s)info.textContent='Kaydedilemedi. Üyeliğini ve oda yetkini kontrol edip tekrar dene.';
  }finally{if(session===s){busy=false;save.disabled=!state}}
 };
+function classify(title){
+ const t=String(title||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+ const rules=[['football',/\b(futbol|football|soccer|super lig|champions league|galatasaray|fenerbahce|besiktas|premier league)\b/],['gaming',/\b(gaming|gameplay|minecraft|fortnite|valorant|oyun|roblox)\b/],['horror',/\b(korku|horror|zombi|zombie|paranormal)\b/],['space',/\b(bilim kurgu|sci fi|science fiction|uzay|space|interstellar|star wars|galaksi|astronomi)\b/],['war',/\b(savas|war|military|askeri|ww2|battlefield)\b/],['love',/\b(romantik|romance|romantic|ask|love)\b/],['sea',/\b(deniz|ocean|okyanus|underwater|sualti|sea)\b/],['rain',/\b(yagmur|rain|rainy|thunderstorm)\b/],['fire',/\b(aile|family|dram|drama|somine|fireplace)\b/]];
+ return rules.find(([,re])=>re.test(t))?.[0]||'cinema';
+}
+function smartTheme(){
+ if(!room||room.source_type==='none')return 'default';
+ const {source_type:type,source_url:url}=room;
+ let title='';
+ try{
+  const catalog=type==='youtube'?kpSeries.find(d=>Object.values(d[3]).includes(url)):type==='url'?kpCloudFilms.find(d=>url===kpCloudBase+'/media/'+d[3][1]+'.mp4'):null;
+  if(catalog)title=[catalog[0],catalog[1]].join(' ');
+  else title=kpRecentTitle(type,url);
+ }catch{}
+ return classify(title);
+}
+function updateSmart(){
+ if(!state)return;
+ const choice=state.personal==='default'?state.shared:state.personal;
+ const id=choice==='auto'?smartTheme():choice;
+ display(Object.prototype.hasOwnProperty.call(names,id)&&id!=='auto'?id:'default');
+ open.textContent='Oda Atmosferi'+(choice==='auto'?' · Akıllı'+(id==='default'?'':' / '+names[id]):id==='default'?'':' · '+names[id]);
+}
+// Observe metadata only; never change playback or fetch video pixels.
+setInterval(()=>{if(roomId&&state&&!document.hidden&&(state.personal==='auto'||(state.personal==='default'&&state.shared==='auto')))updateSmart()},2000);
 function reset(){
  session++;revision++;busy=readPending=false;state=null;closeModal();
  clearInterval(poll);clearTimeout(refresh);clearTimeout(expiry);
