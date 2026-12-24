@@ -4,18 +4,10 @@
 const names={default:'Varsayılan',auto:'Akıllı Atmosfer',love:'Aşk',football:'Futbol',war:'Savaş',space:'Uzay',rain:'Yağmurlu Gece',fire:'Şömine',sea:'Deniz',gaming:'Gaming',horror:'Korku',cinema:'Sinema'};
 const open=$('kpAtmosOpen');
 if(!open)return;
-const modal=document.createElement('dialog');
-modal.id='kpa';
-modal.setAttribute('aria-labelledby','kpa-title');
-modal.innerHTML=`<button id="kpa-close" aria-label="Kapat">×</button>
-<small>KARAMPLAY  /  PREMIUM</small><h2 id="kpa-title">Oda Atmosferi</h2>
-<div id="kpa-grid"></div>
-<div id="kpa-controls">
-<label>Uygulama alanı<select id="kpa-scope"><option value="personal">Yalnızca bana</option><option value="room">Tüm odaya</option></select></label>
-<label>Canlı efektler<select id="kpa-level"><option value="auto">Otomatik</option><option value="4">Ultra</option><option value="3">Yüksek</option><option value="2">Orta</option><option value="1">Düşük</option><option value="0">Kapalı</option></select></label>
-</div><p id="kpa-info" role="status"></p><button id="kpa-save">Uygula</button>`;
-document.body.append(modal);
-const grid=$('kpa-grid'),info=$('kpa-info'),scope=$('kpa-scope'),level=$('kpa-level'),save=$('kpa-save');
+const panel=document.createElement('section');panel.id='kpa-inline';
+panel.innerHTML=`<div class="kpa-toggle-row"><span><strong>Akıllı Oda Atmosferi</strong><small>PREMIUM</small></span><button type="button" id="kpa-toggle" role="switch" aria-label="Akıllı Oda Atmosferi" aria-checked="false">OFF</button></div><div id="kpa-controls" hidden><label>Uygulama alanı<select id="kpa-scope"><option value="personal">Yalnızca bana</option><option value="room">Tüm odaya</option></select></label><label>Canlı efektler<select id="kpa-level"><option value="auto">Otomatik</option><option value="4">Ultra</option><option value="3">Yüksek</option><option value="2">Orta</option><option value="1">Düşük</option><option value="0">Kapalı</option></select></label></div><p id="kpa-info" role="status"></p>`;
+open.replaceWith(panel);
+const toggle=$('kpa-toggle'),controls=$('kpa-controls'),info=$('kpa-info'),scope=$('kpa-scope'),level=$('kpa-level');
 const bg=document.createElement('div'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
 bg.id='kpa-bg';bg.setAttribute('aria-hidden','true');bg.append(canvas);
 const imagePath=(id,small=false)=>'atmosphere/'+id+(small?'-sm':'')+'.webp?v=824';
@@ -25,52 +17,20 @@ const prefs=()=> 'kp_atmos_quality_'+(user?.id||'guest');
 const lowMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const initial=()=>lowMotion.matches?0:innerWidth<760?2:3;
 function options(){
- const premium=!!state?.premium;
- scope.disabled=!premium||!state.host;
- scope.options[1].disabled=scope.disabled;
- if(scope.disabled)scope.value='personal';
- for(const b of grid.children){
-  b.disabled=!premium;
-  b.setAttribute('aria-pressed',String(b.value===selected));
- }
- save.disabled=busy||!state;
- save.textContent=premium?'Atmosferi uygula':'Efekt ayarını kaydet';
- info.textContent=!state?'Üyelik bilgisi bekleniyor…':!premium?
- 'Tema seçimi Premium üyelere açık. Ortak temanın efektlerini bu cihazda değiştirebilirsin.':
- scope.value==='room'?'Odadaki herkes için uygulanır. Kendi kişisel seçimin sıfırlanır.':
- 'Kişisel seçimin ortak temadan önce gelir. Varsayılan ile odanın temasına dönersin.'+
- (state.host?'':' Ortak temayı yalnızca Premium oda sahibi değiştirebilir.');
- if(premium&&selected==='auto')info.textContent+=' Akıllı Atmosfer: '+(smartTheme()==='default'?'Video bekleniyor':names[smartTheme()])+' (içerik bilgisine göre).';
+ const enabled=state?.personal==='auto'||(state?.personal==='default'&&state?.shared==='auto');
+ toggle.setAttribute('aria-checked',String(!!enabled));toggle.textContent=enabled?'ON':'OFF';
+ toggle.disabled=busy||!state?.premium||(!state.host&&state.personal!=='auto'&&state.shared==='auto');
+ controls.hidden=!enabled;scope.disabled=busy||!state?.premium||!state.host;
+ scope.options[1].disabled=!state?.host;
+ scope.value=state?.personal==='auto'?'personal':state?.shared==='auto'?'room':'personal';
+ level.value=kpStore(prefs())||'auto';level.disabled=busy;
+ info.textContent=!state?'Üyelik bilgisi bekleniyor…':!state.premium?'Premium üyelik gerekli.':enabled?'Seçilen atmosfer: '+names[smartTheme()]:'';
+ if(enabled&&state?.shared==='auto'&&!state.host&&state.personal!=='auto')info.textContent='Ortak akıllı atmosfer oda sahibi tarafından yönetiliyor.';
 }
-function selectCurrent(){
- selected=state?.[scope.value==='room'?'shared':'personal']||'default';
- options();
-}
-open.hidden=false;
-open.onclick=()=>{
- if(!grid.children.length)for(const [id,name] of Object.entries(names)){
-  const button=document.createElement('button');
-  button.value=id;button.innerHTML='<span>'+name+'</span>';
-  if(id==='auto')button.classList.add('kpa-smart');
-  else if(id!=='default')button.style.backgroundImage='url('+imagePath(id,true)+')';
-  button.onclick=()=>{selected=id;options()};
-  grid.append(button);
- }
- scope.value='personal';level.value=kpStore(prefs())||'auto';
- selectCurrent();if(!modal.open){if(typeof modal.showModal==='function')modal.showModal();else modal.setAttribute('open','');}load();
-};
-function closeModal(){if(typeof modal.close==='function')modal.close();else modal.removeAttribute('open');}
-$('kpa-close').onclick=closeModal;
-scope.onchange=selectCurrent;
 function present(data){
- const changed=state?.premium!==data.premium||state?.host!==data.host;
- state=data;
- clearTimeout(expiry);
- if(data.ttl!=null&&data.ttl<86400)expiry=setTimeout(()=>{
-  state=null;display('default');open.textContent='Oda Atmosferi';options();load();
- },Math.max(100,Math.ceil(data.ttl*1000)));
- updateSmart();
- if(modal.open){if(changed)selectCurrent();else options()}
+ state=data;clearTimeout(expiry);
+ if(data.ttl!=null&&data.ttl<86400)expiry=setTimeout(()=>{state=null;display('default');options();load()},Math.max(100,Math.ceil(data.ttl*1000)));
+ updateSmart();options();
 }
 async function request(mode='read',theme='default'){
  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let response;try{response=await db.rpc('kp_atmosphere_824',{p_room:roomId,p_scope:mode,p_theme:theme}).abortSignal(controller.signal);}finally{clearTimeout(timer);}const {data,error}=response;
@@ -84,22 +44,24 @@ async function load(){
   const data=await request();
   if(token===revision)present(data);
  }catch{
-  if(token===revision&&modal.open)info.textContent='Üyelik doğrulanamadı. Bağlantıyı ve Premium kurulumunu kontrol et.';
+  if(token===revision)info.textContent='Üyelik doğrulanamadı. Bağlantıyı ve Premium kurulumunu kontrol et.';
  }finally{if(token===revision)readPending=false}
 }
-save.onclick=async()=>{
- if(!state||busy)return;
- const s=session,mode=scope.value,pick=selected,setting=level.value;
- busy=true;save.disabled=true;revision++;readPending=false;
+async function changeSmart(mode,enabled,move=false){
+ if(!state?.premium||busy)return;
+ const s=session;busy=true;revision++;readPending=false;options();
+ let notify=false,failed=false;
  try{
-  const data=state.premium?await request(mode,pick):state;
-  if(session!==s)return;
-  kpStore(prefs(),setting);present(data);setQuality();closeModal();
-  if(mode==='room'&&kpPresence)kpPresence.send({type:'broadcast',event:'kp-atmosphere',payload:{}}).catch(()=>{});
- }catch{
-  if(session===s)info.textContent='Kaydedilemedi. Üyeliğini ve oda yetkini kontrol edip tekrar dene.';
- }finally{if(session===s){busy=false;save.disabled=!state}}
-};
+  let data=state;
+  if(move&&mode==='personal'&&state.shared==='auto'&&state.host){data=await request('room','default');notify=true;if(session!==s)return;}
+  data=await request(mode,enabled?'auto':'default');if(session!==s)return;
+  notify=notify||mode==='room';present(data);
+ }catch{failed=true;}
+ finally{if(session===s){busy=false;options();if(notify&&kpPresence)kpPresence.send({type:'broadcast',event:'kp-atmosphere',payload:{}}).catch(()=>{});if(failed){info.textContent='Kaydedilemedi. Tekrar dene.';load();}}}
+}
+toggle.onclick=()=>{const enabled=toggle.getAttribute('aria-checked')==='true';changeSmart(enabled?scope.value:'personal',!enabled)};
+scope.onchange=()=>changeSmart(scope.value,true,true);
+level.onchange=()=>{kpStore(prefs(),level.value);setQuality()};
 function classify(title){
  const t=String(title||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
  const rules=[['football',/\b(futbol|football|soccer|super lig|champions league|galatasaray|fenerbahce|besiktas|premier league)\b/],['gaming',/\b(gaming|gameplay|minecraft|fortnite|valorant|oyun|roblox)\b/],['horror',/\b(korku|horror|zombi|zombie|paranormal)\b/],['space',/\b(bilim kurgu|sci fi|science fiction|uzay|space|interstellar|star wars|galaksi|astronomi)\b/],['war',/\b(savas|war|military|askeri|ww2|battlefield)\b/],['love',/\b(romantik|romance|romantic|ask|love)\b/],['sea',/\b(deniz|ocean|okyanus|underwater|sualti|sea)\b/],['rain',/\b(yagmur|rain|rainy|thunderstorm)\b/],['fire',/\b(aile|family|dram|drama|somine|fireplace)\b/]];
@@ -121,14 +83,14 @@ function updateSmart(){
  const choice=state.personal==='default'?state.shared:state.personal;
  const id=choice==='auto'?smartTheme():choice;
  display(Object.prototype.hasOwnProperty.call(names,id)&&id!=='auto'?id:'default');
- open.textContent='Oda Atmosferi'+(choice==='auto'?' · Akıllı'+(id==='default'?'':' / '+names[id]):id==='default'?'':' · '+names[id]);
+ if(choice==='auto'&&!busy)info.textContent='Seçilen atmosfer: '+names[id];
 }
 // Observe metadata only; never change playback or fetch video pixels.
 setInterval(()=>{if(roomId&&state&&!document.hidden&&(state.personal==='auto'||(state.personal==='default'&&state.shared==='auto')))updateSmart()},2000);
 function reset(){
- session++;revision++;busy=readPending=false;state=null;closeModal();
+ session++;revision++;busy=readPending=false;state=null;
  clearInterval(poll);clearTimeout(refresh);clearTimeout(expiry);
- display('default');open.textContent='Oda Atmosferi';
+ display('default');options();
  if(roomId&&user){
   load();poll=setInterval(()=>{if(!document.hidden)load()},30000);
  }

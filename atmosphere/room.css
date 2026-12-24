@@ -39,3 +39,7 @@ body.kpa-on>header{background:#0d0912b0!important}
 
 #kpa-grid .kpa-smart{background:radial-gradient(ellipse at 20% 15%,#805b36,transparent 70%),linear-gradient(135deg,#432447,#151a35);border-color:#ad8957}
 #kpa-grid .kpa-smart:before{content:"✦";position:absolute;top:12%;left:12%;font-size:26px;color:#f4cd91}
+#kpa-inline{padding:12px;border:1px solid #724357;border-radius:12px;background:linear-gradient(115deg,#361829,#211a27);color:#fff;min-width:0}
+.kpa-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.kpa-toggle-row span{display:grid;gap:4px}.kpa-toggle-row small{font-size:10px;color:#f4cd91;letter-spacing:1px}
+#kpa-toggle{width:64px;flex:none;border-radius:24px;background:#48434d;color:white;padding:8px;font-weight:700}#kpa-toggle[aria-checked=true]{background:#d41445}#kpa-toggle:disabled{opacity:.55}
+#kpa-inline #kpa-controls[hidden]{display:none!important}#kpa-inline #kpa-controls{margin:12px 0 0;gap:8px}#kpa-inline #kpa-controls label{min-width:0;flex:1 1 125px}#kpa-inline select{min-width:0;width:100%}#kpa-inline #kpa-info{margin:8px 0 0;font-size:12px}#kpa-inline #kpa-info:empty{display:none}
